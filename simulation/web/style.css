@@ -1,0 +1,290 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif;
+  background: radial-gradient(circle at 20% 0%, #0f172a 0%, #070b14 100%);
+  color: #e2e8f0;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 20px;
+  background: rgba(15, 23, 42, 0.92);
+  border-bottom: 1px solid #1e293b;
+}
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand h1 { font-size: 17px; font-weight: 700; color: #f8fafc; letter-spacing: 0.4px; }
+.chip-tag, .os-tag {
+  font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 5px;
+}
+.chip-tag { background: #1e3a8a; color: #93c5fd; border: 1px solid #3b82f6; }
+.os-tag { background: #064e3b; color: #6ee7b7; border: 1px solid #10b981; }
+
+.top-actions { display: flex; align-items: center; gap: 10px; }
+.status-pill, .rtc-pill {
+  display: flex; align-items: center; gap: 6px;
+  padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 600;
+  background: #0f172a; border: 1px solid #334155;
+}
+.status-pill .dot { width: 8px; height: 8px; border-radius: 50%; background: #10b981; box-shadow: 0 0 8px #10b981; }
+.rtc-pill { font-family: "Consolas", monospace; color: #38bdf8; }
+
+.btn {
+  cursor: pointer; border: none; border-radius: 6px; padding: 6px 13px;
+  font-size: 12.5px; font-weight: 600; transition: all 0.15s;
+}
+.btn-primary { background: linear-gradient(135deg, #2563eb, #0284c7); color: #fff; }
+.btn-primary:hover { filter: brightness(1.12); }
+.btn-outline { background: #1e293b; color: #cbd5e1; border: 1px solid #334155; }
+.btn-outline:hover { background: #334155; color: #fff; }
+
+.demo-banner {
+  margin: 8px 20px 0;
+  padding: 9px 18px;
+  border-radius: 8px;
+  background: linear-gradient(90deg, rgba(30, 64, 175, 0.92), rgba(15, 118, 110, 0.92));
+  border: 1px solid #38bdf8;
+  display: flex; align-items: center; gap: 16px;
+  box-shadow: 0 6px 20px rgba(2, 132, 199, 0.3);
+}
+.demo-banner.hidden { display: none; }
+.demo-chapter {
+  background: #facc15; color: #0f172a; font-weight: 800; font-size: 13px;
+  padding: 3px 10px; border-radius: 5px; white-space: nowrap;
+}
+.demo-sub { font-size: 14px; font-weight: 600; color: #f8fafc; }
+
+.cockpit-grid {
+  display: grid;
+  grid-template-columns: 1.12fr 1fr 1.05fr;
+  gap: 14px;
+  padding: 12px 20px 16px;
+}
+.panel {
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid #1e293b;
+  border-radius: 12px;
+  padding: 13px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+}
+.panel-hdr {
+  display: flex; justify-content: space-between; align-items: center;
+  border-bottom: 1px solid #1e293b; padding-bottom: 8px;
+}
+.panel-hdr h2 { font-size: 14.5px; color: #f1f5f9; }
+.sub-badge {
+  font-size: 11.5px; padding: 2px 9px; border-radius: 99px;
+  background: #1e293b; color: #38bdf8; border: 1px solid #334155; font-weight: 600;
+}
+
+/* Lamp Diffuser */
+.lamp-box {
+  background: #090d16; border: 1px solid #1e293b; border-radius: 10px;
+  padding: 12px 14px; position: relative; overflow: hidden;
+}
+.lamp-tube {
+  height: 24px; border-radius: 999px;
+  background: rgb(180, 180, 190);
+  box-shadow: 0 0 28px rgba(255, 250, 240, 0.45);
+  transition: background 0.12s, box-shadow 0.12s;
+}
+.lamp-metrics {
+  display: flex; justify-content: space-between; margin-top: 9px;
+  font-size: 12px; color: #94a3b8;
+}
+.lamp-metrics strong { color: #f8fafc; font-family: "Consolas", monospace; }
+
+/* Displays Row */
+.displays-row { display: grid; grid-template-columns: auto 1fr; gap: 11px; align-items: stretch; }
+.oled-bezel, .seg-bezel {
+  background: #05080f; border: 2px solid #334155; border-radius: 9px; padding: 7px;
+}
+.bezel-label { font-size: 10.5px; color: #64748b; margin-bottom: 5px; font-family: "Consolas", monospace; }
+#oledCanvas { display: block; background: #020409; border-radius: 4px; image-rendering: pixelated; }
+#segCanvas { display: block; width: 100%; background: #090406; border-radius: 4px; }
+
+.right-hw-stack { display: flex; flex-direction: column; justify-content: space-between; gap: 9px; }
+.actuators-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.fan-card, .buzz-card {
+  background: #0b1120; border: 1px solid #1e293b; border-radius: 8px;
+  padding: 7px 9px; display: flex; align-items: center; gap: 8px;
+}
+.fan-svg { width: 38px; height: 38px; flex-shrink: 0; }
+.fan-spinning #fanBlades {
+  transform-origin: 32px 32px;
+  animation: spin 0.45s linear infinite;
+}
+@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.buzz-icon { font-size: 22px; }
+.buzz-active { border-color: #f59e0b; box-shadow: 0 0 12px rgba(245, 158, 11, 0.35); }
+.act-title { font-size: 11px; color: #94a3b8; }
+.act-val { font-size: 12px; font-weight: 700; color: #e2e8f0; margin-top: 2px; }
+
+/* 8 LEDs */
+.led-strip-box {
+  background: #0b1120; border: 1px solid #1e293b; border-radius: 8px;
+  padding: 8px 11px; display: flex; align-items: center; justify-content: space-between;
+}
+.strip-title { font-size: 11.5px; color: #94a3b8; }
+.leds-wrap { display: flex; gap: 8px; }
+.led-dot {
+  width: 15px; height: 15px; border-radius: 50%;
+  background: #1e293b; border: 1px solid #475569;
+  transition: all 0.1s;
+}
+.led-dot.on { background: #22c55e; border-color: #86efac; box-shadow: 0 0 9px #22c55e; }
+.led-dot.alarm { background: #ef4444; border-color: #fca5a5; box-shadow: 0 0 10px #ef4444; }
+
+/* 4 Hardware Keys */
+.keys-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.hw-key {
+  cursor: pointer; background: linear-gradient(180deg, #1e293b, #0f172a);
+  border: 1px solid #475569; border-radius: 8px; padding: 8px 4px;
+  color: #f1f5f9; display: flex; flex-direction: column; align-items: center; gap: 3px;
+}
+.hw-key:active { transform: translateY(2px); border-color: #38bdf8; }
+.k-cap { font-size: 12.5px; font-weight: 800; color: #38bdf8; font-family: "Consolas", monospace; }
+.k-desc { font-size: 10.5px; color: #94a3b8; }
+
+/* Sensor Cards */
+.sensor-card, .bt-box, .scope-card, .kernel-card, .console-card {
+  background: #0b1120; border: 1px solid #1e293b; border-radius: 9px; padding: 9px 11px;
+}
+.s-head {
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 12px; color: #cbd5e1; margin-bottom: 6px;
+}
+.s-head strong { color: #38bdf8; font-family: "Consolas", monospace; font-size: 12.5px; }
+input[type="range"] { width: 100%; accent-color: #0284c7; cursor: pointer; }
+.preset-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.chip-btn {
+  cursor: pointer; font-size: 11px; padding: 3px 8px; border-radius: 5px;
+  background: #1e293b; color: #cbd5e1; border: 1px solid #334155;
+}
+.chip-btn:hover { background: #334155; color: #fff; }
+.chip-btn.warn { border-color: #d97706; color: #fcd34d; }
+.chip-btn.danger { border-color: #dc2626; color: #fca5a5; }
+
+.bt-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 6px; }
+.bt-btn {
+  cursor: pointer; font-size: 11.5px; padding: 6px 4px; border-radius: 6px;
+  background: #172033; color: #cbd5e1; border: 1px solid #2d3f5e; font-weight: 600;
+}
+.bt-btn:hover { background: #253656; color: #fff; }
+.bt-btn.accent { background: #0c4a6e; border-color: #0284c7; color: #e0f2fe; }
+
+/* Scope & Kernel & Console */
+.scope-legend { display: flex; gap: 11px; font-size: 11px; margin-bottom: 5px; font-weight: 600; }
+.lg-pwm { color: #38bdf8; }
+.lg-lux { color: #facc15; }
+.lg-dist { color: #34d399; }
+.lg-temp { color: #fb923c; }
+#scopeCanvas { width: 100%; height: 138px; background: #050811; border-radius: 6px; display: block; }
+
+.tasks-bars { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; margin-top: 4px; }
+.t-row { display: flex; flex-direction: column; gap: 2px; }
+.t-lbl { display: flex; justify-content: space-between; font-size: 11px; color: #94a3b8; font-family: "Consolas", monospace; }
+.t-track { height: 7px; background: #1e293b; border-radius: 4px; overflow: hidden; }
+.t-fill { height: 100%; background: linear-gradient(90deg, #10b981, #38bdf8); border-radius: 4px; transition: width 0.2s; }
+
+.console-card { flex: 1; display: flex; flex-direction: column; }
+.mini-btn {
+  cursor: pointer; font-size: 11px; padding: 2px 8px; border-radius: 4px;
+  background: #1e293b; color: #93c5fd; border: 1px solid #3b82f6;
+}
+.console-pre {
+  background: #04070d; border: 1px solid #1e293b; border-radius: 6px;
+  padding: 7px 9px; font-family: "Consolas", monospace; font-size: 11px;
+  color: #a7f3d0; height: 135px; overflow-y: auto; white-space: pre-wrap; word-break: break-all;
+}
+.cmd-input-row { display: flex; gap: 6px; margin-top: 7px; }
+.cmd-input-row input {
+  flex: 1; background: #050811; border: 1px solid #334155; border-radius: 6px;
+  padding: 5px 9px; color: #f8fafc; font-size: 12px; font-family: "Consolas", monospace;
+}
+
+/* Classroom view: keep the original controls, with readable narrow layouts. */
+body { line-height: 1.5; }
+.topbar { gap: 14px; flex-wrap: wrap; padding: 14px 20px; }
+.brand, .top-actions { flex-wrap: wrap; }
+.brand { flex: 1 1 500px; }
+.brand h1 { flex-basis: 100%; font-size: 19px; letter-spacing: 0; }
+.top-actions { flex: 0 1 680px; justify-content: flex-end; gap: 8px; }
+.btn, .chip-btn, .bt-btn, .mini-btn { min-height: 32px; }
+button:disabled, input:disabled { opacity: .45; cursor: not-allowed; }
+button:focus-visible, input:focus-visible { outline: 2px solid #7dd3fc; outline-offset: 3px; }
+.status-pill[data-state="waiting"] .dot, .status-pill[data-state="stale"] .dot { background: #fbbf24; box-shadow: none; }
+.status-pill[data-state="offline"] .dot { background: #fb7185; box-shadow: none; }
+.simulation-note { margin: 10px 20px; padding: 9px 13px; border-left: 3px solid #38bdf8; background: #0b1d30; display: flex; gap: 14px; font-size: 12px; color: #b8d0e7; }
+.simulation-note strong { color: #7dd3fc; flex-shrink: 0; }
+.scenario-panel { margin: 0 20px; padding: 11px 15px; background: #101d31; border: 1px solid #2b4563; border-radius: 10px; display: grid; grid-template-columns: minmax(240px, 1fr) auto; gap: 7px 16px; }
+.scenario-intro h2 { font-size: 15px; }
+.scenario-intro p, #scenarioStatus { font-size: 12px; color: #adc0d6; }
+.scenario-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; }
+#scenarioStatus { grid-column: 1 / -1; color: #7dd3fc; }
+.cockpit-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.03fr) minmax(0, 1.08fr); align-items: start; }
+.panel, .panel > *, .right-hw-stack { min-width: 0; }
+.panel-hdr { flex-wrap: wrap; gap: 6px; align-items: start; }
+.panel-hdr h2 { font-size: 15px; }
+.panel-hdr .sub-badge { white-space: normal; }
+.displays-row { grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); }
+#oledCanvas { width: 100%; height: auto; max-width: 256px; margin: auto; }
+.bezel-label { color: #9aadc3; overflow-wrap: anywhere; }
+.actuators-row { grid-template-columns: 1fr; }
+.fan-card, .buzz-card { padding: 6px 8px; }
+.lamp-metrics, .led-strip-box { flex-wrap: wrap; gap: 8px; }
+.lamp-tube { background: #263245; box-shadow: none; }
+.s-head { flex-wrap: wrap; gap: 4px 10px; align-items: start; }
+.s-head > span { min-width: 0; }
+.s-head strong { margin-left: auto; }
+.field-note { font-size: 11px; color: #9bafc6; line-height: 1.55; }
+#distanceValidity { margin-top: 4px; }
+#distanceValidity[data-valid="0"] { color: #fda4af; }
+#distanceValidity[data-valid="1"] { color: #6ee7b7; }
+.scope-legend { flex-wrap: wrap; gap: 3px 12px; }
+#scopeCanvas { height: 112px; }
+.console-pre { height: 112px; }
+.cmd-input-row input { min-width: 0; }
+.cmd-input-row .btn { flex-shrink: 0; }
+.session-card, .timeline-card { background: #0b1120; border: 1px solid #1e293b; border-radius: 9px; padding: 9px 11px; }
+#captureSummary { font-size: 12px; color: #e2e8f0; font-variant-numeric: tabular-nums; }
+#eventTimeline { list-style: none; max-height: 140px; overflow: auto; margin-top: 7px; }
+#eventTimeline li { padding: 6px 0 6px 10px; border-left: 2px solid #334155; border-bottom: 1px solid #172337; font-size: 12px; overflow-wrap: anywhere; }
+#eventTimeline li[data-kind="firmware"] { border-left-color: #34d399; }
+#eventTimeline li[data-kind="error"] { border-left-color: #fb7185; }
+.event-meta { display: block; color: #91a7bf; font: 10.5px/1.5 Consolas, monospace; }
+.timeline-empty { color: #91a7bf; }
+.demo-banner { flex-wrap: wrap; gap: 6px; }
+.demo-chapter { white-space: normal; }
+.demo-sub { font-size: 12px; }
+@media (max-width: 1200px) {
+  .top-actions { flex: 1 1 100%; justify-content: flex-start; }
+  .cockpit-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .telemetry-panel { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .telemetry-panel .panel-hdr, .telemetry-panel .console-card { grid-column: 1 / -1; }
+  .scenario-panel { grid-template-columns: 1fr; }
+}
+@media (max-width: 700px) {
+  .topbar { padding: 12px; }
+  .brand { flex-basis: 100%; }
+  .brand h1 { font-size: 17px; }
+  .simulation-note { margin: 10px 12px; flex-direction: column; gap: 3px; }
+  .scenario-panel { margin: 0 12px; padding: 12px; }
+  .scenario-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cockpit-grid { grid-template-columns: 1fr; padding: 12px; gap: 12px; }
+  .telemetry-panel { display: flex; grid-column: auto; }
+  .panel { padding: 12px; }
+  .btn, .bt-btn, .chip-btn, .mini-btn { min-height: 40px; }
+  .keys-grid, .bt-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .k-desc { font-size: 11px; }
+  .top-actions { gap: 6px; }
+  .demo-banner { margin: 10px 12px 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+}

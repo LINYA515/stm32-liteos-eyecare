@@ -1,0 +1,8 @@
+# Keep signed-off assets, test captures and Keil files byte-identical on checkout.
+* -text
+*.axf binary
+*.glb binary
+*.mp4 binary
+*.pdf binary
+*.docx binary
+*.png binary

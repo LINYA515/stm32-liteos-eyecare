@@ -1,0 +1,99 @@
+{
+  "software": "6.3.0",
+  "database": "DB.6.0.30",
+  "mcu": "STM32F103ZCTx",
+  "target_model": "STM32F103ZCT6",
+  "package": "LQFP144",
+  "source_xml": "STM32F103Z(C-D-E)Tx.xml",
+  "ioc_sha256": "4ea481240a40f4a53977caff338896fef234bf80b56915c28d0bb0370b233140",
+  "cube_csv_sha256": "66353e97d1cbff1748b30b3c5b2eeaca9adc958ba2a3dd8972690d735aa31eec",
+  "xml_sha256": "15e45ce96062ddc899f1abc42ba402c224cac40ff71149a8df048dbdaed9767b",
+  "cli_return_code": 0,
+  "cli_excerpt": [
+    "config load <hardware>\\EyeCare_ZC\\EyeCare_ZC.ioc",
+    "OK",
+    "waitclock 3",
+    "OK",
+    "csv pinout <hardware>\\CubeMX_Pinout.csv",
+    "OK",
+    "isPluginError \"Clock Configuration\"",
+    "Clock Configuration Error: false",
+    "OK",
+    "isPluginError \"Pinout & Configuration\"",
+    "Pinout & Configuration Error: false",
+    "OK",
+    "exit",
+    "Bye bye"
+  ],
+  "compared_rows": 144,
+  "assigned_signals": 48,
+  "application_pins": 42,
+  "clock_pins": 4,
+  "debug_pins": 2,
+  "mismatches": 0,
+  "groups": {
+    "unused": 66,
+    "power": 27,
+    "clock": 4,
+    "status": 8,
+    "display": 11,
+    "system": 3,
+    "range": 2,
+    "light": 2,
+    "uart": 6,
+    "lamp": 3,
+    "fan": 2,
+    "debug": 2,
+    "key": 4,
+    "temp": 1,
+    "i2c": 2,
+    "sound": 1
+  },
+  "import_messages": [
+    "(OptionalMessage_ERROR) IP (DMA) : Parameter (Instance) has Id (ADC1) currently not set",
+    "(OptionalMessage_ERROR) IP (DMA) : Parameter (Direction) has Id (ADC1) currently not set",
+    "(OptionalMessage_ERROR) IP (DMA) : Parameter (PeriphInc) has Id (ADC1) currently not set",
+    "(OptionalMessage_ERROR) IP (DMA) : Parameter (MemInc) has Id (ADC1) currently not set",
+    "(OptionalMessage_ERROR) IP (DMA) : Parameter (PeriphDataAlignment) has Id (ADC1) currently not set",
+    "(OptionalMessage_ERROR) IP (DMA) : Parameter (MemDataAlignment) has Id (ADC1) currently not set",
+    "(OptionalMessage_ERROR) IP (DMA) : Parameter (Mode) has Id (ADC1) currently not set",
+    "(OptionalMessage_ERROR) IP (DMA) : Parameter (Priority) has Id (ADC1) currently not set",
+    "(OptionalMessage_ERROR) IP (DMA) : Parameter (Instance) has Id (USART1_TX) currently not set",
+    "(OptionalMessage_ERROR) IP (DMA) : Parameter (Direction) has Id (USART1_TX) currently not set",
+    "(OptionalMessage_ERROR) IP (DMA) : Parameter (PeriphInc) has Id (USART1_TX) currently not set",
+    "(OptionalMessage_ERROR) IP (DMA) : Parameter (MemInc) has Id (USART1_TX) currently not set",
+    "(OptionalMessage_ERROR) IP (DMA) : Parameter (PeriphDataAlignment) has Id (USART1_TX) currently not set",
+    "(OptionalMessage_ERROR) IP (DMA) : Parameter (MemDataAlignment) has Id (USART1_TX) currently not set",
+    "(OptionalMessage_ERROR) IP (DMA) : Parameter (Mode) has Id (USART1_TX) currently not set",
+    "(OptionalMessage_ERROR) IP (DMA) : Parameter (Priority) has Id (USART1_TX) currently not set"
+  ],
+  "code_only_generation_exit_code": 0,
+  "generated_HAL_crosscheck": {
+    "main.c": [
+      "RCC_PLLSOURCE_HSE",
+      "RCC_PLL_MUL9",
+      "RCC_ADCPCLK2_DIV6",
+      "RCC_RTCCLKSOURCE_LSE"
+    ],
+    "adc.c": [
+      "ADC_CHANNEL_2",
+      "ADC_CHANNEL_3",
+      "hdma_adc1.Instance = DMA1_Channel1",
+      "hdma_adc1.Init.Mode = DMA_CIRCULAR"
+    ],
+    "usart.c": [
+      "hdma_usart1_tx.Instance = DMA1_Channel4",
+      "hdma_usart1_tx.Init.Mode = DMA_NORMAL"
+    ],
+    "i2c.c": [
+      "hi2c1.Init.ClockSpeed = 400000"
+    ],
+    "tim.c": [
+      "htim1.Init.Period = 99",
+      "htim8.Init.Period = 65535",
+      "TIM_ICSELECTION_DIRECTTI",
+      "TIM_OCNPOLARITY_LOW"
+    ]
+  },
+  "generated_project_build": "Not used for the Keil/LiteOS-M build. No generated HAL target was compiled."
+}

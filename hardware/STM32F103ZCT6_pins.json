@@ -1,0 +1,1010 @@
+[
+  {
+    "position": 1,
+    "pin": "PE2",
+    "signal": "",
+    "label": "",
+    "group": "unused"
+  },
+  {
+    "position": 2,
+    "pin": "PE3",
+    "signal": "",
+    "label": "",
+    "group": "unused"
+  },
+  {
+    "position": 3,
+    "pin": "PE4",
+    "signal": "",
+    "label": "",
+    "group": "unused"
+  },
+  {
+    "position": 4,
+    "pin": "PE5",
+    "signal": "",
+    "label": "",
+    "group": "unused"
+  },
+  {
+    "position": 5,
+    "pin": "PE6",
+    "signal": "",
+    "label": "",
+    "group": "unused"
+  },
+  {
+    "position": 6,
+    "pin": "VBAT",
+    "signal": "",
+    "label": "",
+    "group": "power"
+  },
+  {
+    "position": 7,
+    "pin": "PC13-TAMPER-RTC",
+    "signal": "",
+    "label": "",
+    "group": "unused"
+  },
+  {
+    "position": 8,
+    "pin": "PC14-OSC32_IN",
+    "signal": "RCC_OSC32_IN",
+    "label": "LSE_IN",
+    "group": "clock"
+  },
+  {
+    "position": 9,
+    "pin": "PC15-OSC32_OUT",
+    "signal": "RCC_OSC32_OUT",
+    "label": "LSE_OUT",
+    "group": "clock"
+  },
+  {
+    "position": 10,
+    "pin": "PF0",
+    "signal": "GPIO_Output",
+    "label": "LED1",
+    "group": "status"
+  },
+  {
+    "position": 11,
+    "pin": "PF1",
+    "signal": "GPIO_Output",
+    "label": "LED2",
+    "group": "status"
+  },
+  {
+    "position": 12,
+    "pin": "PF2",
+    "signal": "GPIO_Output",
+    "label": "LED3",
+    "group": "status"
+  },
+  {
+    "position": 13,
+    "pin": "PF3",
+    "signal": "GPIO_Output",
+    "label": "LED4",
+    "group": "status"
+  },
+  {
+    "position": 14,
+    "pin": "PF4",
+    "signal": "GPIO_Output",
+    "label": "LED5",
+    "group": "status"
+  },
+  {
+    "position": 15,
+    "pin": "PF5",
+    "signal": "GPIO_Output",
+    "label": "LED6",
+    "group": "status"
+  },
+  {
+    "position": 16,
+    "pin": "VSS",
+    "signal": "",
+    "label": "",
+    "group": "power"
+  },
+  {
+    "position": 17,
+    "pin": "VDD",
+    "signal": "",
+    "label": "",
+    "group": "power"
+  },
+  {
+    "position": 18,
+    "pin": "PF6",
+    "signal": "GPIO_Output",
+    "label": "LED7",
+    "group": "status"
+  },
+  {
+    "position": 19,
+    "pin": "PF7",
+    "signal": "GPIO_Output",
+    "label": "LED8",
+    "group": "status"
+  },
+  {
+    "position": 20,
+    "pin": "PF8",
+    "signal": "GPIO_Output",
+    "label": "DIG1",
+    "group": "display"
+  },
+  {
+    "position": 21,
+    "pin": "PF9",
+    "signal": "GPIO_Output",
+    "label": "DIG2",
+    "group": "display"
+  },
+  {
+    "position": 22,
+    "pin": "PF10",
+    "signal": "GPIO_Output",
+    "label": "DIG3",
+    "group": "display"
+  },
+  {
+    "position": 23,
+    "pin": "OSC_IN",
+    "signal": "RCC_OSC_IN",
+    "label": "HSE_IN",
+    "group": "clock"
+  },
+  {
+    "position": 24,
+    "pin": "OSC_OUT",
+    "signal": "RCC_OSC_OUT",
+    "label": "HSE_OUT",
+    "group": "clock"
+  },
+  {
+    "position": 25,
+    "pin": "NRST",
+    "signal": "",
+    "label": "",
+    "group": "system"
+  },
+  {
+    "position": 26,
+    "pin": "PC0",
+    "signal": "GPIO_Output",
+    "label": "US_TRIG",
+    "group": "range"
+  },
+  {
+    "position": 27,
+    "pin": "PC1",
+    "signal": "",
+    "label": "",
+    "group": "unused"
+  },
+  {
+    "position": 28,
+    "pin": "PC2",
+    "signal": "",
+    "label": "",
+    "group": "unused"
+  },
+  {
+    "position": 29,
+    "pin": "PC3",
+    "signal": "",
+    "label": "",
+    "group": "unused"
+  },
+  {
+    "position": 30,
+    "pin": "VSSA",
+    "signal": "",
+    "label": "",
+    "group": "power"
+  },
+  {
+    "position": 31,
+    "pin": "VREF-",
+    "signal": "",
+    "label": "",
+    "group": "power"
+  },
+  {
+    "position": 32,
+    "pin": "VREF+",
+    "signal": "",
+    "label": "",
+    "group": "power"
+  },
+  {
+    "position": 33,
+    "pin": "VDDA",
+    "signal": "",
+    "label": "",
+    "group": "power"
+  },
+  {
+    "position": 34,
+    "pin": "PA0-WKUP",
+    "signal": "",
+    "label": "",
+    "group": "unused"
+  },
+  {
+    "position": 35,
+    "pin": "PA1",
+    "signal": "",
+    "label": "",
+    "group": "unused"
+  },
+  {
+    "position": 36,
+    "pin": "PA2",
+    "signal": "ADC1_IN2",
+    "label": "LDR",
+    "group": "light"
+  },
+  {
+    "position": 37,
+    "pin": "PA3",
+    "signal": "ADC1_IN3",
+    "label": "POT",
+    "group": "light"
+  },
+  {
+    "position": 38,
+    "pin": "VSS",
+    "signal": "",
+    "label": "",
+    "group": "power"
+  },
+  {
+    "position": 39,
+    "pin": "VDD",
+    "signal": "",
+    "label": "",
+    "group": "power"
+  },
+  {
+    "position": 40,
+    "pin": "PA4",
+    "signal": "",
+    "label": "",
+    "group": "unused"
+  },
+  {
+    "position": 41,
+    "pin": "PA5",
+    "signal": "SPI1_SCK",
+    "label": "SEG_CLK",
+    "group": "display"
+  },
+  {
+    "position": 42,
+    "pin": "PA6",
+    "signal": "",
+    "label": "",
+    "group": "unused"
+  },
+  {
+    "position": 43,
+    "pin": "PA7",
+    "signal": "SPI1_MOSI",
+    "label": "SEG_DATA",
+    "group": "display"
+  },
+  {
+    "position": 44,
+    "pin": "PC4",
+    "signal": "",
+    "label": "",
+    "group": "unused"
+  },
+  {
+    "position": 45,
+    "pin": "PC5",
+    "signal": "",
+    "label": "",
+    "group": "unused"
+  },
+  {
+    "position": 46,
+    "pin": "PB0",
+    "signal": "",
+    "label": "",
+    "group": "unused"
+  },
+  {
+    "position": 47,
+    "pin": "PB1",
+    "signal": "",
+    "label": "",
+    "group": "unused"
+  },
+  {
+    "position": 48,
+    "pin": "PB2",
+    "signal": "",
+    "label": "",
+    "group": "system"
+  },
+  {
+    "position": 49,
+    "pin": "PF11",
+    "signal": "GPIO_Output",
+    "label": "DIG4",
+    "group": "display"
+  },
+  {
+    "position": 50,
+    "pin": "PF12",
+    "signal": "GPIO_Output",
+    "label": "DIG5",
+    "group": "display"
+  },
+  {
+    "position": 51,
+    "pin": "VSS",
+    "signal": "",
+    "label": "",
+    "group": "power"
+  },
+  {
+    "position": 52,
+    "pin": "VDD",
+    "signal": "",
+    "label": "",
+    "group": "power"
+  },
+  {
+    "position": 53,
+    "pin": "PF13",
+    "signal": "GPIO_Output",
+    "label": "DIG6",
+    "group": "display"
+  },
+  {
+    "position": 54,
+    "pin": "PF14",
+    "signal": "GPIO_Output",
+    "label": "DIG7",
+    "group": "display"
+  },
+  {
+    "position": 55,
+    "pin": "PF15",
+    "signal": "GPIO_Output",
+    "label": "DIG8",
+    "group": "display"
+  },
+  {
+    "position": 56,
+    "pin": "PG0",
+    "signal": "",
+    "label": "",
+    "group": "unused"
+  },
+  {
+    "position": 57,
+    "pin": "PG1",
+    "signal": "",
+    "label": "",
+    "group": "unused"
+  },
+  {
+    "position": 58,
+    "pin": "PE7",
+    "signal": "",
+    "label": "",
+    "group": "unused"
+  },
+  {
+    "position": 59,
+    "pin": "PE8",
+    "signal": "",
+    "label": "",
+    "group": "unused"
+  },
+  {
+    "position": 60,
+    "pin": "PE9",
+    "signal": "",
+    "label": "",
+    "group": "unused"
+  },
+  {
+    "position": 61,
+    "pin": "VSS",
+    "signal": "",
+    "label": "",
+    "group": "power"
+  },
+  {
+    "position": 62,
+    "pin": "VDD",
+    "signal": "",
+    "label": "",
+    "group": "power"
+  },
+  {
+    "position": 63,
+    "pin": "PE10",
+    "signal": "",
+    "label": "",
+    "group": "unused"
+  },
+  {
+    "position": 64,
+    "pin": "PE11",
+    "signal": "",
+    "label": "",
+    "group": "unused"
+  },
+  {
+    "position": 65,
+    "pin": "PE12",
+    "signal": "",
+    "label": "",
+    "group": "unused"
+  },
+  {
+    "position": 66,
+    "pin": "PE13",
+    "signal": "",
+    "label": "",
+    "group": "unused"
+  },
+  {
+    "position": 67,
+    "pin": "PE14",
+    "signal": "",
+    "label": "",
+    "group": "unused"
+  },
+  {
+    "position": 68,
+    "pin": "PE15",
+    "signal": "",
+    "label": "",
+    "group": "unused"
+  },
+  {
+    "position": 69,
+    "pin": "PB10",
+    "signal": "USART3_TX",
+    "label": "BT_TX",
+    "group": "uart"
+  },
+  {
+    "position": 70,
+    "pin": "PB11",
+    "signal": "USART3_RX",
+    "label": "BT_RX",
+    "group": "uart"
+  },
+  {
+    "position": 71,
+    "pin": "VSS",
+    "signal": "",
+    "label": "",
+    "group": "power"
+  },
+  {
+    "position": 72,
+    "pin": "VDD",
+    "signal": "",
+    "label": "",
+    "group": "power"
+  },
+  {
+    "position": 73,
+    "pin": "PB12",
+    "signal": "",
+    "label": "",
+    "group": "unused"
+  },
+  {
+    "position": 74,
+    "pin": "PB13",
+    "signal": "TIM1_CH1N",
+    "label": "RGB_R",
+    "group": "lamp"
+  },
+  {
+    "position": 75,
+    "pin": "PB14",
+    "signal": "TIM1_CH2N",
+    "label": "RGB_G",
+    "group": "lamp"
+  },
+  {
+    "position": 76,
+    "pin": "PB15",
+    "signal": "TIM1_CH3N",
+    "label": "RGB_B",
+    "group": "lamp"
+  },
+  {
+    "position": 77,
+    "pin": "PD8",
+    "signal": "",
+    "label": "",
+    "group": "unused"
+  },
+  {
+    "position": 78,
+    "pin": "PD9",
+    "signal": "",
+    "label": "",
+    "group": "unused"
+  },
+  {
+    "position": 79,
+    "pin": "PD10",
+    "signal": "",
+    "label": "",
+    "group": "unused"
+  },
+  {
+    "position": 80,
+    "pin": "PD11",
+    "signal": "",
+    "label": "",
+    "group": "unused"
+  },
+  {
+    "position": 81,
+    "pin": "PD12",
+    "signal": "GPIO_Output",
+    "label": "FAN_A",
+    "group": "fan"
+  },
+  {
+    "position": 82,
+    "pin": "PD13",
+    "signal": "GPIO_Output",
+    "label": "FAN_B",
+    "group": "fan"
+  },
+  {
+    "position": 83,
+    "pin": "VSS",
+    "signal": "",
+    "label": "",
+    "group": "power"
+  },
+  {
+    "position": 84,
+    "pin": "VDD",
+    "signal": "",
+    "label": "",
+    "group": "power"
+  },
+  {
+    "position": 85,
+    "pin": "PD14",
+    "signal": "",
+    "label": "",
+    "group": "unused"
+  },
+  {
+    "position": 86,
+    "pin": "PD15",
+    "signal": "",
+    "label": "",
+    "group": "unused"
+  },
+  {
+    "position": 87,
+    "pin": "PG2",
+    "signal": "",
+    "label": "",
+    "group": "unused"
+  },
+  {
+    "position": 88,
+    "pin": "PG3",
+    "signal": "",
+    "label": "",
+    "group": "unused"
+  },
+  {
+    "position": 89,
+    "pin": "PG4",
+    "signal": "",
+    "label": "",
+    "group": "unused"
+  },
+  {
+    "position": 90,
+    "pin": "PG5",
+    "signal": "",
+    "label": "",
+    "group": "unused"
+  },
+  {
+    "position": 91,
+    "pin": "PG6",
+    "signal": "",
+    "label": "",
+    "group": "unused"
+  },
+  {
+    "position": 92,
+    "pin": "PG7",
+    "signal": "",
+    "label": "",
+    "group": "unused"
+  },
+  {
+    "position": 93,
+    "pin": "PG8",
+    "signal": "",
+    "label": "",
+    "group": "unused"
+  },
+  {
+    "position": 94,
+    "pin": "VSS",
+    "signal": "",
+    "label": "",
+    "group": "power"
+  },
+  {
+    "position": 95,
+    "pin": "VDD",
+    "signal": "",
+    "label": "",
+    "group": "power"
+  },
+  {
+    "position": 96,
+    "pin": "PC6",
+    "signal": "TIM8_CH1",
+    "label": "US_ECHO",
+    "group": "range"
+  },
+  {
+    "position": 97,
+    "pin": "PC7",
+    "signal": "",
+    "label": "",
+    "group": "unused"
+  },
+  {
+    "position": 98,
+    "pin": "PC8",
+    "signal": "",
+    "label": "",
+    "group": "unused"
+  },
+  {
+    "position": 99,
+    "pin": "PC9",
+    "signal": "",
+    "label": "",
+    "group": "unused"
+  },
+  {
+    "position": 100,
+    "pin": "PA8",
+    "signal": "GPIO_Output",
+    "label": "SEG_LATCH",
+    "group": "display"
+  },
+  {
+    "position": 101,
+    "pin": "PA9",
+    "signal": "USART1_TX",
+    "label": "USB_TX",
+    "group": "uart"
+  },
+  {
+    "position": 102,
+    "pin": "PA10",
+    "signal": "USART1_RX",
+    "label": "USB_RX",
+    "group": "uart"
+  },
+  {
+    "position": 103,
+    "pin": "PA11",
+    "signal": "",
+    "label": "",
+    "group": "unused"
+  },
+  {
+    "position": 104,
+    "pin": "PA12",
+    "signal": "",
+    "label": "",
+    "group": "unused"
+  },
+  {
+    "position": 105,
+    "pin": "PA13",
+    "signal": "SYS_JTMS-SWDIO",
+    "label": "SWDIO",
+    "group": "debug"
+  },
+  {
+    "position": 106,
+    "pin": "NC",
+    "signal": "",
+    "label": "",
+    "group": "unused"
+  },
+  {
+    "position": 107,
+    "pin": "VSS",
+    "signal": "",
+    "label": "",
+    "group": "power"
+  },
+  {
+    "position": 108,
+    "pin": "VDD",
+    "signal": "",
+    "label": "",
+    "group": "power"
+  },
+  {
+    "position": 109,
+    "pin": "PA14",
+    "signal": "SYS_JTCK-SWCLK",
+    "label": "SWCLK",
+    "group": "debug"
+  },
+  {
+    "position": 110,
+    "pin": "PA15",
+    "signal": "",
+    "label": "",
+    "group": "unused"
+  },
+  {
+    "position": 111,
+    "pin": "PC10",
+    "signal": "UART4_TX",
+    "label": "SIM_TX",
+    "group": "uart"
+  },
+  {
+    "position": 112,
+    "pin": "PC11",
+    "signal": "UART4_RX",
+    "label": "SIM_RX",
+    "group": "uart"
+  },
+  {
+    "position": 113,
+    "pin": "PC12",
+    "signal": "",
+    "label": "",
+    "group": "unused"
+  },
+  {
+    "position": 114,
+    "pin": "PD0",
+    "signal": "",
+    "label": "",
+    "group": "unused"
+  },
+  {
+    "position": 115,
+    "pin": "PD1",
+    "signal": "",
+    "label": "",
+    "group": "unused"
+  },
+  {
+    "position": 116,
+    "pin": "PD2",
+    "signal": "",
+    "label": "",
+    "group": "unused"
+  },
+  {
+    "position": 117,
+    "pin": "PD3",
+    "signal": "",
+    "label": "",
+    "group": "unused"
+  },
+  {
+    "position": 118,
+    "pin": "PD4",
+    "signal": "",
+    "label": "",
+    "group": "unused"
+  },
+  {
+    "position": 119,
+    "pin": "PD5",
+    "signal": "",
+    "label": "",
+    "group": "unused"
+  },
+  {
+    "position": 120,
+    "pin": "VSS",
+    "signal": "",
+    "label": "",
+    "group": "power"
+  },
+  {
+    "position": 121,
+    "pin": "VDD",
+    "signal": "",
+    "label": "",
+    "group": "power"
+  },
+  {
+    "position": 122,
+    "pin": "PD6",
+    "signal": "GPIO_EXTI6",
+    "label": "KB3",
+    "group": "key"
+  },
+  {
+    "position": 123,
+    "pin": "PD7",
+    "signal": "GPIO_EXTI7",
+    "label": "KB4",
+    "group": "key"
+  },
+  {
+    "position": 124,
+    "pin": "PG9",
+    "signal": "",
+    "label": "",
+    "group": "unused"
+  },
+  {
+    "position": 125,
+    "pin": "PG10",
+    "signal": "",
+    "label": "",
+    "group": "unused"
+  },
+  {
+    "position": 126,
+    "pin": "PG11",
+    "signal": "GPIO_Output",
+    "label": "TEMP_DQ",
+    "group": "temp"
+  },
+  {
+    "position": 127,
+    "pin": "PG12",
+    "signal": "",
+    "label": "",
+    "group": "unused"
+  },
+  {
+    "position": 128,
+    "pin": "PG13",
+    "signal": "",
+    "label": "",
+    "group": "unused"
+  },
+  {
+    "position": 129,
+    "pin": "PG14",
+    "signal": "",
+    "label": "",
+    "group": "unused"
+  },
+  {
+    "position": 130,
+    "pin": "VSS",
+    "signal": "",
+    "label": "",
+    "group": "power"
+  },
+  {
+    "position": 131,
+    "pin": "VDD",
+    "signal": "",
+    "label": "",
+    "group": "power"
+  },
+  {
+    "position": 132,
+    "pin": "PG15",
+    "signal": "",
+    "label": "",
+    "group": "unused"
+  },
+  {
+    "position": 133,
+    "pin": "PB3",
+    "signal": "",
+    "label": "",
+    "group": "unused"
+  },
+  {
+    "position": 134,
+    "pin": "PB4",
+    "signal": "",
+    "label": "",
+    "group": "unused"
+  },
+  {
+    "position": 135,
+    "pin": "PB5",
+    "signal": "",
+    "label": "",
+    "group": "unused"
+  },
+  {
+    "position": 136,
+    "pin": "PB6",
+    "signal": "I2C1_SCL",
+    "label": "I2C_SCL",
+    "group": "i2c"
+  },
+  {
+    "position": 137,
+    "pin": "PB7",
+    "signal": "I2C1_SDA",
+    "label": "I2C_SDA",
+    "group": "i2c"
+  },
+  {
+    "position": 138,
+    "pin": "BOOT0",
+    "signal": "",
+    "label": "",
+    "group": "system"
+  },
+  {
+    "position": 139,
+    "pin": "PB8",
+    "signal": "TIM4_CH3",
+    "label": "BUZZER",
+    "group": "sound"
+  },
+  {
+    "position": 140,
+    "pin": "PB9",
+    "signal": "",
+    "label": "",
+    "group": "unused"
+  },
+  {
+    "position": 141,
+    "pin": "PE0",
+    "signal": "GPIO_EXTI0",
+    "label": "KB1",
+    "group": "key"
+  },
+  {
+    "position": 142,
+    "pin": "PE1",
+    "signal": "GPIO_EXTI1",
+    "label": "KB2",
+    "group": "key"
+  },
+  {
+    "position": 143,
+    "pin": "VSS",
+    "signal": "",
+    "label": "",
+    "group": "power"
+  },
+  {
+    "position": 144,
+    "pin": "VDD",
+    "signal": "",
+    "label": "",
+    "group": "power"
+  }
+]

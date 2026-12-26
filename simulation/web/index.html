@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>智能护眼学习桌面伴侣 — STM32F103ZCT6 + OpenHarmony LiteOS-M 数字孪生实验台</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="chip-tag">STM32F103ZCT6 · 72MHz</span>
+      <span class="os-tag">OpenHarmony LiteOS-M · CMSIS-RTOS2</span>
+      <h1>学习桌面伴侣 · 固件仿真实验台</h1>
+    </div>
+    <div class="top-actions">
+      <div class="status-pill" id="connPill" data-state="waiting"><span class="dot"></span><span id="connText">等待仿真遥测</span></div>
+      <div class="rtc-pill" id="rtcDisplay">RTC --:--:--</div>
+      <button class="btn btn-primary" id="btnDemo">▶ 自动答辩演示</button>
+      <button class="btn btn-outline" id="btnAudio">🔇 开启蜂鸣器音效</button>
+      <button class="btn btn-outline" id="btnCsv">请求固件历史 CSV</button>
+      <button class="btn btn-outline" id="btnExportTelemetry" disabled>下载本次遥测 CSV</button>
+    </div>
+  </header>
+
+  <aside class="simulation-note">
+    <strong>RENODE 仿真 · 课堂演示</strong>
+    <span>输入是人工注入的仿真激励；读数与事件来自固件回传。未进行实物测量，不代表照度校准、真实色温或医疗功效。</span>
+  </aside>
+
+  <section class="scenario-panel" aria-labelledby="scenarioTitle">
+    <div class="scenario-intro"><h2 id="scenarioTitle">一键复现学习场景</h2><p>先恢复演示基线，再等待固件回传确认。场景会重置番茄钟并设为 1×；结束后可继续手动操作。</p></div>
+    <div class="scenario-actions">
+      <button class="btn btn-primary" data-scenario="study">开始专注学习</button>
+      <button class="btn btn-outline" data-scenario="near">过近提醒 → 恢复</button>
+      <button class="btn btn-outline" data-scenario="noecho">测距无回波 → 恢复</button>
+      <button class="btn btn-outline" data-scenario="thermal">温升 / 故障 → 恢复</button>
+      <button class="btn btn-outline" id="btnStopScene" disabled>停止并恢复测距</button>
+    </div>
+    <p id="scenarioStatus" role="status" aria-live="polite">等待实时遥测接入后可运行场景。</p>
+  </section>
+
+  <div class="demo-banner hidden" id="demoBanner">
+    <div class="demo-chapter" id="demoChapter">第一章</div>
+    <div class="demo-sub" id="demoSub">正在演示...</div>
+  </div>
+
+  <main class="cockpit-grid">
+    <!-- Left Column: Virtual STM32 Development Board & Peripherals -->
+    <section class="panel board-panel">
+      <div class="panel-hdr">
+        <h2>01 · 固件输出与虚拟外设</h2>
+        <span class="sub-badge" id="modeBadge">等待固件状态</span>
+      </div>
+
+      <!-- RGB Eye-Care Desk Lamp Diffuser -->
+      <div class="lamp-box" id="lampBox">
+        <div class="lamp-tube" id="lampTube"></div>
+        <div class="lamp-metrics">
+          <span>TIM1 互补 PWM 亮度：<strong id="valBright">--</strong></span>
+          <span>RGB 占空比：<strong id="valRgb">--</strong></span>
+        </div>
+      </div>
+
+      <!-- Dual Display Row: SSD1306 128x64 I2C1 OLED + SPI1 74HC595 8-Digit 7-Seg -->
+      <div class="displays-row">
+        <div class="oled-bezel">
+          <div class="bezel-label">I2C1 · SSD1306 128×64 OLED (PB6/PB7)</div>
+          <canvas id="oledCanvas" width="256" height="128"></canvas>
+        </div>
+
+        <div class="right-hw-stack">
+          <div class="seg-bezel">
+            <div class="bezel-label">SPI1 + 74HC595 · 8位数码管 (PA5/PA7/PA8)</div>
+            <canvas id="segCanvas" width="236" height="52"></canvas>
+          </div>
+
+          <div class="actuators-row">
+            <div class="fan-card">
+              <svg class="fan-svg" id="fanSvg" viewBox="0 0 64 64">
+                <circle cx="32" cy="32" r="29" fill="none" stroke="#334155" stroke-width="3"/>
+                <g id="fanBlades">
+                  <path d="M32 32 C26 12, 38 12, 32 6 C42 14, 40 26, 32 32 Z" fill="#38bdf8"/>
+                  <path d="M32 32 C52 26, 52 38, 58 32 C50 42, 38 40, 32 32 Z" fill="#38bdf8"/>
+                  <path d="M32 32 C38 52, 26 52, 32 58 C22 50, 24 38, 32 32 Z" fill="#38bdf8"/>
+                  <path d="M32 32 C12 38, 12 26, 6 32 C14 22, 26 24, 32 32 Z" fill="#38bdf8"/>
+                  <circle cx="32" cy="32" r="6" fill="#94a3b8"/>
+                </g>
+              </svg>
+              <div class="act-info">
+                <div class="act-title">L9110S 风扇</div>
+                <div class="act-val" id="valFan">等待遥测</div>
+              </div>
+            </div>
+
+            <div class="buzz-card" id="buzzCard">
+              <div class="buzz-icon">🔔</div>
+              <div class="act-info">
+                <div class="act-title">TIM4 蜂鸣器</div>
+                <div class="act-val" id="valBuzz">等待遥测</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PF0..PF7 8 Progress LEDs -->
+      <div class="led-strip-box">
+        <span class="strip-title">GPIOF (PF0~PF7) 番茄钟进度与状态指示灯：</span>
+        <div class="leds-wrap" id="ledsWrap"></div>
+      </div>
+
+      <!-- 4 Hardware Pushbuttons (EXTI0, EXTI1, EXTI6, EXTI7) -->
+      <div class="keys-grid">
+        <button class="hw-key" data-key="1">
+          <span class="k-cap">KB1</span>
+          <span class="k-desc">调光模式 (PE0/EXTI0)</span>
+        </button>
+        <button class="hw-key" data-key="2">
+          <span class="k-cap">KB2</span>
+          <span class="k-desc">番茄启停 (PE1/EXTI1)</span>
+        </button>
+        <button class="hw-key" data-key="3">
+          <span class="k-cap">KB3</span>
+          <span class="k-desc">OLED翻页 (PD6/EXTI6)</span>
+        </button>
+        <button class="hw-key" data-key="4">
+          <span class="k-cap">KB4</span>
+          <span class="k-desc">消音/色温 (PD7/EXTI7)</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Center Column: Physical Sensor Stimuli & Bluetooth Wireless Control -->
+    <section class="panel control-panel">
+      <div class="panel-hdr">
+        <h2>02 · 仿真输入与串口控制</h2>
+        <span class="sub-badge" id="postureBadge">等待距离状态</span>
+      </div>
+
+      <div class="sensor-card">
+        <div class="s-head">
+          <span>☀️ 光敏电阻环境照度 (PA2 / ADC1_IN2 + DMA1)</span>
+          <strong id="lblLux">-- lx</strong>
+        </div>
+        <input type="range" id="sldLux" aria-label="注入环境照度" min="0" max="1000" value="450" />
+        <div class="preset-row">
+          <button class="chip-btn" data-sim="SIM LUX 80">深夜暗光 80 lx</button>
+          <button class="chip-btn" data-sim="SIM LUX 240">阴天室内 240 lx</button>
+          <button class="chip-btn" data-sim="SIM LUX 520">明亮书桌 520 lx</button>
+        </div>
+      </div>
+
+      <div class="sensor-card">
+        <div class="s-head">
+          <span>🎛️ 手动调光旋钮电位器 (PA3 / ADC1_IN3 + DMA1)</span>
+          <strong id="lblPot">--</strong>
+        </div>
+        <input type="range" id="sldPot" aria-label="注入电位器 ADC 原始值" min="0" max="4095" value="2048" />
+      </div>
+
+      <div class="sensor-card">
+        <div class="s-head">
+          <span>📏 HC-SR04 超声波用眼距离 (PC6 / TIM8_CH1 输入捕获)</span>
+          <strong id="lblDist">等待遥测</strong>
+        </div>
+        <input type="range" id="sldDist" aria-label="注入测距值，0 为无回波" min="0" max="160" value="55" />
+        <p class="field-note" id="distanceValidity">distok：等待固件字段（0 不可用 / 1 有效）</p>
+        <div class="preset-row">
+          <button class="chip-btn warn" data-sim="SIM DIST 21">低头过近 21 cm</button>
+          <button class="chip-btn" data-sim="SIM DIST 55" id="btnDistanceRecover">恢复测距 55 cm</button>
+          <button class="chip-btn" data-sim="SIM DIST 155">离开书桌 155 cm</button>
+          <button class="chip-btn danger" data-sim="SIM DIST 0" id="btnNoEcho">无回波 SIM DIST 0</button>
+        </div>
+      </div>
+
+      <div class="sensor-card">
+        <div class="s-head">
+          <span>🌡️ DS18B20 桌面单总线温度 (PG11 / CRC-8 校验)</span>
+          <strong id="lblTemp">-- ℃</strong>
+        </div>
+        <input type="range" id="sldTemp" aria-label="注入温度，单位 0.1 摄氏度" min="180" max="350" value="254" />
+        <div class="preset-row">
+          <button class="chip-btn" data-sim="SIM TFAULT 0;SIM TEMP 254">正常 25.4℃</button>
+          <button class="chip-btn" data-sim="SIM TFAULT 0;SIM TEMP 295">超温 29.5℃ (启风扇)</button>
+          <button class="chip-btn danger" data-sim="SIM TFAULT 2">注入 CRC8 故障</button>
+          <button class="chip-btn danger" data-sim="SIM TFAULT 1">模拟传感器断线</button>
+        </div>
+      </div>
+
+      <div class="bt-box">
+        <div class="s-head">
+          <span>📱 USART3 控制协议仿真 (PB10/PB11，非真实无线链路)</span>
+          <strong id="lblPomo">等待计时状态</strong>
+        </div>
+        <div class="bt-grid">
+          <button class="bt-btn" data-bt="MODE AUTO">前馈补光</button>
+          <button class="bt-btn" data-bt="MODE MANUAL">手动调光</button>
+          <button class="bt-btn" data-bt="COLOR FOCUS">名义5500K专注</button>
+          <button class="bt-btn" data-bt="COLOR WARM">名义4000K暖光</button>
+          <button class="bt-btn" data-bt="COLOR REST">名义2700K休息</button>
+          <button class="bt-btn accent" data-bt="POMO START">启动番茄钟</button>
+          <button class="bt-btn" data-bt="POMO PAUSE">暂停计时</button>
+          <button class="bt-btn" data-bt="POMO RESET">重置番茄</button>
+          <button class="bt-btn" data-bt="SPEED 1">1× 正常流速</button>
+          <button class="bt-btn accent" data-bt="SPEED 60">60× 答辩倍速</button>
+          <button class="bt-btn" data-bt="PAGE 1">OLED 首页</button>
+          <button class="bt-btn" data-bt="PAGE 3">OLED 内核页</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Column: Oscilloscope, OpenHarmony LiteOS-M Monitor & Serial Consoles -->
+    <section class="panel telemetry-panel">
+      <div class="panel-hdr">
+        <h2>03 · 实收遥测与内核监控</h2>
+        <span class="sub-badge" id="tickBadge">Tick: --</span>
+      </div>
+
+      <div class="scope-card">
+        <div class="scope-legend">
+          <span class="lg-pwm">■ PWM 0–100%</span>
+          <span class="lg-lux">■ 光照 0–1000 lx</span>
+          <span class="lg-dist">■ 距离 0–160 cm</span>
+          <span class="lg-temp">■ 温度 15–40℃</span>
+        </div>
+        <canvas id="scopeCanvas" width="460" height="145"></canvas>
+        <p class="field-note">各通道按图例范围缩放；无效传感器数据留空。仅绘制收到的实时帧，最近 140 帧。</p>
+      </div>
+
+      <div class="session-card">
+        <div class="s-head"><span>本页采集会话 · 仿真数据</span><button class="mini-btn" id="btnNewSession" title="清空当前页采集缓存并重新记录，请先下载需要保留的 CSV">新建采集（清空）</button></div>
+        <p id="captureSummary">尚未收到实时帧；网关缓存不计入导出。</p>
+        <p class="field-note" id="captureRange">CSV 保留原始字段、接收时间与固件 Tick；刷新页面结束当前采集。</p>
+        <p class="field-note">CSV：dist 为 cm，temp 为 0.1℃；distok=0 时 dist 是保留值，不能作有效测量使用。刷新或新建采集前请先下载。</p>
+      </div>
+
+      <div class="timeline-card">
+        <div class="s-head"><span>事件时间线</span><span class="field-note">最近 100 条 · 新事件在上</span></div>
+        <p class="field-note">本机接收 / 操作时间；“固件”事件由遥测状态变化产生。请求接收不等于固件执行成功。</p>
+        <ol id="eventTimeline" aria-label="实际发生的仿真操作和固件状态变化"><li class="timeline-empty">等待实际事件…</li></ol>
+      </div>
+
+      <div class="kernel-card">
+        <div class="s-head">
+          <span>⚙️ OpenHarmony LiteOS-M 内存与六任务栈峰值水位</span>
+          <strong id="lblHeap">Free: -- / 24576 B</strong>
+        </div>
+        <div class="tasks-bars" id="tasksBars"></div>
+      </div>
+
+      <div class="console-card">
+        <div class="s-head">
+          <span>💻 USART1 (DMA) 上位机日志 &amp; USART3 蓝牙报文</span>
+          <button class="mini-btn" id="btnStatus">查询 STATUS</button>
+        </div>
+        <pre class="console-pre" id="consolePre">等待固件遥测流接入...</pre>
+        <div class="cmd-input-row">
+          <input type="text" id="txtCmd" aria-label="串口命令" placeholder="如 STATUS、LUX 550、SIM DIST 0" />
+          <button class="btn btn-primary" id="btnSendCmd">发送</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

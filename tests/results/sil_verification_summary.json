@@ -1,0 +1,443 @@
+{
+  "tests": [
+    {
+      "id": "TC-01",
+      "name": "内核启动与遥测链路",
+      "pass": true,
+      "detail": "free_heap=6652B peak=17924B stk=7/12/13/7/15/41 rate=19.7Hz rtcsrc=0"
+    },
+    {
+      "id": "TC-02",
+      "name": "环境光前馈恒照度调光",
+      "pass": true,
+      "detail": "max|duty-expected|=2%  desk-lux model error<= 2.4%  rise10-90=558ms settle=558ms"
+    },
+    {
+      "id": "TC-03",
+      "name": "EXTI 按键/旋钮/串口配色",
+      "pass": true,
+      "detail": "key->mode latency=101ms bright=80% warm RGB=(80,62,33)"
+    },
+    {
+      "id": "TC-04",
+      "name": "超声波近距判决(5s 持续窗)",
+      "pass": true,
+      "detail": "detected 5/5, latency 5480~5684 ms; short-lean false alarms 0/5; spike alarms 0/10, filtered dev<= 0 cm"
+    },
+    {
+      "id": "TC-05",
+      "name": "DS18B20 回差与故障降级",
+      "pass": true,
+      "detail": "fan seq=[0, 0, 0, 1, 1, 1, 1, 0, 1] (expected [0, 0, 0, 1, 1, 1, 1, 0, 1]); CRC fault detect=1167ms, presence fault detect=1014ms, recovery=508ms"
+    },
+    {
+      "id": "TC-06",
+      "name": "离座待机与回座恢复",
+      "pass": true,
+      "detail": "50% -> 10% (away->standby 3653 ms @60x), restore 1116 ms"
+    },
+    {
+      "id": "TC-07",
+      "name": "久坐 40 min 提醒",
+      "pass": true,
+      "detail": "sedentary alarm at seated=2406s (threshold 2400 s)"
+    },
+    {
+      "id": "TC-08",
+      "name": "番茄钟 专注→休息→空闲",
+      "pass": true,
+      "detail": "focus->break at 2029 ms (2 min @60x), done=1, break CT=2"
+    },
+    {
+      "id": "TC-09",
+      "name": "USART1 历史导出",
+      "pass": true,
+      "detail": "38 rows, column check=ok"
+    },
+    {
+      "id": "TC-10",
+      "name": "静音保留久坐记录",
+      "pass": true,
+      "detail": "mute=1 sed=1 seat_s=2407"
+    },
+    {
+      "id": "TC-11",
+      "name": "无回波不判离座",
+      "pass": true,
+      "detail": "84 frames, no standby, seated_s=2431"
+    },
+    {
+      "id": "TC-12",
+      "name": "有效离座满十分钟重置",
+      "pass": true,
+      "detail": "60x reset=10052ms, return dist=55cm"
+    },
+    {
+      "id": "TC-13",
+      "name": "历史无效读数留空",
+      "pass": true,
+      "detail": "invalid rows=3"
+    },
+    {
+      "id": "TC-14",
+      "name": "距离边界与中断后重新计时",
+      "pass": true,
+      "detail": "30cm frames=113, gap reset=True, renewed 29cm alarm=5173ms"
+    }
+  ],
+  "metrics": {
+    "telemetry": {
+      "mean_period_ms": 50.7,
+      "stdev_period_ms": 0.5,
+      "rate_hz": 19.71
+    },
+    "dimming_curve": [
+      {
+        "ambient_lux": 550,
+        "duty_pct": 0,
+        "expected_pct": 0,
+        "desk_lux_model": 550.0
+      },
+      {
+        "ambient_lux": 450,
+        "duty_pct": 8,
+        "expected_pct": 8,
+        "desk_lux_model": 498.0
+      },
+      {
+        "ambient_lux": 380,
+        "duty_pct": 20,
+        "expected_pct": 20,
+        "desk_lux_model": 500.0
+      },
+      {
+        "ambient_lux": 300,
+        "duty_pct": 33,
+        "expected_pct": 33,
+        "desk_lux_model": 498.0
+      },
+      {
+        "ambient_lux": 220,
+        "duty_pct": 46,
+        "expected_pct": 46,
+        "desk_lux_model": 496.0
+      },
+      {
+        "ambient_lux": 150,
+        "duty_pct": 58,
+        "expected_pct": 58,
+        "desk_lux_model": 498.0
+      },
+      {
+        "ambient_lux": 80,
+        "duty_pct": 70,
+        "expected_pct": 70,
+        "desk_lux_model": 500.0
+      },
+      {
+        "ambient_lux": 20,
+        "duty_pct": 78,
+        "expected_pct": 80,
+        "desk_lux_model": 488.0
+      }
+    ],
+    "dimming_step": {
+      "from_lux": 520,
+      "to_lux": 100,
+      "duty_start": 0,
+      "duty_final": 64,
+      "rise_10_90_ms": 558,
+      "settling_ms": 558,
+      "samples": [
+        {
+          "t_ms": -51,
+          "duty": 0
+        },
+        {
+          "t_ms": 0,
+          "duty": 8
+        },
+        {
+          "t_ms": 51,
+          "duty": 8
+        },
+        {
+          "t_ms": 102,
+          "duty": 16
+        },
+        {
+          "t_ms": 152,
+          "duty": 24
+        },
+        {
+          "t_ms": 203,
+          "duty": 24
+        },
+        {
+          "t_ms": 253,
+          "duty": 32
+        },
+        {
+          "t_ms": 304,
+          "duty": 40
+        },
+        {
+          "t_ms": 355,
+          "duty": 40
+        },
+        {
+          "t_ms": 406,
+          "duty": 48
+        },
+        {
+          "t_ms": 457,
+          "duty": 48
+        },
+        {
+          "t_ms": 508,
+          "duty": 56
+        },
+        {
+          "t_ms": 558,
+          "duty": 64
+        },
+        {
+          "t_ms": 609,
+          "duty": 64
+        },
+        {
+          "t_ms": 660,
+          "duty": 64
+        },
+        {
+          "t_ms": 711,
+          "duty": 64
+        },
+        {
+          "t_ms": 761,
+          "duty": 64
+        },
+        {
+          "t_ms": 812,
+          "duty": 64
+        },
+        {
+          "t_ms": 863,
+          "duty": 64
+        },
+        {
+          "t_ms": 913,
+          "duty": 64
+        },
+        {
+          "t_ms": 965,
+          "duty": 64
+        },
+        {
+          "t_ms": 1015,
+          "duty": 64
+        },
+        {
+          "t_ms": 1066,
+          "duty": 64
+        },
+        {
+          "t_ms": 1116,
+          "duty": 64
+        },
+        {
+          "t_ms": 1167,
+          "duty": 64
+        },
+        {
+          "t_ms": 1218,
+          "duty": 64
+        },
+        {
+          "t_ms": 1268,
+          "duty": 64
+        },
+        {
+          "t_ms": 1319,
+          "duty": 64
+        },
+        {
+          "t_ms": 1370,
+          "duty": 64
+        },
+        {
+          "t_ms": 1421,
+          "duty": 64
+        },
+        {
+          "t_ms": 1472,
+          "duty": 64
+        },
+        {
+          "t_ms": 1522,
+          "duty": 64
+        },
+        {
+          "t_ms": 1573,
+          "duty": 64
+        },
+        {
+          "t_ms": 1624,
+          "duty": 64
+        },
+        {
+          "t_ms": 1674,
+          "duty": 64
+        },
+        {
+          "t_ms": 1725,
+          "duty": 64
+        },
+        {
+          "t_ms": 1776,
+          "duty": 64
+        },
+        {
+          "t_ms": 1827,
+          "duty": 64
+        },
+        {
+          "t_ms": 1877,
+          "duty": 64
+        },
+        {
+          "t_ms": 1928,
+          "duty": 64
+        }
+      ]
+    },
+    "warm_rgb": [
+      80,
+      62,
+      33
+    ],
+    "near_eye": {
+      "long_lean_trials": 5,
+      "detected": 5,
+      "latency_ms": [
+        5480,
+        5480,
+        5531,
+        5684,
+        5583
+      ],
+      "latency_mean_ms": 5552.0,
+      "latency_min_ms": 5480,
+      "latency_max_ms": 5684,
+      "short_lean_trials": 5,
+      "false_alarms": 0,
+      "spike_trials": 10,
+      "spike_alarms": 0,
+      "spike_max_filtered_dev_cm": 0
+    },
+    "temperature": {
+      "trace": [
+        {
+          "temp_c": 25.5,
+          "fan": 0,
+          "fault": 0
+        },
+        {
+          "temp_c": 27.5,
+          "fan": 0,
+          "fault": 0
+        },
+        {
+          "temp_c": 28.4,
+          "fan": 0,
+          "fault": 0
+        },
+        {
+          "temp_c": 28.6,
+          "fan": 1,
+          "fault": 0
+        },
+        {
+          "temp_c": 29.2,
+          "fan": 1,
+          "fault": 0
+        },
+        {
+          "temp_c": 27.4,
+          "fan": 1,
+          "fault": 0
+        },
+        {
+          "temp_c": 26.6,
+          "fan": 1,
+          "fault": 0
+        },
+        {
+          "temp_c": 26.4,
+          "fan": 0,
+          "fault": 0
+        },
+        {
+          "temp_c": 29.5,
+          "fan": 1,
+          "fault": 0
+        }
+      ],
+      "expected_fan": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "crc_fault_detect_ms": 1167,
+      "presence_fault_detect_ms": 1014,
+      "recovery_ms": 508,
+      "fan_after_fault": 0
+    },
+    "standby": {
+      "active_pct": 50,
+      "standby_pct": 10,
+      "away_to_standby_ms_at_60x": 3653,
+      "restore_ms": 1116
+    },
+    "sedentary_trigger_seated_s": 2406,
+    "echo_loss": {
+      "muted_seated_s": 2407,
+      "held_seated_s": 2431,
+      "invalid_window_ms": 4214,
+      "rest_reset_ms_60x": 10052,
+      "transition_tick": 163054,
+      "start_tick": 158383,
+      "end_tick": 175187
+    },
+    "threshold": {
+      "edge_ok": true,
+      "gap_reset": true,
+      "renewed_alarm_ms": 5173
+    }
+  },
+  "platform": "Renode SIL, 48 KiB SRAM",
+  "axf_sha256": "678df14443fb21dc440410253da256bb770d4e458120e04502f2e9183b94e71b",
+  "kernel": {
+    "heap_total": 24576,
+    "heap_free": 6652,
+    "heap_peak": 17924,
+    "stack_pct": "7/12/13/8/20/54",
+    "rtc_source": 0,
+    "eeprom_cfg_loaded": 0
+  },
+  "status_sample": [
+    "========================================================",
+    "Smart Eye-Care Study Companion | STM32F103ZCT6 @ 72MHz HSE+PLL",
+    "Kernel: OpenHarmony LiteOS-M (CMSIS-RTOS v2, 24KB Heap)",
+    "========================================================",
+    "[BOOT] 6 CMSIS-RTOS2 Tasks Created. Starting Scheduler...",
+    "[STATUS] RTC=09:03:00 MODE=AUTO LUX=180 LAMP=50% DIST=55cm DISTOK=1 TEMP=25.6C FAN=0 POMO=IDLE HEAP_FREE=6652B"
+  ],
+  "telemetry_frames": 3954
+}

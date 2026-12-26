@@ -1,0 +1,12 @@
+# Independent pin-level bench. No UART client or injected SIM command.
+using sysbus
+include $ORIGIN/DeskUltrasonic.cs
+logLevel 3
+emulation SetGlobalQuantum "0.000010"
+mach create "EyeCare_pinbench"
+machine LoadPlatformDescription $ORIGIN/../stm32f103zc_eyecare.repl
+machine LoadPlatformDescription $ORIGIN/desk_io.repl
+sysbus LoadELF $ORIGIN/../../firmware/MDK-ARM/Objects/EyeCare_LiteOSM.axf
+cpu VectorTableOffset 0x08000000
+cpu PerformanceInMips 72
+machine SetAdvanceImmediately true

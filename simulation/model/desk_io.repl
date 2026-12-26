@@ -1,0 +1,39 @@
+// Active-low buttons feed the STM32F1 pin model, not the NVIC directly.
+kb1: Miscellaneous.Button @ gpioPortE 0
+    invert: true
+    -> gpioPortE@0
+kb2: Miscellaneous.Button @ gpioPortE 1
+    invert: true
+    -> gpioPortE@1
+kb3: Miscellaneous.Button @ gpioPortD 6
+    invert: true
+    -> gpioPortD@6
+kb4: Miscellaneous.Button @ gpioPortD 7
+    invert: true
+    -> gpioPortD@7
+
+// Ideal level-shifted echo, from PC0 trigger to PC6 capture input.
+rangefinder: Sensors.DeskUltrasonic @ gpioPortC 0
+    Echo -> gpioPortC@6
+gpioPortC:
+    0 -> rangefinder@0
+    6 -> timer8@0
+
+// LEDs mirror the low byte of the same GPIOF port used for digit scanning.
+led0: Miscellaneous.LED @ gpioPortF 0
+led1: Miscellaneous.LED @ gpioPortF 1
+led2: Miscellaneous.LED @ gpioPortF 2
+led3: Miscellaneous.LED @ gpioPortF 3
+led4: Miscellaneous.LED @ gpioPortF 4
+led5: Miscellaneous.LED @ gpioPortF 5
+led6: Miscellaneous.LED @ gpioPortF 6
+led7: Miscellaneous.LED @ gpioPortF 7
+gpioPortF:
+    0 -> led0@0
+    1 -> led1@0
+    2 -> led2@0
+    3 -> led3@0
+    4 -> led4@0
+    5 -> led5@0
+    6 -> led6@0
+    7 -> led7@0

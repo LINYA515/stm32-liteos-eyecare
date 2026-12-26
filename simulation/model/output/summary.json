@@ -1,0 +1,32 @@
+{
+  "platform": "Renode 1.17.1 GPIO/EXTI and timer capture digital model",
+  "axf_sha256": "67a33fb2b7e07d81dae8a79be99033f302b585a3432b9a16a405872c0ed049aa",
+  "virtual_ms": 13600,
+  "stimulus_cm_at_ms": {
+    "0": 55,
+    "3300": 21,
+    "9700": 0,
+    "10900": 155,
+    "12100": 55
+  },
+  "trig_min_us": 12,
+  "trig_max_us": 13,
+  "trig_rejected": 0,
+  "triggers": 69,
+  "pulse_pairs": 63,
+  "interrupts": 5,
+  "telemetry_rows": 27,
+  "register_snapshots": 150,
+  "checks": {
+    "irq_order_and_low_level": true,
+    "kb1_bounce": true,
+    "mode_once": true,
+    "timer_compare_change": true,
+    "focus_page_mute": true,
+    "gpio_leds": true,
+    "capture_edges": true,
+    "distance_route": true,
+    "near_and_loss": true,
+    "return": true
+  }
+}
