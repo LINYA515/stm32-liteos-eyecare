@@ -15,7 +15,10 @@ AXF = MDK + '/Objects/EyeCare_LiteOSM.axf'
 
 
 def inputs():
-    yield from ['README.md', 'LICENSE', 'THIRD_PARTY_NOTICES.md', 'hardware/layout/THREE-LICENSE.txt']
+    yield from ['README.md', 'README.en.md', 'LICENSE', 'THIRD_PARTY_NOTICES.md', 'hardware/layout/THREE-LICENSE.txt']
+    for p in sorted((ROOT / 'docs/media').glob('*')):
+        if p.suffix.lower() in {'.png', '.svg', '.gif'}:
+            yield p.relative_to(ROOT).as_posix()
     for p in sorted((ROOT / '交付物').rglob('*')):
         if p.is_file() and not p.name.startswith('~') and p.suffix in {'.md', '.srt', '.mp4', '.pdf', '.docx'}:
             yield p.relative_to(ROOT).as_posix()
@@ -78,8 +81,11 @@ def check(z):
         assert any(f.startswith(d + '/') for f in files), d
     for f in files:
         if f.endswith('.md'):
-            for url in re.findall(r'\]\(([^)]+)\)',read(f).decode('utf-8')):
-                if '://' not in url:
+            contents = read(f).decode('utf-8')
+            urls = re.findall(r'\]\(([^)]+)\)', contents)
+            urls += re.findall(r'(?:href|src)="([^"]+)"', contents)
+            for url in urls:
+                if '://' not in url and not url.startswith('#'):
                     target = posixpath.normpath(posixpath.join(posixpath.dirname(f),url.split('#')[0]))
                     assert target in files, (f, target)
     result = load('sil_verification_summary')

@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 625" width="1200" height="625" role="img">
+<title>Hardware interfaces and serial links</title>
+<rect x="0" y="0" width="1200" height="625" rx="0" fill="#f4f6f2" stroke="none" stroke-width="1.5"/>
+<rect x="40" y="36" width="8" height="8" rx="0" fill="#086d6a" stroke="none" stroke-width="1.5"/>
+<text x="58" y="47" font-family="'Segoe UI','Noto Sans SC','PingFang SC','Microsoft Yahei',Arial,sans-serif" font-size="17" font-weight="700" fill="#086d6a" text-anchor="start" letter-spacing="1.35">SENSORS &amp; CONTROLS</text>
+<rect x="440" y="36" width="8" height="8" rx="0" fill="#133840" stroke="none" stroke-width="1.5"/>
+<text x="458" y="47" font-family="'Segoe UI','Noto Sans SC','PingFang SC','Microsoft Yahei',Arial,sans-serif" font-size="17" font-weight="700" fill="#133840" text-anchor="start" letter-spacing="1.35">MICROCONTROLLER</text>
+<rect x="834" y="36" width="8" height="8" rx="0" fill="#b95226" stroke="none" stroke-width="1.5"/>
+<text x="852" y="47" font-family="'Segoe UI','Noto Sans SC','PingFang SC','Microsoft Yahei',Arial,sans-serif" font-size="17" font-weight="700" fill="#b95226" text-anchor="start" letter-spacing="1.35">OUTPUTS &amp; STORAGE</text>
+<rect x="40" y="72" width="326" height="91" rx="6" fill="#ffffff" stroke="#cedbd7" stroke-width="1.5"/>
+<text x="60" y="108" font-family="'Segoe UI','Noto Sans SC','PingFang SC','Microsoft Yahei',Arial,sans-serif" font-size="23" font-weight="650" fill="#133840" text-anchor="start" letter-spacing="0">Light sensor &amp; dial</text>
+<text x="60" y="140" font-family="Consolas,Menlo,monospace" font-size="18" font-weight="400" fill="#425e62" text-anchor="start" letter-spacing="0">PA2 / PA3   ·   ADC1 + DMA</text>
+<rect x="834" y="72" width="326" height="91" rx="6" fill="#ffffff" stroke="#cedbd7" stroke-width="1.5"/>
+<text x="854" y="108" font-family="'Segoe UI','Noto Sans SC','PingFang SC','Microsoft Yahei',Arial,sans-serif" font-size="23" font-weight="650" fill="#133840" text-anchor="start" letter-spacing="0">RGB light &amp; buzzer</text>
+<text x="854" y="140" font-family="Consolas,Menlo,monospace" font-size="18" font-weight="400" fill="#425e62" text-anchor="start" letter-spacing="0">TIM1 / TIM4   ·   PWM</text>
+<path fill="none" d="M369 118 H436" stroke="#086d6a" stroke-width="2.3"/>
+<path d="M436 118 l-10 -6 v12Z" fill="#086d6a"/>
+<path fill="none" d="M764 118 H831" stroke="#b95226" stroke-width="2.3"/>
+<path d="M831 118 l-10 -6 v12Z" fill="#b95226"/>
+<rect x="40" y="179" width="326" height="91" rx="6" fill="#ffffff" stroke="#cedbd7" stroke-width="1.5"/>
+<text x="60" y="215" font-family="'Segoe UI','Noto Sans SC','PingFang SC','Microsoft Yahei',Arial,sans-serif" font-size="23" font-weight="650" fill="#133840" text-anchor="start" letter-spacing="0">HC-SR04 ranging</text>
+<text x="60" y="247" font-family="Consolas,Menlo,monospace" font-size="18" font-weight="400" fill="#425e62" text-anchor="start" letter-spacing="0">PC0 TRIG  /  PC6 TIM8_CH1</text>
+<rect x="834" y="179" width="326" height="91" rx="6" fill="#ffffff" stroke="#cedbd7" stroke-width="1.5"/>
+<text x="854" y="215" font-family="'Segoe UI','Noto Sans SC','PingFang SC','Microsoft Yahei',Arial,sans-serif" font-size="23" font-weight="650" fill="#133840" text-anchor="start" letter-spacing="0">OLED &amp; EEPROM</text>
+<text x="854" y="247" font-family="Consolas,Menlo,monospace" font-size="18" font-weight="400" fill="#425e62" text-anchor="start" letter-spacing="0">I²C1   ·   0x3C / 0x50</text>
+<path fill="none" d="M369 225 H436" stroke="#086d6a" stroke-width="2.3"/>
+<path d="M436 225 l-10 -6 v12Z" fill="#086d6a"/>
+<path d="M369 225 l10 -6 v12Z" fill="#086d6a"/>
+<path fill="none" d="M764 225 H831" stroke="#b95226" stroke-width="2.3"/>
+<path d="M831 225 l-10 -6 v12Z" fill="#b95226"/>
+<path d="M764 225 l10 -6 v12Z" fill="#b95226"/>
+<rect x="40" y="286" width="326" height="91" rx="6" fill="#ffffff" stroke="#cedbd7" stroke-width="1.5"/>
+<text x="60" y="322" font-family="'Segoe UI','Noto Sans SC','PingFang SC','Microsoft Yahei',Arial,sans-serif" font-size="23" font-weight="650" fill="#133840" text-anchor="start" letter-spacing="0">DS18B20 temperature</text>
+<text x="60" y="354" font-family="Consolas,Menlo,monospace" font-size="18" font-weight="400" fill="#425e62" text-anchor="start" letter-spacing="0">PG11   ·   1-Wire</text>
+<rect x="834" y="286" width="326" height="91" rx="6" fill="#ffffff" stroke="#cedbd7" stroke-width="1.5"/>
+<text x="854" y="322" font-family="'Segoe UI','Noto Sans SC','PingFang SC','Microsoft Yahei',Arial,sans-serif" font-size="23" font-weight="650" fill="#133840" text-anchor="start" letter-spacing="0">8-digit display</text>
+<text x="854" y="354" font-family="Consolas,Menlo,monospace" font-size="18" font-weight="400" fill="#425e62" text-anchor="start" letter-spacing="0">SPI1  ·  74HC595  ·  TIM2</text>
+<path fill="none" d="M369 332 H436" stroke="#086d6a" stroke-width="2.3"/>
+<path d="M436 332 l-10 -6 v12Z" fill="#086d6a"/>
+<path d="M369 332 l10 -6 v12Z" fill="#086d6a"/>
+<path fill="none" d="M764 332 H831" stroke="#b95226" stroke-width="2.3"/>
+<path d="M831 332 l-10 -6 v12Z" fill="#b95226"/>
+<rect x="40" y="393" width="326" height="91" rx="6" fill="#ffffff" stroke="#cedbd7" stroke-width="1.5"/>
+<text x="60" y="429" font-family="'Segoe UI','Noto Sans SC','PingFang SC','Microsoft Yahei',Arial,sans-serif" font-size="23" font-weight="650" fill="#133840" text-anchor="start" letter-spacing="0">Buttons KB1–KB4</text>
+<text x="60" y="461" font-family="Consolas,Menlo,monospace" font-size="18" font-weight="400" fill="#425e62" text-anchor="start" letter-spacing="0">PE0/1  ·  PD6/7  ·  EXTI</text>
+<rect x="834" y="393" width="326" height="91" rx="6" fill="#ffffff" stroke="#cedbd7" stroke-width="1.5"/>
+<text x="854" y="429" font-family="'Segoe UI','Noto Sans SC','PingFang SC','Microsoft Yahei',Arial,sans-serif" font-size="23" font-weight="650" fill="#133840" text-anchor="start" letter-spacing="0">Fan &amp; progress LEDs</text>
+<text x="854" y="461" font-family="Consolas,Menlo,monospace" font-size="18" font-weight="400" fill="#425e62" text-anchor="start" letter-spacing="0">PD12/13   ·   PF0–PF7</text>
+<path fill="none" d="M369 439 H436" stroke="#086d6a" stroke-width="2.3"/>
+<path d="M436 439 l-10 -6 v12Z" fill="#086d6a"/>
+<path fill="none" d="M764 439 H831" stroke="#b95226" stroke-width="2.3"/>
+<path d="M831 439 l-10 -6 v12Z" fill="#b95226"/>
+<rect x="440" y="72" width="320" height="412" rx="7" fill="#133840" stroke="none" stroke-width="1.5"/>
+<path fill="none" d="M468 222 H732 M468 373 H732" stroke="#456067" stroke-width="1.6"/>
+<rect x="440" y="106" width="8" height="24" rx="0" fill="#7bd1c7" stroke="none" stroke-width="1.5"/>
+<rect x="752" y="106" width="8" height="24" rx="0" fill="#f3ae7b" stroke="none" stroke-width="1.5"/>
+<rect x="440" y="213" width="8" height="24" rx="0" fill="#7bd1c7" stroke="none" stroke-width="1.5"/>
+<rect x="752" y="213" width="8" height="24" rx="0" fill="#f3ae7b" stroke="none" stroke-width="1.5"/>
+<rect x="440" y="320" width="8" height="24" rx="0" fill="#7bd1c7" stroke="none" stroke-width="1.5"/>
+<rect x="752" y="320" width="8" height="24" rx="0" fill="#f3ae7b" stroke="none" stroke-width="1.5"/>
+<rect x="440" y="427" width="8" height="24" rx="0" fill="#7bd1c7" stroke="none" stroke-width="1.5"/>
+<rect x="752" y="427" width="8" height="24" rx="0" fill="#f3ae7b" stroke="none" stroke-width="1.5"/>
+<text x="600" y="130" font-family="Consolas,Menlo,monospace" font-size="31" font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="0">STM32F103ZCT6</text>
+<text x="600" y="166" font-family="'Segoe UI','Noto Sans SC','PingFang SC','Microsoft Yahei',Arial,sans-serif" font-size="21" font-weight="400" fill="#d1e5e5" text-anchor="middle" letter-spacing="0">ARM Cortex-M3</text>
+<text x="600" y="195" font-family="'Segoe UI','Noto Sans SC','PingFang SC','Microsoft Yahei',Arial,sans-serif" font-size="18" font-weight="500" fill="#d1e5e5" text-anchor="middle" letter-spacing="0">72 MHz nominal</text>
+<text x="600" y="268" font-family="'Segoe UI','Noto Sans SC','PingFang SC','Microsoft Yahei',Arial,sans-serif" font-size="24" font-weight="600" fill="#ffffff" text-anchor="middle" letter-spacing="0">OpenHarmony</text>
+<text x="600" y="303" font-family="'Segoe UI','Noto Sans SC','PingFang SC','Microsoft Yahei',Arial,sans-serif" font-size="27" font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="0">LiteOS-M</text>
+<text x="600" y="341" font-family="'Segoe UI','Noto Sans SC','PingFang SC','Microsoft Yahei',Arial,sans-serif" font-size="20" font-weight="500" fill="#9adcd1" text-anchor="middle" letter-spacing="0">6 application tasks</text>
+<text x="600" y="419" font-family="Consolas,Menlo,monospace" font-size="21" font-weight="500" fill="#d1e5e5" text-anchor="middle" letter-spacing="0">256 KiB Flash</text>
+<text x="600" y="449" font-family="Consolas,Menlo,monospace" font-size="21" font-weight="500" fill="#d1e5e5" text-anchor="middle" letter-spacing="0"> 48 KiB SRAM </text>
+<path fill="none" d="M600 484 V525" stroke="#133840" stroke-width="2"/>
+<rect x="40" y="525" width="1120" height="72" rx="5" fill="#e3ebe7" stroke="none" stroke-width="1.5"/>
+<path fill="none" d="M406 539 v44" stroke="#b7c9c3" stroke-width="1.5"/>
+<path fill="none" d="M796 539 v44" stroke="#b7c9c3" stroke-width="1.5"/>
+<text x="64" y="568" font-family="Consolas,Menlo,monospace" font-size="21" font-weight="700" fill="#086d6a" text-anchor="start" letter-spacing="0">USART1</text>
+<text x="157" y="568" font-family="'Segoe UI','Noto Sans SC','PingFang SC','Microsoft Yahei',Arial,sans-serif" font-size="19" font-weight="500" fill="#133840" text-anchor="start" letter-spacing="0">Logs &amp; CSV export</text>
+<text x="431" y="568" font-family="Consolas,Menlo,monospace" font-size="21" font-weight="700" fill="#086d6a" text-anchor="start" letter-spacing="0">UART4</text>
+<text x="524" y="568" font-family="'Segoe UI','Noto Sans SC','PingFang SC','Microsoft Yahei',Arial,sans-serif" font-size="19" font-weight="500" fill="#133840" text-anchor="start" letter-spacing="0">Simulation &amp; telemetry</text>
+<text x="820" y="568" font-family="Consolas,Menlo,monospace" font-size="21" font-weight="700" fill="#086d6a" text-anchor="start" letter-spacing="0">USART3</text>
+<text x="913" y="568" font-family="'Segoe UI','Noto Sans SC','PingFang SC','Microsoft Yahei',Arial,sans-serif" font-size="19" font-weight="500" fill="#133840" text-anchor="start" letter-spacing="0">Control commands</text>
+</svg>

@@ -1,0 +1,527 @@
+﻿1
+00:00:00,860 --> 00:00:05,476
+Welcome. Today I'll show you
+the EyeCare Desk Companion.
+
+2
+00:00:05,476 --> 00:00:08,705
+Let's start with an easy detail to miss.
+
+3
+00:00:08,705 --> 00:00:13,250
+A student is still reading, but a hand
+blocks the distance sensor.
+
+4
+00:00:13,250 --> 00:00:16,270
+Should the desk lamp dim?
+
+5
+00:00:16,270 --> 00:00:21,219
+We tested two firmware versions
+by injecting the same fault.
+
+6
+00:00:22,460 --> 00:00:26,041
+The system monitors three inputs.
+
+7
+00:00:26,041 --> 00:00:30,403
+A photoresistor tracks changes
+in ambient light.
+
+8
+00:00:30,403 --> 00:00:34,815
+An ultrasonic sensor measures the range
+to the object ahead.
+
+9
+00:00:34,815 --> 00:00:38,662
+A temperature sensor tells the fan
+when to start and stop.
+
+10
+00:00:38,662 --> 00:00:44,737
+One microcontroller handles all three.
+We can vary each input independently.
+
+11
+00:00:45,460 --> 00:00:50,514
+The STM32F103ZCT6 shown here runs
+the OpenHarmony LiteOS-M kernel.
+
+12
+00:00:50,514 --> 00:00:52,886
+We split the work into six tasks.
+
+13
+00:00:52,886 --> 00:00:56,964
+Each sensor task samples its input
+at its own rate.
+
+14
+00:00:56,964 --> 00:01:02,451
+A timer tracks focus and breaks. Two tasks
+handle the display and communications.
+
+15
+00:01:02,451 --> 00:01:07,730
+The keys and display still respond
+during a temperature conversion.
+
+16
+00:01:08,460 --> 00:01:13,229
+In automatic mode, we feed the controller
+eight ambient light levels.
+
+17
+00:01:13,229 --> 00:01:16,320
+Ambient light increases to the right.
+
+18
+00:01:16,320 --> 00:01:20,973
+In dim light, on the left,
+the PWM duty cycle reaches 78%.
+
+19
+00:01:20,973 --> 00:01:25,143
+At 450 lux, the command drops to 8%.
+
+20
+00:01:25,143 --> 00:01:28,439
+These points show firmware commands.
+
+21
+00:01:28,439 --> 00:01:31,735
+We'll need a lux meter to measure
+light on the desk.
+
+22
+00:01:32,370 --> 00:01:37,220
+In this earlier simulation, watch how
+lamp output follows ambient light.
+
+23
+00:01:37,220 --> 00:01:41,853
+When we lower the input to 80 lux,
+the brightness command rises in steps.
+
+24
+00:01:42,220 --> 00:01:46,389
+At 520 lux, the lamp output
+gradually drops to zero.
+
+25
+00:01:48,170 --> 00:01:52,311
+At 240 lux, we get an intermediate level.
+
+26
+00:01:53,120 --> 00:01:58,238
+Now we select warm light.
+Watch the balance of the RGB channels.
+
+27
+00:01:58,620 --> 00:02:03,760
+Back to the Focus preset. We have yet
+to measure the actual color temperature.
+
+28
+00:02:04,460 --> 00:02:08,844
+In the final build, the steps show
+the brightness command.
+
+29
+00:02:08,844 --> 00:02:13,304
+For this test we drop the light input
+from 520 to 100 lux.
+
+30
+00:02:13,304 --> 00:02:19,387
+We limit each step to 8 percentage points.
+A deadband filters out small changes.
+
+31
+00:02:19,387 --> 00:02:25,501
+The command took 558 ms to rise
+from 10% to 90% of the total change.
+
+32
+00:02:26,460 --> 00:02:31,165
+A hand may pass the sensor briefly
+as you turn a page or pick up a pen.
+
+33
+00:02:31,165 --> 00:02:36,359
+We take the median of the last five valid
+readings to reject isolated spikes.
+
+34
+00:02:36,359 --> 00:02:40,942
+An alert requires 5 continuous seconds
+below 30 cm after filtering.
+
+35
+00:02:40,942 --> 00:02:47,389
+The sensor measures range to a reflector.
+Its mounting position affects the result.
+
+36
+00:02:48,300 --> 00:02:52,250
+We start at 55 cm and simulate
+a sustained move closer.
+
+37
+00:02:52,250 --> 00:02:56,770
+Now we set the distance to 21 cm.
+The alert flag stays off at first.
+
+38
+00:02:56,770 --> 00:03:00,940
+Once the time threshold is met,
+the warning appears on screen.
+
+39
+00:03:00,940 --> 00:03:06,560
+I'll press Mute. The buzzer command
+turns off, but the warning stays visible.
+
+40
+00:03:06,560 --> 00:03:10,355
+Moving back clears the warning.
+
+41
+00:03:10,990 --> 00:03:16,133
+We now simulate a missing echo.
+The display flags the reading as invalid.
+
+42
+00:03:18,920 --> 00:03:22,195
+The echo returns and ranging resumes.
+
+43
+00:03:24,460 --> 00:03:30,282
+To check repeatability, we ran
+the same approach test five times.
+
+44
+00:03:30,282 --> 00:03:34,255
+All five triggered an alert.
+The mean delay was 5.55 seconds.
+
+45
+00:03:34,255 --> 00:03:39,386
+The extra half second includes sampling,
+filtering and reporting the new state.
+
+46
+00:03:39,386 --> 00:03:43,867
+Next we tried 3-second approaches
+and ten brief disturbances.
+
+47
+00:03:43,867 --> 00:03:47,526
+Neither test triggered an alert.
+
+48
+00:03:48,460 --> 00:03:54,659
+Back to our opening question. Both tests
+start with a 53% brightness command.
+
+49
+00:03:54,659 --> 00:03:59,132
+We cut the echo and run the away timer
+at 60× speed.
+
+50
+00:03:59,132 --> 00:04:03,282
+The old firmware assigned a distance
+of 180 cm to a missing echo.
+
+51
+00:04:03,282 --> 00:04:09,773
+It assumed the student had left, entered
+standby and capped brightness at 10%.
+
+52
+00:04:09,773 --> 00:04:14,293
+The new firmware held the command
+at 53% throughout the test.
+
+53
+00:04:15,460 --> 00:04:19,946
+The fix stores a validity flag
+alongside each distance reading.
+
+54
+00:04:19,946 --> 00:04:23,665
+Without an echo, the last reading
+may still show 55 cm.
+
+55
+00:04:23,665 --> 00:04:26,229
+We can't infer occupancy from it.
+
+56
+00:04:26,229 --> 00:04:30,654
+We pause the seated timer
+and reset the time-away counter.
+
+57
+00:04:30,654 --> 00:04:36,701
+When echoes return, we refill the filter
+and restart the continuous timers.
+
+58
+00:04:37,460 --> 00:04:41,779
+We distinguish a short absence
+from a full break.
+
+59
+00:04:41,779 --> 00:04:46,233
+After 40 minutes at the desk,
+the system prompts you to stand up.
+
+60
+00:04:46,233 --> 00:04:52,536
+Even on a water break, 3 minutes away
+puts the lamp in standby, capped at 10%.
+
+61
+00:04:52,536 --> 00:04:57,296
+Only 10 uninterrupted minutes away
+will reset the seated timer.
+
+62
+00:04:57,296 --> 00:05:01,430
+So a quick trip away from the desk
+won't count as a full break.
+
+63
+00:05:02,370 --> 00:05:05,120
+Let's simulate a full break.
+
+64
+00:05:05,120 --> 00:05:10,830
+We speed up the away timer by 60×
+and set the distance to 155 cm.
+
+65
+00:05:10,830 --> 00:05:16,084
+After 3 minutes away, the standby flag
+turns on and the lamp dims.
+
+66
+00:05:16,570 --> 00:05:21,970
+At 10 minutes away, the system clears
+the previous seated time.
+
+67
+00:05:21,970 --> 00:05:27,480
+Back at 55 cm, standby ends and the lamp
+responds to ambient light again.
+
+68
+00:05:29,460 --> 00:05:32,664
+What if the temperature hovers
+near the threshold?
+
+69
+00:05:32,664 --> 00:05:36,351
+One threshold could make the fan
+cycle on and off.
+
+70
+00:05:36,351 --> 00:05:41,823
+We start the fan at 28.5 °C
+and stop it at 26.5 °C.
+
+71
+00:05:41,823 --> 00:05:47,416
+Both readings are between 27 and 28 °C,
+yet the fan states differ.
+
+72
+00:05:47,416 --> 00:05:52,211
+Between thresholds, the controller
+keeps the previous fan state.
+
+73
+00:05:53,400 --> 00:05:58,190
+Now let's raise the temperature to 29.5 °C
+and watch the fan status.
+
+74
+00:05:58,190 --> 00:06:01,471
+The fan starts above 28.5 °C.
+
+75
+00:06:02,130 --> 00:06:06,185
+At 27.5 °C, the fan keeps running.
+
+76
+00:06:07,760 --> 00:06:11,547
+We inject a sensor fault.
+After three consecutive failures,
+
+77
+00:06:11,547 --> 00:06:14,492
+the system flags the fault
+and stops the fan.
+
+78
+00:06:16,040 --> 00:06:18,950
+A valid reading clears the fault.
+
+79
+00:06:18,950 --> 00:06:22,730
+Measuring sensor response time
+requires a hardware test.
+
+80
+00:06:23,460 --> 00:06:29,714
+When a focus session ends,
+has the student actually taken a break?
+
+81
+00:06:29,714 --> 00:06:33,301
+We time study sessions separately
+from time at the desk.
+
+82
+00:06:33,585 --> 00:06:37,792
+When focus time expires,
+the screen can switch to the break page.
+
+83
+00:06:37,792 --> 00:06:42,085
+If the student stays seated,
+the system retains the seated time.
+
+84
+00:06:43,380 --> 00:06:47,000
+The default is 25 minutes of focus
+and a 5-minute break.
+
+85
+00:06:47,000 --> 00:06:52,540
+For this demo, we use 10 minutes of focus
+and a 5-minute break at 60× speed.
+
+86
+00:06:52,540 --> 00:06:54,908
+Watch the countdown on the left.
+
+87
+00:06:55,300 --> 00:06:58,752
+At zero, the break starts automatically.
+
+88
+00:07:00,160 --> 00:07:06,513
+The session count goes up by one.
+After the break, the timer goes idle.
+
+89
+00:07:07,320 --> 00:07:12,632
+We export the firmware history
+to check those transitions.
+
+90
+00:07:16,460 --> 00:07:21,637
+This log has 38 entries from
+a separate regression test.
+
+91
+00:07:21,637 --> 00:07:27,481
+In record 31, the distance field is blank,
+but the alarm flags add up to 10.
+
+92
+00:07:27,481 --> 00:07:32,646
+8 means the distance is invalid.
+2 means the reminder is still active.
+
+93
+00:07:32,646 --> 00:07:37,130
+Both can be active at once.
+The log leaves the distance blank
+
+94
+00:07:37,130 --> 00:07:39,372
+and retains the earlier alert.
+
+95
+00:07:40,460 --> 00:07:46,379
+All 14 regression tests passed.
+We saved 3,954 telemetry frames.
+
+96
+00:07:46,379 --> 00:07:48,412
+One more boundary case.
+
+97
+00:07:48,412 --> 00:07:54,120
+At exactly 30 cm, we got no alert.
+At 29 cm, we interrupted the signal once.
+
+98
+00:07:54,120 --> 00:07:59,732
+After recovery it took over 5 seconds
+to alert. The timer had started over.
+
+99
+00:08:00,460 --> 00:08:03,673
+We also checked the MCU's memory budget.
+
+100
+00:08:03,673 --> 00:08:09,942
+We set the simulator's RAM to 48 KiB
+to match the chip and ran the tests again.
+
+101
+00:08:09,942 --> 00:08:14,971
+The build log shows that the firmware
+uses about 35.3 KiB of RAM.
+
+102
+00:08:14,971 --> 00:08:21,536
+Of the six tasks, communications had
+the highest peak stack usage at 54%.
+
+103
+00:08:22,460 --> 00:08:27,794
+Here's the proposed layout. We'll check
+the wiring, buttons and digital display.
+
+104
+00:08:27,794 --> 00:08:33,422
+Then we'll mount the sensor and check
+29, 30 and 31 cm against a ruler.
+
+105
+00:08:33,422 --> 00:08:37,998
+To recalibrate, we'll keep lamp height
+and lux meter position fixed.
+
+106
+00:08:37,998 --> 00:08:43,733
+We'll check the lab for Bluetooth and
+display modules and borrow what we need.
+
+107
+00:08:44,860 --> 00:08:50,047
+At constant light, blocking the sensor
+didn't put the lamp in standby.
+
+108
+00:08:50,047 --> 00:08:53,797
+In this simulation, the brightness
+command stayed at 53%.
+
+109
+00:08:53,797 --> 00:08:57,632
+Next we'll repeat the test
+at a real desk.
+
+110
+00:08:57,632 --> 00:08:59,322
+Thank you.

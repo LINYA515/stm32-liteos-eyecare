@@ -1,94 +1,122 @@
-# 智能护眼学习桌面伴侣 · STM32F103ZCT6 与 OpenHarmony LiteOS-M
+<p align="center">
+  <strong>简体中文</strong> / <a href="README.en.md">English</a> &nbsp; · &nbsp; <a href="#仿真演示">仿真</a> · <a href="#快速运行">运行</a> · <a href="#硬件架构">硬件</a> · <a href="#答辩视频">答辩</a>
+</p>
 
-面向固定书桌的学习辅助原型。六个任务负责调光、测温、测距、专注计时、显示和通信。演示中，Renode 执行与 Keil 工程相同的 ARM 固件，网页负责注入输入、显示返回状态和导出数据。现阶段已完成软件在环验证（SIL），实板安装、光学标定和长期测量留在实板记录中单独验收。
+![EyeCare 智能护眼学习桌面伴侣，STM32F103ZCT6 三维装配设计](docs/media/eyecare-zh.png)
 
-## 从这里开始
+**EyeCare** 是一台基于 STM32F103ZCT6 和 OpenHarmony LiteOS-M 的桌面学习辅助原型。它根据环境光调节补光，记录专注和离座时间，提醒使用者与探头保持距离，并根据温度控制风扇。
 
-探头被手挡住，桌灯要不要变暗？原先的固件把回波丢失当成离座，亮度从 53% 降到了 10%。修正后，相同遮挡下的亮度保持在 53%。[对照曲线](docs/工程插图/05_02_compare.png)来自同一场景下两版 ARM 固件的输出。
+翻书时，如果手挡住了超声波探头，固件会将距离标成未知，暂停在位计时。只有连续 **3 分钟** 测到超过 **120 cm** 的有效距离，才把亮度上限降到 10%。
 
-![桌面伴侣的三维装配方案](docs/工程插图/layout_view.png)
+[报告 PDF](交付物/智能嵌入式系统实践S_综合设计报告_智能护眼学习桌面伴侣.pdf) · [三维模型](hardware/layout/StudyBoard.glb) · [Keil](firmware/MDK-ARM/EyeCare_LiteOSM.uvprojx) · [CubeMX](hardware/EyeCare_ZC/EyeCare_ZC.ioc) · [下载 ZIP](https://github.com/LINYA515/stm32-liteos-eyecare/archive/refs/heads/main.zip)
 
-| 想查看的内容 | 入口 |
-| --- | --- |
-| 固件与引脚 | [Keil 工程](firmware/MDK-ARM/EyeCare_LiteOSM.uvprojx) · [CubeMX 配置](hardware/EyeCare_ZC/EyeCare_ZC.ioc) · [引脚表](hardware/STM32F103ZCT6_pins.csv) |
-| 运行与接线 | [Renode 数字模型](simulation/model/README.md) · [接线与标定工作表](docs/实板接线与标定记录.md) |
-| 图纸与模型 | [器件分布图](docs/工程插图/03_04_placement.png) · [三维模型](hardware/layout/StudyBoard.glb) · [芯片封装](docs/工程插图/03_02_pinout.png) |
-| 项目报告 | [报告 PDF](交付物/智能嵌入式系统实践S_综合设计报告_智能护眼学习桌面伴侣.pdf) · [可编辑报告](交付物/智能嵌入式系统实践S_综合设计报告_智能护眼学习桌面伴侣.docx) · [规划表 PDF](交付物/综合性实验设计规划表_智能护眼学习桌面伴侣.pdf) · [可编辑规划表](交付物/综合性实验设计规划表_智能护眼学习桌面伴侣.docx) |
-| 九分钟答辩 | [下载视频](交付物/9分钟答辩/智能护眼学习桌面伴侣_工程定稿版_9分钟答辩.mp4) · [字幕](交付物/9分钟答辩/答辩字幕.srt) · [分段讲稿](交付物/9分钟答辩/答辩讲稿_按时间分段.md) |
+## 仿真演示
 
-下载完整仓库后，在本地打开硬件目录中的 StudyBoard.html 即可旋转模型。运行仿真时需要 Python 和 Renode，已有编译结果可直接加载。重新编译使用 Keil MDK5、Arm Compiler 6.16 和 Keil.STM32F1xx_DFP 2.4.1。仿真结果与视频都不代表实板测量。
+![Renode 实录。回波丢失后灯光保持稳定，目标靠近至 21 cm 后触发告警，恢复到 55 cm 后解除](docs/media/renode-demo.gif)
 
-```sh
-git clone https://github.com/LINYA515/stm32-liteos-eyecare.git
-cd stm32-liteos-eyecare
-```
+*16 秒实录，使用仓库内的 ARM 固件。左侧显示固件输出，右侧设置模拟输入。*
 
-## 先看硬件设计
+留意左侧 OLED 的距离读数。环境光设为 **80 lx** 时，测距从 55 cm 变为无回波，亮度指令保持在 70%。恢复测距后，将目标移到 21 cm，持续约 5 秒触发提醒。回到 55 cm 后提醒解除。
 
-- [交互式装配图](hardware/layout/StudyBoard.html) 可离线旋转和缩放，也可打开 [三维模型](hardware/layout/StudyBoard.glb)。[顶视图](docs/工程插图/03_04_placement.png)、[器件中心坐标](hardware/layout/placements.json) 和 [接口图](docs/工程插图/03_05_circuits.png) 使用同一套位号。192 mm × 120 mm 为建议板框。模块尺寸和孔距需对照实物确认，模型不含铜线和制造文件。
-- 用 STM32CubeMX 6.3.0 打开 [引脚与时钟配置](hardware/EyeCare_ZC/EyeCare_ZC.ioc)，逐脚查 [LQFP144 管脚表](hardware/STM32F103ZCT6_pins.csv) 和 [封装顶视图](docs/工程插图/03_02_pinout.png)。时钟和引脚检查通过。16 条 DMA 可选参数提示已通过独立生成的 HAL 源码核对，自动创建完整 MDK 工程时另有路径异常。详见 [CubeMX 核验记录](hardware/核验记录.md)。编译应用请用下列独立 Keil 工程，避免将 CubeMX 输出写进原固件目录。
-- [数字引脚模型](simulation/model/README.md) 驱动 GPIO、EXTI 和 TIM8 捕获路径，测试时不发 SIM 指令。13.6 秒虚拟时间内产生 69 次触发、63 对回波边沿及 6 次无回波，10 项检查通过。可对读 [回波时序](simulation/model/output/echo.csv)、[寄存器采样](simulation/model/output/registers.csv) 和 [固件遥测](simulation/model/output/telemetry.csv)。模型没有测量声场、模拟电压或实际温度。
+### 同一次遮挡，两版固件的反应
 
-## 第一次演示
+为了复现误判，另一次对照试验把环境光设为 **180 lx**，将长计时加速到 **60 倍**，让两版固件都经历 **5.33 秒** 的无回波。
 
-1. 在 Windows x64 上准备可通过 `python` 启动的 Python 3.10 或更高版本。网关只依赖标准库。本项目验证使用 Renode 1.17.1。请下载 [Renode 官方发行包](https://github.com/renode/renode/releases)，解压后把 `renode.exe` 加入 PATH，或设置环境变量 `RENODE_EXE` 指向该文件的完整路径。
-2. 双击根目录的 `启动虚拟硬件实验平台.bat`。若浏览器没有自动打开，访问 <http://127.0.0.1:8765/>。等待连接状态变为实时，确认计时在变化。网页文件不能直接以本地文件方式打开。
-3. 点击“开始专注学习”，观察计时转入 FOCUS。依次运行“过近提醒 → 恢复”“测距无回波 → 恢复”“温升 / 故障 → 恢复”。每个场景等到事件区出现匹配遥测后再继续。完整自动演示包含八个阶段，长时间行为有倍速展示。
-4. 下载本次遥测 CSV，再请求固件历史 CSV。前者记录当前页面收到的帧，后者读取固件内存中的最近 64 条历史。结束时在启动窗口按 Ctrl+C。独立仿真回归会占用三个串口端口，执行前先退出交互演示。
+| 观察项 | [原版固件](tests/results/echo_before.json) | [当前固件](tests/results/echo_after.json) |
+| --- | --- | --- |
+| 测距失效时 | 用 180 cm 代替失效读数 | 置 `distok=0`，暂停在位累计 |
+| 是否进入待机 | 是 | 否 |
+| 亮度指令 | 53% → 10% | **53% → 53%** |
 
-本机使用 3451、3452、3453 和 8765 端口。端口冲突时先退出此前启动的同一项目，避免两套固件混用。若使用其他路径下的 Renode，可在 PowerShell 中执行以下命令，将示例路径改到实际位置。
+[查看对照曲线](docs/工程插图/05_02_compare.png)　·　[测距与计时逻辑](firmware/App/app_posture.c)　·　[复现实验脚本](tests/compare_echo.py)
+
+## 快速运行
+
+在 Windows x64 上安装 Python 3.10 或更高版本和 [Renode 1.17.1](https://github.com/renode/renode/releases/tag/v1.17.1)。将 `renode.exe` 所在目录加入 `PATH`，或将环境变量 `RENODE_EXE` 指向该文件。仓库已附编译好的固件，运行网页演示无需安装 Keil，也无需连接开发板。
 
 ```powershell
-$env:RENODE_EXE = 'D:\Renode\renode.exe'
+git clone https://github.com/LINYA515/stm32-liteos-eyecare.git
+cd stm32-liteos-eyecare
 python simulation\gateway.py
 ```
 
-## 答辩时值得展示的三个细节
+1. 打开 [本地控制台](http://127.0.0.1:8765/)，等页面开始更新。也可直接双击 [启动脚本](启动虚拟硬件实验平台.bat)。
+2. 点击 **测距无回波 → 恢复**，观察 `distok` 从 1 变为 0，再回到 1。该预设使用 450 lx、正常计时。要重现上方动图，可手动将光照设为 80 lx。
+3. 点击 **自动答辩演示** 连续运行八个阶段。页面可导出本次遥测和固件历史。结束后在终端按 `Ctrl+C`。
 
-| 动作 | 可观察结果 | 本次材料 |
-|---|---|---|
-| 让目标短暂靠近，再保持近距 | 有效距离小于 30 cm 持续 5 秒才触发。5 次持续靠近均触发，命令到告警耗时 5.480～5.684 秒，包含采样和滤波。5 次短暂靠近、10 次尖峰均未触发 | [TC-04 与 TC-14](tests/results/sil_verification_summary.json) |
-| 让探头丢失回波，再给出有效远距 | 失效期间冻结在位累计。对照试验中旧固件将失效换算成 180 cm 并将亮度从 53% 限到 10%，新版保持 53%。有效距离大于 120 cm 持续 180 秒才限亮，连续 600 秒才清久坐记录 | [前后对照图](docs/工程插图/05_02_compare.png) · [休息时间线](docs/工程插图/05_03_rest.png) |
-| 近距或久坐时按 KB4，再注入温度故障 | 静音抑制蜂鸣和近距闪烁，保留已有久坐记录。温控连续三次报错关停演示风扇，收到有效值后恢复判断 | [网页事件](tests/results/web_verification.json) · [历史记录](tests/results/exported_history.csv) |
+<details>
+<summary>端口、计时和 CSV 字段</summary>
 
-60× 演示加速在位、离座和番茄计时。近距 5 秒窗口仍按固件时间判定。距离是探头到反射面的代理量。光敏换算和 RGB 补光是模型与控制指令，不能用于判定真实照度、色温或护眼效果。
+- 网关使用本机端口 `8765`。`3451`、`3452`、`3453` 分别映射 USART1、UART4 和 USART3。启动下一轮仿真前先退出上一轮。
+- `60×` 加速在位、离座和专注计时。近距提醒始终依据内核节拍，五点中值低于 30 cm 持续 5 秒才触发。有效离座连续 10 分钟后清零久坐记录。
+- `distok=0` 时，`dist` 和 `seat` 可能保留上次有效值。固件历史中的 `dist_cm` 留空。`alarm_flags` 的位值 1、2、4、8 分别对应近距、久坐、温度故障和测距失效。
+- 网页 CSV 的 `temp` 以 0.1 °C 为单位，`received_at` 是主机接收时间。固件历史保留最近 64 条，`temp_c` 以 °C 为单位，`tick` 记录固件毫秒数。两种 CSV 不能按行号直接对齐。
 
-## 工程与实验记录
+</details>
 
-- [Keil 工程](firmware/MDK-ARM/EyeCare_LiteOSM.uvprojx) 使用 MDK5 / Arm Compiler 6.16。查看 [编译记录](firmware/MDK-ARM/build.log) 和 [内存映射](firmware/MDK-ARM/Listings/EyeCare_LiteOSM.map)。工程包含 LiteOS-M 内核、板级驱动和业务源代码。目标片上存储为 256 KiB Flash、48 KiB SRAM。
-- 仿真载入 `firmware/MDK-ARM/Objects/EyeCare_LiteOSM.axf`。本次 [14 项回归](tests/results/sil_verification_summary.json) 均通过，[原始时序](tests/results/telemetry_trace.json) 共 3,954 帧。构建结果为 0 错误、0 警告。二进制摘要见回归结果的 `axf_sha256`。
-- [网页联调](tests/results/web_verification.json) 记录 4 个场景和两种视口宽度，[自动演示](tests/results/demo_verification.json) 记录八个阶段及结束状态。[网页会话](tests/results/web_session.csv) 共 585 帧，[固件历史摘录来源](tests/results/exported_history.csv) 共 38 条。两份记录来自不同运行，不可直接按行拼接。
-- [答辩演讲稿与演示脚本](docs/答辩演讲稿与演示脚本.md) 对应九分钟视频，区分本次试验图表和五段前版交互录像。[问题修正记录](docs/defect_log.md) 区分早期设计和本轮复核。[实板接线与标定记录](docs/实板接线与标定记录.md) 用于现场填写。
+## 硬件架构
 
-### 读懂数据
+![STM32F103ZCT6 的传感输入、定时器、显示与执行器、三路串口及 LiteOS-M 任务](docs/media/hardware-zh.svg)
 
-- `distok=0` 时，`dist` 和 `seat` 仅保留上次有效信息。此时不能根据旧数值推断当前距离和是否有人。固件历史中 `dist_cm` 留空，`alarm_flags` 的 1、2、4、8 分别标识近距、久坐、温度故障、无有效距离，可按位组合。
-- 网页 CSV 的 `temp` 单位为 0.1 ℃，固件历史的 `temp_c` 单位为 ℃。温度故障期间保留的读数不作为新测量。网页 `received_at` 是主机接收时间，`tick` 是固件毫秒计数。本轮 `rtcsrc=0` 使用回退时基，`cfg=0` 没有证明 EEPROM 参数恢复。
-- 实物启动不发 SIM 命令时，UART4 默认低速发送状态，约每 500 ms 一帧。仿真输入开启后进入快速遥测，退出注入请复位。上板前先核对主控、跳线、传感器电平和供电，再决定是否借用或购买模块。
+[六个应用任务](firmware/App/main.c)分别负责调光、温控、测距、专注计时、界面和通信。以测距为例，PC0 发出触发脉冲，PC6 通过 TIM8 捕获回波边沿，测距任务再根据有效标志和连续时间决定是否提醒。
 
-## 复现实验
+<p>
+  <a href="docs/工程插图/03_04_placement.png"><img width="48%" alt="器件布局顶视图，标注探头、显示屏、按键和风扇位置" src="docs/工程插图/03_04_placement.png"></a>
+  <a href="docs/工程插图/04_01_oled.png"><img width="50%" alt="从 OLED 显存解码的首页、近距提示、专注计时和内核状态" src="docs/工程插图/04_01_oled.png"></a>
+</p>
 
-**建议在独立副本中执行。** 回归会重新写入同名 JSON、CSV 和图表。已有记录与当次固件绑定，新构建的摘要和时间可能变化。
+*左图为建议布局，右图来自固件 OLED 显存。下载仓库后，用浏览器打开 [StudyBoard.html](hardware/layout/StudyBoard.html) 可离线旋转和缩放模型。*
 
-1. 主机 C 回归共 12 个业务场景和 12 项底层检查，命令与覆盖范围见 [firmware/tests/README.md](firmware/tests/README.md)。
-2. 在 Windows 环境准备 Python 包 `matplotlib` 和 `Pillow`、NumPy、宋体、Times New Roman 和 Renode。退出交互网页的网关后，在项目根目录依次运行以下命令。`tests/baseline/original.axf` 只在旧版对照时使用。
-   
+| 设计资料 | 用途 |
+| --- | --- |
+| [芯片近景](docs/工程插图/layout_chip.png) · [LQFP144 封装图](docs/工程插图/03_02_pinout.png) · [引脚清单](hardware/STM32F103ZCT6_pins.csv) | 对照 [board_pins.h](firmware/Config/board_pins.h) 核实管脚与外设复用 |
+| [传感器接口图](docs/工程插图/03_05_circuits.png) · [器件坐标](hardware/layout/placements.json) · [标定记录表](docs/实板接线与标定记录.md) | 核对 Echo 电平转换、模块朝向和安装空间 |
+
+**验证范围**　192 mm × 120 mm 为建议板框，模型未走线。当前结果来自软件在环和数字引脚仿真。探头测量的是到反射面的距离，PWM 百分比表示控制指令。实板安装、照度标定和长期测量仍待完成。
+
+## 答辩视频
+
+[![答辩视频预览。左侧为项目开场，右侧为近距提醒演示，点击下载完整 MP4](docs/media/defense.png)](https://github.com/LINYA515/stm32-liteos-eyecare/raw/refs/heads/main/交付物/9分钟答辩/智能护眼学习桌面伴侣_工程定稿版_9分钟答辩.mp4)
+
+**[下载完整视频 · 09:00 · 1080p · MP4](https://github.com/LINYA515/stm32-liteos-eyecare/raw/refs/heads/main/交付物/9分钟答辩/智能护眼学习桌面伴侣_工程定稿版_9分钟答辩.mp4)**　·　[中文字幕](交付物/9分钟答辩/答辩字幕.srt)　·　[English subtitles](交付物/9分钟答辩/EyeCare.en.srt)　·　[分段讲稿](交付物/9分钟答辩/答辩讲稿_按时间分段.md)
+
+视频采用普通话合成讲解，画面内含中文字幕。五段标有“前版交互实录”的片段来自早期仿真界面，页面顶部动图使用当前公开版固件。
+
+| 时间 | 内容 | 时间 | 内容 |
+| --- | --- | --- | --- |
+| 00:45 | 六个任务如何配合 | 05:29 | 风扇的启停温差 |
+| 02:48 | 靠近、静音和遮挡探头 | 07:40 | 从图表追到测试记录 |
+| 03:48 | 两版固件的无回波对照 | 08:22 | 装配布局与实板标定 |
+
+## 测试与复现
+
+| 验证方式 | 已记录的结果 | 证据 |
+| --- | --- | --- |
+| Keil MDK5 构建 | 0 错误、0 警告 | [构建日志](firmware/MDK-ARM/build.log) · [内存映射](firmware/MDK-ARM/Listings/EyeCare_LiteOSM.map) |
+| UART4 注入 | 14 项通过，共 3,954 帧遥测 | [回归摘要](tests/results/sil_verification_summary.json) · [时序数据](tests/results/telemetry_trace.json) |
+| 独立引脚模型 | 10 项通过，69 次触发中捕获 63 对边沿，另有 6 次预设无回波 | [模型说明](simulation/model/README.md) · [结果](simulation/model/output/summary.json) · [回波](simulation/model/output/echo.csv) |
+| 网页联调 | 4 个单场景、8 个自动演示阶段 | [场景记录](tests/results/web_verification.json) · [自动演示](tests/results/demo_verification.json) |
+
+<details>
+<summary>编译固件、复跑测试和更新报告</summary>
+
+用 Keil MDK5、Arm Compiler 6.16 和 Keil.STM32F1xx_DFP 2.4.1 打开 [EyeCare_LiteOSM.uvprojx](firmware/MDK-ARM/EyeCare_LiteOSM.uvprojx)。[CubeMX 6.3.0 配置](hardware/EyeCare_ZC/EyeCare_ZC.ioc)用于核查时钟和引脚。DMA 导入提示、独立 HAL 复核及自动生成 MDK 时的路径问题记录在 [CubeMX 核验记录](hardware/核验记录.md)。生成代码时请使用独立目录。
+
+退出网关后在仓库副本中执行，命令会更新同名记录。第一条命令直接驱动按键和超声波端口，全程不发送 `SIM` 指令。运行回归套件需安装 Matplotlib。主机 C 测试见 [固件回归说明](firmware/tests/README.md)。
+
 ```powershell
 python simulation\model\check_model.py
 python tests\verify_all.py
 python tests\compare_echo.py before tests\baseline\original.axf
 python tests\compare_echo.py after firmware\MDK-ARM\Objects\EyeCare_LiteOSM.axf
-python tests\report\plates.py
 ```
 
-3. 网页联调需另行准备 Microsoft Edge、Node.js 与 Playwright。在启动网关并等到页面连接后，在另一终端依次运行 `node tests/check_scenarios.cjs` 与 `node tests/check_demo.cjs`。
-4. 上板先从按键、LED、数码管、串口和风扇接口开始。按库存核实光敏、旋钮、温度、超声波、OLED、蓝牙及 EEPROM。USB 串口可代替蓝牙调试指令，不能作为无线模块验收证据。LiteOS-M 是否符合课程“华为基座”的加分条件由教师认定。
+要复测网页，先安装 Node.js、Playwright 和 Microsoft Edge，重新运行网关，在另一终端依次运行 `node tests/check_scenarios.cjs` 与 `node tests/check_demo.cjs`。
 
-## 更新插图与文档
-
-在项目根目录执行。Word 生成脚本依赖 python-docx，PDF 导出需安装 Microsoft Word。图 3-4 的 SVG 内嵌模型正投影图，PNG 由 Edge 截取。网页联调完成后可用最新的 ui_noecho.png 替换图 5-6。固件参数、时序、投影或布局改变后，同步复核文中分析、位号和尺寸。
+重新绘图和生成报告需要 NumPy、Pillow、Matplotlib、python-docx、宋体和 Times New Roman。PDF 导出依赖 Microsoft Word。更新数据后要复核报告正文的数值与图表。
 
 ```powershell
+python tests\report\plates.py
 python tests\report\placement.py
 node tests\report\placement.cjs
 Copy-Item -LiteralPath docs\figures\ui_noecho.png -Destination docs\工程插图\05_06_web.png
@@ -96,12 +124,19 @@ python tests\build_course_report.py
 .\tests\export_pdf.ps1
 ```
 
-### 调整装配图
+调整器件布局时，编辑 [board.js](tests/layout/board.js)，在 `tests/layout` 内运行 `npm install` 和 `node bundle.cjs`。回到根目录运行 `node tests/layout/capture.cjs`，再复核 [顶视图引线](tests/report/placement.py)。坐标文件中的 `x`、`z` 对应顶视图的 X、Y，单位为毫米。
 
-只查看模型时，打开 hardware/layout/StudyBoard.html 即可。需要改动时，在 tests/layout/board.js 中修改部件坐标，根目录提供 Playwright、Microsoft Edge，进入 tests/layout 运行 npm install 和 node bundle.cjs，再回到根目录运行 node tests/layout/capture.cjs。它会导出 GLB、坐标和三个视角。坐标文件的 x、z 对应顶视图的 X、Y，均以毫米计。最后复核 tests/report/placement.py 的引线端点并重绘图 3-4。
+</details>
 
-## 公开版本与许可
+<details>
+<summary>固件版本与原始数据</summary>
 
-- 为便于复现，保留了当前固件和对照固件。两份 AXF 仅对未加载的调试与编译注释节做等长路径脱敏。原始记录中的完整文件摘要对应测试原件，[摘要对照表](tests/results/image_provenance.json)列出了原件、公开文件及加载段的 SHA-256。两份映像各自的入口和可加载段都与对应测试原件一致。
-- 发布前使用脱敏后的当前映像复跑[数字引脚试验](simulation/model/output/summary.json)，十项检查全部通过。与初次试验相比，回波、按键中断、寄存器、遥测和串口输出记录逐字节一致。其余测试保留初测数据。
-- 原创部分使用 [Apache-2.0](LICENSE) 许可。内核、设备头文件、安全 C 库和三维依赖的来源与许可见[第三方声明](THIRD_PARTY_NOTICES.md)。
+- 两份 AXF 的调试信息和编译注释已去除本机路径。入口与加载段各自保持不变。对照[摘要清单](tests/results/image_provenance.json)可从报告中的原件 SHA-256 找到公开文件。
+- 公开版复跑了数字引脚试验，回波、中断、寄存器与串口记录均与原试验一致。其他回归保留原记录。本轮 `rtcsrc=0` 使用回退时基，`cfg=0` 未验证 EEPROM 掉电恢复。
+- [网页会话](tests/results/web_session.csv)和[固件历史](tests/results/exported_history.csv)来自两次独立运行。更多改动见[问题修正记录](docs/defect_log.md)。
+
+</details>
+
+[可编辑报告](交付物/智能嵌入式系统实践S_综合设计报告_智能护眼学习桌面伴侣.docx)　·　[规划表 PDF](交付物/综合性实验设计规划表_智能护眼学习桌面伴侣.pdf)　·　[规划表 Word](交付物/综合性实验设计规划表_智能护眼学习桌面伴侣.docx)
+
+原创部分采用 [Apache-2.0](LICENSE) 许可。内核、CMSIS、安全 C 库和 Three.js 的来源与许可见[第三方声明](THIRD_PARTY_NOTICES.md)。
