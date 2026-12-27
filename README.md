@@ -122,7 +122,17 @@ python simulation\gateway.py
 | 网页联调 | 4 个单场景、8 个自动演示阶段 | [场景记录](tests/results/web_verification.json) · [自动演示](tests/results/demo_verification.json) |
 | 时钟与总线 | RTC 三组试验和总线十项检查通过 | [复现方法](simulation/peripherals/README.md) · [时钟](simulation/peripherals/output/rtc.json) · [总线](simulation/peripherals/output/bus.json) |
 
-**课程自评**　GPIO、基本定时、PWM、输入捕捉、外部中断、UART、SPI、IIC、RTC、DMA、ADC、DAC 各计一次。按本课程口径，STM32 上运行的 OpenHarmony LiteOS-M 计华为基座 5 分，合计 **17/20**。CAN 等诊断功能不另计分。板上资源按 A 类 4 项、B 类 5 项、C 类 2 项自评 **20/20**。其中 PA2 光敏电阻调节补光，PG11 的 [DS18B20 温度传感器](firmware/BSP/bsp_ds18b20.c)控制风扇，PC1 的 NTC 热敏电阻负责灯板限亮。三项各计 2 分，实际装配和信号仍需上板核对。
+**芯片片上外设利用分　17/20**　GPIO、定时器（基本）、定时器（PWM）、定时器（捕捉）、外部中断、UART、SPI、IIC、RTC、DMA、ADC、DAC各计 1 分，鸿蒙操作系统（华为基座）计 5 分。工程在 STM32F103ZCT6 上运行 OpenHarmony LiteOS-M。CAN 等诊断功能不另计分。
+
+**嵌入式实验板资源利用分　20/20**
+
+| 类别 | 评分细则原项 | 自评 |
+| --- | --- | ---: |
+| A 类资源 | 发光二极管、独立按键、蜂鸣器、风扇 | 4 × 1 = 4 |
+| B 类资源 | 传感器（温度、热敏、光敏）、数码管、全彩LED | 5 × 2 = 10 |
+| C 类资源 | 超声波测距、OLED | 2 × 3 = 6 |
+
+三种传感器对应三路独立输入。PG11 的 [DS18B20](firmware/BSP/bsp_ds18b20.c)控制风扇，PC1 的 NTC 负责灯板限亮，PA2 的光敏电阻调节补光。实物装配和信号仍需上板核对。
 
 <details>
 <summary>编译固件、复跑测试和更新报告</summary>

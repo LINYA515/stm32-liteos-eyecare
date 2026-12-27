@@ -125,6 +125,19 @@ The video has ten chapters, synthesized Mandarin narration and Chinese captions.
 **Course self-assessment**　The rubric counts GPIO, basic timing, PWM, input capture, external interrupts, UART, SPI, IIC, RTC, DMA, ADC and DAC once each. Under this course’s Huawei platform criterion, OpenHarmony LiteOS-M on STM32 adds five points for **17/20**. CAN diagnostics carry no extra points. The design covers four A, five B and two C resources for **20/20**, pending physical checks. Three separate B resources carry two points each. The photoresistor on PA2 sets fill light, the [DS18B20 temperature sensor](firmware/BSP/bsp_ds18b20.c) on PG11 controls the fan, and the NTC thermistor on PC1 limits lamp output.
 
 <details>
+<summary>Original course terms · 评分细则原项</summary>
+
+| 评分项目 | 名称 | 自评 |
+| --- | --- | ---: |
+| 芯片片上外设利用分 | GPIO、定时器（基本）、定时器（PWM）、定时器（捕捉）、外部中断、UART、SPI、IIC、RTC、DMA、ADC、DAC | 12 |
+| 操作系统 | 鸿蒙操作系统（华为基座） | 5 |
+| A 类资源 | 发光二极管、独立按键、蜂鸣器、风扇 | 4 |
+| B 类资源 | 传感器（温度、热敏、光敏）、数码管、全彩LED | 10 |
+| C 类资源 | 超声波测距、OLED | 6 |
+
+</details>
+
+<details>
 <summary>Build the firmware, rerun tests and regenerate the report</summary>
 
 Open [EyeCare_LiteOSM.uvprojx](firmware/MDK-ARM/EyeCare_LiteOSM.uvprojx) in Keil MDK5 with Arm Compiler 6.16 and Keil.STM32F1xx_DFP 2.4.1. The [CubeMX 6.3.0 project](hardware/EyeCare_ZC/EyeCare_ZC.ioc) documents the pins and clocks. The [configuration log](hardware/核验记录.md) covers DMA import warnings, the separate HAL check and a path error during automatic MDK generation. Generate code in a separate directory.
