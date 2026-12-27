@@ -1,0 +1,549 @@
+1
+00:00:00,360 --> 00:00:05,728
+Hello, everyone. Today I'll show you
+our EyeCare study companion.
+
+2
+00:00:05,782 --> 00:00:08,888
+Let's start with these two cylinders
+at the front of the board.
+
+3
+00:00:09,567 --> 00:00:13,833
+That's the ultrasonic sensor. Suppose
+my book blocks it as I turn the page.
+
+4
+00:00:13,887 --> 00:00:17,823
+It was reading 55 cm a moment ago.
+Now there's no echo.
+
+5
+00:00:18,207 --> 00:00:21,933
+Should the lamp turn off?
+Let's see what happens if I move the book.
+
+6
+00:00:21,987 --> 00:00:25,930
+The reading came right back.
+The lamp stayed on the whole time.
+
+7
+00:00:26,127 --> 00:00:30,303
+This is a 3D simulator.
+I can rotate the board to get a better look.
+
+8
+00:00:30,357 --> 00:00:35,987
+I use the web controls. The firmware
+in the simulator controls the lamp and fan.
+
+9
+00:00:36,115 --> 00:00:40,726
+Here's the top view. The pale yellow disc
+at the lower left is the photoresistor.
+
+10
+00:00:40,915 --> 00:00:44,632
+I'll drag it left to simulate the room
+gradually getting darker at dusk.
+
+11
+00:00:45,049 --> 00:00:49,248
+We're down to 79 lux.
+The lamp is already up to 70%.
+
+12
+00:00:49,534 --> 00:00:53,519
+Let's compare two settings.
+I'll start with 80 lux of ambient light.
+
+13
+00:00:54,384 --> 00:00:58,343
+Now I'll switch to 520 lux.
+As the room gets brighter, the lamp dims.
+
+14
+00:00:58,738 --> 00:01:03,486
+Back to 80 lux. Watch the brightness bar
+rise in small steps.
+
+15
+00:01:03,582 --> 00:01:08,000
+I'll press KB1 for manual mode.
+That makes the effect easier to see.
+
+16
+00:01:08,426 --> 00:01:12,979
+I'll turn the dial to the left
+to bring the brightness down to 25%.
+
+17
+00:01:14,051 --> 00:01:16,879
+Now I'll turn it right, all the way to 80%.
+
+18
+00:01:17,795 --> 00:01:21,706
+The brightness bar below tracks the dial
+in real time. It's at 80% too.
+
+19
+00:01:21,760 --> 00:01:26,068
+In manual mode, even if I brighten
+the room, the lamp stays at 80%.
+
+20
+00:01:26,160 --> 00:01:29,738
+I press the orange button, KB4,
+and the light gets warmer right away.
+
+21
+00:01:29,792 --> 00:01:33,407
+Same brightness, different color. How?
+Watch the three channels on the right.
+
+22
+00:01:33,618 --> 00:01:37,770
+I'll press it again. Red barely changes,
+and blue drops the most.
+
+23
+00:01:37,824 --> 00:01:41,437
+One more press brings blue back up.
+We're back to white light for studying.
+
+24
+00:01:41,491 --> 00:01:44,972
+Back to auto mode.
+The lamp dims right away.
+
+25
+00:01:45,026 --> 00:01:48,590
+I darken the room and it brightens again.
+
+26
+00:01:48,644 --> 00:01:52,931
+I'll press KB2 to start
+a 25-minute focus session.
+
+27
+00:01:53,400 --> 00:01:57,394
+KB3 turns the page. Now the small screen
+shows the same countdown.
+
+28
+00:01:57,653 --> 00:02:03,762
+Let's zoom in. The OLED is on the left,
+the eight-digit display on the right.
+
+29
+00:02:04,452 --> 00:02:06,288
+I'll pause the timer.
+
+30
+00:02:06,342 --> 00:02:09,138
+Both displays stop at 24:44.
+
+31
+00:02:09,732 --> 00:02:14,668
+KB2 resumes the countdown.
+The pause didn't cost me any time.
+
+32
+00:02:14,722 --> 00:02:19,307
+The displays show the same time,
+but they receive different kinds of data.
+
+33
+00:02:19,715 --> 00:02:23,367
+On this page you can even make out
+the fine print.
+
+34
+00:02:23,671 --> 00:02:28,774
+The OLED gets a full frame of pixels.
+Each digit just needs its segment states.
+
+35
+00:02:29,359 --> 00:02:33,708
+Back to the board. Let's see what happens
+if I lean in to read.
+
+36
+00:02:34,412 --> 00:02:38,847
+I'll turn the sound on.
+The sensor reads 55 cm right now.
+
+37
+00:02:39,442 --> 00:02:45,938
+If I lean in to read a question, then sit
+right back up, should I get a warning?
+
+38
+00:02:45,992 --> 00:02:50,998
+I'll move in to 21 cm,
+then pull back before five seconds are up.
+
+39
+00:02:51,052 --> 00:02:52,196
+No beep.
+
+40
+00:02:52,250 --> 00:02:55,538
+This time I'll stay at 21 cm a bit longer.
+
+41
+00:02:55,592 --> 00:02:58,508
+Five seconds below 30 cm.
+
+42
+00:02:58,562 --> 00:02:59,730
+Listen.
+
+43
+00:03:01,012 --> 00:03:04,376
+Hear that? The digits now show
+a distance warning, too.
+
+44
+00:03:04,962 --> 00:03:10,059
+Watch the LED flash red during the alert.
+I'll press KB4.
+
+45
+00:03:10,752 --> 00:03:11,880
+The sound stops.
+
+46
+00:03:11,934 --> 00:03:14,908
+But the distance is still 21 cm.
+
+47
+00:03:14,962 --> 00:03:19,068
+I've acknowledged the alert.
+I haven't changed my posture yet.
+
+48
+00:03:19,232 --> 00:03:22,236
+I'll press KB4 again to unmute.
+
+49
+00:03:22,972 --> 00:03:25,589
+Now I'll sit up. We're back at 55 cm.
+
+50
+00:03:26,052 --> 00:03:31,158
+The countdown is back. The timer kept
+running throughout the alert.
+
+51
+00:03:31,212 --> 00:03:35,739
+Back to our first question. How do we tell
+a blocked sensor from an empty seat?
+
+52
+00:03:35,793 --> 00:03:39,773
+I'll block it again.
+The OLED already says there's no echo.
+
+53
+00:03:39,849 --> 00:03:43,728
+Beside it, the focus timer
+keeps counting down, second by second.
+
+54
+00:03:43,782 --> 00:03:47,019
+Only the seated time stops accumulating.
+
+55
+00:03:47,073 --> 00:03:50,879
+Look at the plot on the left.
+The blue distance line has disappeared.
+
+56
+00:03:51,141 --> 00:03:55,349
+This is easy to misread. Let's check
+the status over the serial port.
+
+57
+00:03:55,825 --> 00:03:59,222
+Why does the distance field
+still say 55?
+
+58
+00:03:59,596 --> 00:04:04,025
+That's the last reading, kept in memory.
+The validity flag next to it is now zero.
+
+59
+00:04:04,139 --> 00:04:08,149
+That number alone can't tell us
+whether I'm still here.
+
+60
+00:04:08,232 --> 00:04:13,398
+I'll switch to 60× speed. A minute
+on the display now takes one second.
+
+61
+00:04:13,452 --> 00:04:19,078
+Minutes later, there's still no echo.
+The lamp stays at 70%, out of standby.
+
+62
+00:04:19,132 --> 00:04:24,396
+I'll move the book to restore the signal.
+Now I'll simulate leaving the desk.
+
+63
+00:04:24,492 --> 00:04:28,667
+I'll set the distance to 155 cm.
+We have a valid echo. Watch the lamp.
+
+64
+00:04:29,592 --> 00:04:34,573
+It dimmed. After three minutes past 120 cm,
+the lamp is capped at 10%.
+
+65
+00:04:35,622 --> 00:04:40,288
+After ten minutes away, the time I've
+spent in my seat also resets to zero.
+
+66
+00:04:41,465 --> 00:04:46,138
+I'll switch back to normal speed,
+then simulate returning to my desk.
+
+67
+00:04:47,203 --> 00:04:49,570
+Back to 55 cm.
+
+68
+00:04:50,432 --> 00:04:51,654
+See the lamp brighten?
+
+69
+00:04:51,708 --> 00:04:55,195
+Let's try two tests with the little fan
+on the right.
+
+70
+00:04:55,249 --> 00:04:59,263
+At 27.5 °C, should the fan be running?
+
+71
+00:04:59,517 --> 00:05:01,944
+I'll raise the temperature to 29.5 °C.
+
+72
+00:05:01,998 --> 00:05:06,454
+The blades are turning. Now I'll bring
+the temperature down a little at a time.
+
+73
+00:05:06,583 --> 00:05:10,612
+I'll switch to the top view and drag
+the temperature probe on the left.
+
+74
+00:05:11,216 --> 00:05:15,600
+As I cool it down, the fan keeps running
+even at 27.5 °C.
+
+75
+00:05:16,292 --> 00:05:20,026
+It won't stop until the temperature
+drops to 26.5 °C or below.
+
+76
+00:05:20,511 --> 00:05:24,077
+There, it stopped. Let's go the other way
+and slowly raise the temperature.
+
+77
+00:05:24,637 --> 00:05:27,611
+Back to 27.5 °C. And this time?
+
+78
+00:05:27,665 --> 00:05:28,941
+The fan stays off.
+
+79
+00:05:28,995 --> 00:05:33,505
+It starts at 28.5 °C. That 2 °C gap
+keeps it from cycling on and off.
+
+80
+00:05:33,559 --> 00:05:37,296
+What if the probe fails?
+I'll inject a CRC error first.
+
+81
+00:05:37,350 --> 00:05:41,649
+After three failed checks in a row,
+the fan stops and the screen flags a fault.
+
+82
+00:05:42,834 --> 00:05:48,757
+I'll restore a valid reading. That was
+bad data. Now I'll disconnect the probe.
+
+83
+00:05:49,232 --> 00:05:53,913
+There's the fault again. The fan stays off
+while the readings are unreliable.
+
+84
+00:05:53,967 --> 00:05:58,825
+Reconnecting the probe clears the fault.
+I'll press KB2 to restart the timer.
+
+85
+00:05:59,363 --> 00:06:01,983
+Remember KB4, the button I used
+to mute the alert?
+
+86
+00:06:02,417 --> 00:06:06,261
+Now there's no alert, so KB4 sets
+the color temperature again.
+
+87
+00:06:06,555 --> 00:06:10,758
+I'll send a reset over the serial port
+so we can watch a full cycle.
+
+88
+00:06:10,812 --> 00:06:13,251
+Let's switch the timer to 60× speed.
+
+89
+00:06:13,602 --> 00:06:17,850
+I'll press KB3 again. Page two
+shows how much time is left.
+
+90
+00:06:18,092 --> 00:06:22,948
+KB2 starts the timer. A minute
+on the display takes just one second.
+
+91
+00:06:23,002 --> 00:06:28,268
+The eight LEDs at the upper left
+show how far along we are.
+
+92
+00:06:28,322 --> 00:06:33,868
+I'll enlarge the displays. Compare the bar
+on the OLED with the LEDs below.
+
+93
+00:06:33,922 --> 00:06:39,468
+Each step lights another LED,
+so you can see at a glance what's left.
+
+94
+00:06:39,522 --> 00:06:45,988
+We're almost at zero. Watch the color
+of the light and the session count.
+
+95
+00:06:46,042 --> 00:06:50,434
+The light gets warmer as the break starts.
+The count goes from one to two.
+
+96
+00:06:51,052 --> 00:06:55,558
+The five-minute break is over,
+but I was in my seat the entire time.
+
+97
+00:06:55,930 --> 00:06:58,085
+So the reminder to get up is still on.
+
+98
+00:06:58,738 --> 00:07:03,107
+The lower left shows two sessions done.
+The timer is back to idle.
+
+99
+00:07:03,528 --> 00:07:07,403
+These six rows show the six tasks
+running on the OpenHarmony LiteOS-M kernel.
+
+100
+00:07:08,526 --> 00:07:13,188
+Even while we wait for a temperature
+reading, the buttons still respond.
+
+101
+00:07:13,651 --> 00:07:18,349
+Here's another way to turn the page.
+I'll type PAGE 3 in the serial terminal.
+
+102
+00:07:19,188 --> 00:07:22,793
+I'll click Send. Let's check the board
+to see if it worked.
+
+103
+00:07:23,210 --> 00:07:27,553
+There's page three. If I zoom in,
+you can see how much heap space is free.
+
+104
+00:07:28,140 --> 00:07:32,090
+The values below show each task's
+peak stack usage.
+
+105
+00:07:32,144 --> 00:07:35,298
+Finally, I'll retrieve both sets
+of records from this run.
+
+106
+00:07:35,978 --> 00:07:41,057
+The microcontroller stores up to 64 entries
+for key events.
+
+107
+00:07:41,111 --> 00:07:45,533
+The browser records every frame,
+so we get more detail.
+
+108
+00:07:45,832 --> 00:07:50,643
+To see when the fan stopped, for example,
+I can compare temperature with fan state.
+
+109
+00:07:51,118 --> 00:07:53,055
+I'll click Export Telemetry.
+
+110
+00:07:54,178 --> 00:07:57,411
+Back to page one. Let's repeat
+the test with the book.
+
+111
+00:07:58,966 --> 00:08:04,109
+The reminder to get up is still on.
+Now I'll lift the book and block the sensor.
+
+112
+00:08:05,733 --> 00:08:06,765
+The lamp stays on.
+
+113
+00:08:06,819 --> 00:08:09,587
+A missing echo doesn't mean I've left.
+
+114
+00:08:09,641 --> 00:08:14,036
+This was a simulation. We still need to test
+distance and light levels on hardware.
+
+115
+00:08:14,090 --> 00:08:16,000
+Thank you.

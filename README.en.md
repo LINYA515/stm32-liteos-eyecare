@@ -89,24 +89,24 @@ The browser injects simulated inputs. Renode runs the firmware and returns the O
 
 ## Project defense
 
-[![EyeCare on the dark 3D simulator. Download the nine-minute presentation](docs/media/defense.png)](https://github.com/LINYA515/stm32-liteos-eyecare/raw/refs/heads/main/交付物/9分钟答辩/智能护眼学习桌面伴侣_工程定稿版_9分钟答辩.mp4)
+[![EyeCare on the dark 3D simulator. Download the visual walkthrough](docs/media/defense.png)](https://github.com/LINYA515/stm32-liteos-eyecare/raw/refs/heads/main/交付物/可视化答辩/智能护眼学习桌面伴侣_可视化答辩_8分16秒.mp4)
 
-**[Download video · 09:00 · 1080p · MP4](https://github.com/LINYA515/stm32-liteos-eyecare/raw/refs/heads/main/交付物/9分钟答辩/智能护眼学习桌面伴侣_工程定稿版_9分钟答辩.mp4)**　·　[English subtitles](交付物/9分钟答辩/EyeCare.en.srt)　·　[Chinese subtitles](交付物/9分钟答辩/答辩字幕.srt)　·　[Chinese transcript](交付物/9分钟答辩/答辩讲稿_按时间分段.md)
+**[Download video · 08:16 · 1080p · MP4](https://github.com/LINYA515/stm32-liteos-eyecare/raw/refs/heads/main/交付物/可视化答辩/智能护眼学习桌面伴侣_可视化答辩_8分16秒.mp4)**　·　[English subtitles](交付物/可视化答辩/EyeCare.en.srt)　·　[Chinese subtitles](交付物/可视化答辩/答辩字幕.srt)　·　[Chinese transcript](交付物/可视化答辩/答辩讲稿_按时间分段.md)
 
-At **03:16**, five seconds at close range trigger the buzzer. The display reads 21 cm. Pressing KB4 at **03:26** silences the buzzer while the distance warning stays on.
+At **03:00**, five seconds at close range trigger the buzzer. The display reads 21 cm. Pressing KB4 at **03:10** silences the buzzer while the distance warning stays on.
 
-At **05:15**, the fan test asks a question that a single reading can’t answer. At 27.5 °C, should the fan be running? Watch what happens when the probe reaches that temperature first from above, then from below.
+At **04:51**, the fan test asks a question that a single reading can’t answer. At 27.5 °C, should the fan be running? Watch what happens when the probe reaches that temperature first from above, then from below.
 
-This recording follows a live Renode session on the dark 3D dashboard. The firmware drives both displays, the LEDs and the fan state. The demonstration switches to 60× for the long timers. The video includes 11 chapters, synthesized Mandarin narration, Chinese captions and the dashboard’s proximity alert. Load `EyeCare.en.srt` for English subtitles.
+The split view pairs the original 3D simulator controls with charts drawn from firmware telemetry recorded during the same Renode session. Some actions are shown at a faster pace. The 60× indicator refers to the simulator clock. The video includes 11 chapters, synthesized Mandarin narration, Chinese captions and the recorded simulator buzzer.
 
 | Time | Demonstration | Time | Demonstration |
 | --- | --- | --- | --- |
-| 00:00 | Block the ultrasonic sensor and rotate the board | 05:15 | Compare fan states at 27.5 °C |
-| 00:40 | Change ambient light with R1 | 06:03 | Inject a CRC error and disconnect U4 |
-| 01:16 | Turn RV1 and compare RGB duty cycles | 06:33 | Run a focus session and a break at 60× |
-| 02:01 | Pause the clock and page through the OLED | 07:35 | Inspect tasks, send `PAGE 3` and export CSV |
-| 02:50 | Trigger and mute the proximity alert | 08:35 | Recheck the blocked sensor with an active sitting alert |
-| 03:46 | Compare missing echoes with a vacant seat | | |
+| 00:00 | Block the ultrasonic sensor and rotate the board | 04:51 | Compare fan states at 27.5 °C |
+| 00:36 | Change ambient light with R1 | 05:33 | Inject a CRC error and disconnect U4 |
+| 01:08 | Turn RV1 and compare RGB duty cycles | 05:59 | Run a focus session and a break at 60× |
+| 01:48 | Pause the clock and page through the OLED | 06:58 | Inspect tasks, send `PAGE 3` and export CSV |
+| 02:34 | Trigger and mute the proximity alert | 07:53 | Recheck the blocked sensor with an active sitting alert |
+| 03:30 | Compare missing echoes with a vacant seat | | |
 
 ## Tests and reproduction
 
