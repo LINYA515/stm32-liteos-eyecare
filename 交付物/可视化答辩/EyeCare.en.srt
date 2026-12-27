@@ -1,449 +1,467 @@
 1
-00:00:00,503 --> 00:00:05,152
-Hello. Today I'll show you my course
+00:00:00,543 --> 00:00:05,734
+Hello. I'm here to show you our team's
 project, the EyeCare Study Desk Companion.
 
 2
-00:00:05,659 --> 00:00:10,442
-Why can the same thermistor reading
-give us 2 different brightness levels?
+00:00:05,977 --> 00:00:11,485
+As daylight fades, it's easy to lean closer
+to a book after a while at the desk.
 
 3
-00:00:10,996 --> 00:00:15,864
-This is my 3D test bench. Let's take
-a look at the board from above.
+00:00:11,770 --> 00:00:17,500
+The displays are at the top. At bottom
+left are 4 buttons and the dimmer knob.
 
 4
-00:00:16,333 --> 00:00:21,656
-I've loaded the firmware into the emulator.
-This virtual chip runs the dimming code.
+00:00:17,563 --> 00:00:23,481
+Our compiled firmware runs in an emulator.
+I can change sensor inputs on this page.
 
 5
-00:00:22,211 --> 00:00:27,431
-A real-time kernel runs 6 tasks for sensing,
-dimming, display and self-tests.
+00:00:23,714 --> 00:00:28,983
+Our 6 tasks cover dimming, temperature,
+ranging, focus timing, display and serial I/O.
 
 6
-00:00:27,909 --> 00:00:32,951
-Here's the lamp at an angle. The display
-is on the left and the fan on the right.
+00:00:29,327 --> 00:00:35,084
+In this angled view, the board and readouts
+both use serial data from the firmware.
 
 7
-00:00:33,426 --> 00:00:38,776
-I change inputs down here. Watch the
-serial readings on the right as I do.
+00:00:35,299 --> 00:00:40,254
+I'll set the distance to 55 cm and the room
+to 25.4 °C. Let's start with the lamp.
 
 8
-00:00:39,304 --> 00:00:43,826
-I'll start in auto mode, 55 cm from
-the sensor, with the room at 25.4 °C.
+00:00:41,187 --> 00:00:46,825
+Ambient light is 450 lux, just 50 short
+of target. The lamp runs at 8% duty.
 
 9
-00:00:44,280 --> 00:00:48,563
-Suppose I'm reading at my desk as
-daylight fades. What will the lamp do?
+00:00:47,159 --> 00:00:52,068
+I'll raise the light to 520 lux.
+That's above target, so the lamp turns off.
 
 10
-00:00:49,075 --> 00:00:54,572
-The ambient light starts at 450 lux.
-I've set the target to 500 lux.
+00:00:52,414 --> 00:00:58,182
+I'll switch to dim light at 80 lux.
+Watch the lamp's duty cycle rise in steps.
 
 11
-00:00:55,134 --> 00:00:59,774
-We're 50 lux short. See how the lamp
-adds a little light at just 8% duty?
+00:00:58,539 --> 00:01:04,407
+We're 420 lux short. At 6 lux per percentage
+point of duty, that works out to 70%.
 
 12
-00:01:00,290 --> 00:01:05,679
-I'll switch to 520 lux. That's above target,
-so the lamp goes straight to 0%.
+00:01:04,690 --> 00:01:10,066
+We'll calibrate that on hardware. Duty rises
+at most 8 percentage points per 80 ms.
 
 13
-00:01:06,168 --> 00:01:11,555
-Now I'll drop the light to 80 lux.
-Watch the duty cycle climb step by step.
+00:01:10,483 --> 00:01:15,177
+Back overhead, I'll press the first
+button at bottom left for manual dimming.
 
 14
-00:01:12,046 --> 00:01:17,497
-It settles at 70%. We need 500 lux and
-have 80, leaving a gap of 420 lux.
+00:01:15,752 --> 00:01:21,396
+The knob is halfway up. In manual mode
+the duty cycle drops from 70% to 50%.
 
 15
-00:01:17,924 --> 00:01:23,623
-The model adds 6 lux per 1% duty cycle.
-Divide 420 by 6 and we get 70% duty.
+00:01:21,724 --> 00:01:27,874
+I'll drag the knob to the right. The knob
+reading and the duty cycle both reach 80%.
 
 16
-00:01:24,163 --> 00:01:29,729
-For a smooth rise, the task adds at
-most 8 percentage points every 80 ms.
+00:01:28,387 --> 00:01:33,836
+Now a little to the left. The room is
+still at 80 lux, but duty drops to 34%.
 
 17
-00:01:30,222 --> 00:01:35,930
-That 6 lux is an assumption. I'll need a
-light meter to calibrate the real lamp.
+00:01:34,180 --> 00:01:38,874
+I'll press the first button for auto mode.
+The knob stays put. Duty returns to 70%.
 
 18
-00:01:36,461 --> 00:01:41,969
-Let's try room temperature. I set it
-to 29.5 °C and the fan starts up.
+00:01:39,710 --> 00:01:44,981
+I'll press the second button to start
+the default 25-minute focus timer.
 
 19
-00:01:42,520 --> 00:01:47,885
-Back at 25.4 °C, the fan stops. I'll hold
-that steady as we test the lamp board.
+00:01:45,503 --> 00:01:51,080
+The digits above count down in minutes and
+seconds. The first progress LED lights up.
 
 20
-00:01:48,398 --> 00:01:53,734
-The room sensor controls the fan. The lamp
-board's NTC thermistor limits brightness.
+00:01:51,296 --> 00:01:56,645
+I'll press the third button to check
+the time left on page 2 of the OLED.
 
 21
-00:01:54,276 --> 00:01:59,672
-On the right is the raw ADC code from the
-NTC divider, before conversion to °C.
+00:01:56,909 --> 00:02:02,629
+Another press shows kernel data on page 3.
+The top 2 lines give free and peak memory.
 
 22
-00:02:00,154 --> 00:02:05,963
-The divider has a fixed pull-up resistor
-on top and an NTC thermistor below.
+00:02:02,881 --> 00:02:07,933
+Pressing it a third time brings back the
+home page with light and distance readings.
 
 23
-00:02:06,393 --> 00:02:11,786
-As the board heats up, NTC resistance drops.
-So do the voltage and the ADC reading.
+00:02:08,494 --> 00:02:12,729
+I'll pause with the second button.
+The last 2 digits stop counting down.
 
 24
-00:02:12,271 --> 00:02:17,273
-I'll keep ambient light at 80 lux and
-select the normal NTC reading of 2048.
+00:02:13,184 --> 00:02:18,396
+While the timer is paused, background tasks
+still sample sensors and update the screen.
 
 25
-00:02:17,788 --> 00:02:23,019
-Equal resistances give us half the supply
-voltage, or about 2048 on the ADC.
+00:02:18,618 --> 00:02:23,361
+I'll press it again. The countdown
+picks up right where it left off.
 
 26
-00:02:23,486 --> 00:02:28,209
-I'll select 1350 in the hysteresis
-band to simulate the board warming up.
+00:02:23,514 --> 00:02:28,951
+I'll pause and press the fourth button.
+With no alert, that ends the focus session.
 
 27
-00:02:28,642 --> 00:02:33,980
-We haven't hit the threshold. The cap is
-still 100% and the lamp stays at 70%.
+00:02:29,321 --> 00:02:34,635
+Back to the clock. It uses millisecond ticks
+here. We'll test the RTC on the board.
 
 28
-00:02:34,520 --> 00:02:39,997
-Keep these numbers in mind. The NTC
-reading is 1350 and the duty cycle is 70%.
+00:02:35,568 --> 00:02:40,678
+Let's turn the board back. The room sensor
+on the left controls the fan on the right.
 
 29
-00:02:40,579 --> 00:02:45,986
-I'll set the NTC to 1100 to simulate more
-heat. Watch how the firmware responds.
+00:02:41,002 --> 00:02:45,923
+I'll raise the room temperature to
+29.5 °C. The fan starts right up.
 
 30
-00:02:46,457 --> 00:02:51,783
-Protection kicks in. The cap and output
-both drop to 40%, and the lamp dims.
+00:02:46,436 --> 00:02:51,239
+Now I'll bring it back down to 27.5 °C.
+The fan blades are still spinning.
 
 31
-00:02:52,335 --> 00:02:57,518
-The room is still at 80 lux. Why dim the
-lamp? To protect the board from heat.
+00:02:51,485 --> 00:02:54,603
+I'll lower it to 25.4 °C. Now the fan stops.
 
 32
-00:02:58,033 --> 00:03:03,439
-Let's cool the board a bit. I'll go back
-to 1350 and let the readings settle.
+00:02:54,767 --> 00:03:00,330
+This time I'll warm the room to 27.5 °C.
+Same temperature, but the fan stays off.
 
 33
-00:03:03,911 --> 00:03:09,363
-Look at the panel. It's the same NTC
-reading of 1350, but duty stays at 40%.
+00:03:00,560 --> 00:03:06,874
+Separate on and off thresholds keep the fan
+from cycling as the temperature drifts.
 
 34
-00:03:09,970 --> 00:03:15,459
-Both times we got 1350. The first time
-we had 70% output. Now it's only 40%.
+00:03:07,070 --> 00:03:12,843
+At 25.4 °C, I'll inject a checksum error.
+After 3 failed reads the OLED shows a fault.
 
 35
-00:03:16,029 --> 00:03:20,185
-The difference is whether the heat limit
-was active as we entered this band.
+00:03:13,236 --> 00:03:18,149
+I'll clear the fault and wait for a valid
+reading. We'll hold the room at 25.4 °C.
 
 36
-00:03:20,644 --> 00:03:26,206
-Look at the 2 thresholds. A valid reading
-that falls to 1200 triggers the cap.
+00:03:18,491 --> 00:03:24,412
+The fan tracks room temperature. An NTC
+divider monitors heat near the light source.
 
 37
-00:03:26,703 --> 00:03:32,095
-Once that happens, the reading has to
-climb back to 1500 to lift the cap.
+00:03:24,642 --> 00:03:30,135
+The NTC is the lower leg. As the board heats
+up, resistance and the ADC reading fall.
 
 38
-00:03:32,581 --> 00:03:38,127
-In between, we keep the last state.
-That prevents flicker near the thresholds.
+00:03:31,068 --> 00:03:36,425
+The normal setting gives us 2048,
+close to half scale on the 12-bit ADC.
 
 39
-00:03:38,640 --> 00:03:44,133
-I'll enter the upper threshold, 1500.
-The cap lifts and duty ramps back to 70%.
+00:03:36,681 --> 00:03:41,771
+I'll lower the NTC reading to 1350
+and keep the ambient light at 80 lux.
 
 40
-00:03:44,699 --> 00:03:50,412
-Back to 1350 from this side. What's the
-cap now? It's 100%, with output at 70%.
+00:03:42,294 --> 00:03:47,156
+The limit is still 100%.
+In this light we only need 70% duty.
 
 41
-00:03:50,938 --> 00:03:56,339
-I'll enter the lower threshold, 1200.
-Right on cue, duty drops to 40%.
+00:03:47,549 --> 00:03:53,307
+Lowering the code to 1100 simulates more heat.
+The limit kicks in and duty drops to 40%.
 
 42
-00:03:56,816 --> 00:04:02,326
-Back to 1350. We're still below 1500,
-so output stays capped at 40%.
+00:03:53,700 --> 00:03:59,283
+As the board cools, we're back at 1350.
+This time the lamp stays at 40%.
 
 43
-00:04:02,875 --> 00:04:08,613
-The lamp's color only tells us so much.
-Let's check the register on the chip.
+00:03:59,645 --> 00:04:05,391
+Both are on the right. We first came from
+normal operation, then from a capped state.
 
 44
-00:04:09,114 --> 00:04:14,608
-With output at 40%, I'll send GUARD in the
-serial terminal to check the firmware.
+00:04:05,796 --> 00:04:11,772
+I'll enter 1500. The cap lifts and the
+duty cycle climbs back to 70% in steps.
 
 45
-00:04:15,173 --> 00:04:20,312
-Here's the reply. Look where I'm pointing
-in the upper right. The DAC code is 1638.
+00:04:12,100 --> 00:04:17,105
+Now I'll lower the reading to 1350 from
+the normal side. The cap stays off.
 
 46
-00:04:20,690 --> 00:04:25,779
-This DAC has 12-bit resolution.
-We can write any code from 0 to 4095.
+00:04:17,355 --> 00:04:22,465
+Let's try the trip point. Setting the
+reading to 1200 brings the cap down to 40%.
 
 47
-00:04:26,207 --> 00:04:31,360
-Take 40% of the full-scale code, 4095.
-That's exactly what we read back, 1638.
+00:04:22,789 --> 00:04:28,282
+At 1350 the cap stays on. That confirms
+the 2 different switching thresholds.
 
 48
-00:04:31,905 --> 00:04:37,217
-I'll select 2048 to lift the limit.
-Let's wait for duty to climb back to 70%.
+00:04:29,215 --> 00:04:34,127
+With output still at 40%, I'll send GUARD
+over serial to check the chip's registers.
 
 49
-00:04:37,783 --> 00:04:43,548
-Now that it's steady, I'll send GUARD again.
-The DAC code has changed to 2867.
+00:04:34,470 --> 00:04:39,688
+First, look at the DAC code in the
+reply. The register reads 1638.
 
 50
-00:04:44,022 --> 00:04:49,042
-Multiplying 4095 by 70% gives us
-2866.5. Rounding up gives us 2867.
+00:04:40,083 --> 00:04:45,662
+The 12-bit DAC has a full-scale code of 4095.
+Multiply that by 40% and we get 1638.
 
 51
-00:04:49,539 --> 00:04:55,211
-The DAC uses pin 40. I'll check it with a
-high-impedance meter on the real board.
+00:04:46,234 --> 00:04:52,312
+I'll restore the NTC reading to 2048.
+The cap lifts and duty climbs back to 70%.
 
 52
-00:04:55,778 --> 00:05:01,097
-Here we read the register value. Measuring
-the actual pin voltage takes hardware.
+00:04:52,565 --> 00:04:57,599
+Once the light is steady, I'll send
+GUARD again. Now the DAC code is 2867.
 
 53
-00:05:01,656 --> 00:05:07,035
-This code tracks the lamp's base duty cycle.
-The RGB alert channels are separate.
+00:04:58,152 --> 00:05:03,411
+Multiplying 4095 by 70% gives us 2866.5.
+Round that up and it matches our reading.
 
 54
-00:05:07,534 --> 00:05:12,857
-Lifting the cap allows up to 100%. The lamp
-still only needs 70%, so it stays there.
+00:05:03,586 --> 00:05:09,345
+The DAC code tracks base duty.
+The RGB channels then adjust for color.
 
 55
-00:05:13,412 --> 00:05:18,637
-I'll send GUARD again. Look just past the
-DAC code for the CAN loopback result.
+00:05:09,737 --> 00:05:15,797
+That's a register value. We'll check the
+DAC pin with a high-impedance voltmeter.
 
 56
-00:05:19,110 --> 00:05:24,585
-We got a 1. How does the chip know
-what came back matches what it sent?
+00:05:16,701 --> 00:05:22,445
+GUARD also runs a CAN loopback test. I'll
+send it again to show the frame on the right.
 
 57
-00:05:25,169 --> 00:05:30,847
-The CAN controller runs in silent loopback
-mode, with no external transceiver.
+00:05:22,673 --> 00:05:28,575
+In silent loopback mode, the CAN controller
+sends and receives without a transceiver.
 
 58
-00:05:31,408 --> 00:05:37,100
-Each self-test sends a standard CAN
-data frame with a fixed ID of 0x321.
+00:05:28,824 --> 00:05:34,023
+This is a standard data frame. Its ID at
+the top left is 0x321 in hexadecimal.
 
 59
-00:05:37,647 --> 00:05:43,093
-The 4 bytes, low to high, hold alert flags,
-brightness cap, base duty and fan state.
+00:05:34,258 --> 00:05:39,913
+The 4 bytes hold alert flags,
+the brightness cap, base duty and fan state.
 
 60
-00:05:43,525 --> 00:05:48,717
-Here we have no alerts, a 100% cap,
-70% duty and the fan off.
+00:05:40,409 --> 00:05:45,535
+From left to right, no alerts, 100% cap, 70%
+duty. The last byte is 0, so the fan is off.
 
 61
-00:05:49,223 --> 00:05:54,557
-I'll select 1100 to heat the board. Once
-the cap is steady, I'll send GUARD again.
+00:05:45,843 --> 00:05:50,058
+I'll set the NTC to 1100. Once the
+cap kicks in, I'll send GUARD again.
 
 62
-00:05:55,101 --> 00:06:00,771
-With protection active, the cap and base
-duty in the CAN payload both read 40%.
+00:05:50,906 --> 00:05:56,522
+Only the middle 2 bytes changed. Both now
+read 40. The first and last stayed the same.
 
 63
-00:06:01,340 --> 00:06:06,566
-The receiver checks the ID, frame type,
-data length and all 4 payload bytes.
+00:05:56,699 --> 00:06:02,369
+The code checks ID, frame type, length
+and data. Both loopback tests returned 1.
 
 64
-00:06:07,038 --> 00:06:12,598
-We still get 1. Both the normal and
-capped frames came back exactly as sent.
+00:06:02,492 --> 00:06:08,580
+The feed count went up. The watchdog gets
+fed only after all 6 tasks check in.
 
 65
-00:06:13,097 --> 00:06:18,766
-This tests the chip. With a transceiver,
-I'll check the differential bus voltage.
+00:06:08,643 --> 00:06:14,136
+This tests CAN inside the chip. We'll check
+bus voltage levels on the real board.
 
 66
-00:06:19,336 --> 00:06:25,010
-The watchdog feed count goes up only
-after all 6 tasks report a heartbeat.
+00:06:15,069 --> 00:06:20,616
+Let's try full scale. At an NTC reading
+of 4095, the brightness cap drops to 10%.
 
 67
-00:06:25,575 --> 00:06:30,664
-I'll select the fault preset, 4095.
-What happens when the NTC reading maxes out?
+00:06:21,041 --> 00:06:26,408
+I'll send GUARD right away. The DAC code
+falls to 410 and CAN loopback still passes.
 
 68
-00:06:31,273 --> 00:06:36,700
-At full scale, the firmware flags a bad
-reading and caps brightness at 10%.
+00:06:26,834 --> 00:06:32,910
+At 1350 the reading is valid again but below
+the release point. Duty only reaches 40%.
 
 69
-00:06:37,151 --> 00:06:42,386
-I'll send GUARD to check. The DAC code
-has dropped to 410, which matches 10%.
+00:06:32,985 --> 00:06:37,637
+Back at 2048, the thermal cap lifts and
+the lamp gradually returns to 70% duty.
 
 70
-00:06:42,849 --> 00:06:48,341
-CAN loopback still returns 1. The chip can
-pass that test even with a sensor fault.
+00:06:37,702 --> 00:06:44,012
+At 0 the cap also drops to 10%. Neither
+endpoint alone proves a wiring fault.
 
 71
-00:06:48,908 --> 00:06:54,480
-Back at 1350, the reading is valid again.
-The thermal cap still holds us at 40%.
+00:06:44,212 --> 00:06:49,301
+I'll restore the NTC to 2048 and switch
+to the top view to show the front sensor.
 
 72
-00:06:54,967 --> 00:07:00,487
-Now I'll select 2048. We pass the upper
-threshold and duty climbs back to 70%.
+00:06:49,646 --> 00:06:56,346
+At 21 cm I simulate leaning in. We wait for
+5 seconds of close readings after filtering.
 
 73
-00:07:01,026 --> 00:07:06,376
-I'll enter 0 to test a fault at the other
-end of the scale. We get the same 10% cap.
+00:06:57,279 --> 00:07:02,535
+The display reads 21. The buzzer sounds
+and the progress LEDs blink alternately.
 
 74
-00:07:06,904 --> 00:07:12,221
-A 0 or 4095 alone can't prove an open
-or short. I'd check the divider wiring.
+00:07:02,892 --> 00:07:08,147
+Watch the RGB channels. During the proximity
+alert, the red channel peaks at 90% duty.
 
 75
-00:07:12,782 --> 00:07:18,321
-I'll switch back to normal at 2048.
-Again, the duty cycle ramps up in steps.
+00:07:08,505 --> 00:07:14,635
+Still at 21 cm, I'll set the NTC to 1100.
+Even the red channel stays at or below 40%.
 
 76
-00:07:18,841 --> 00:07:24,135
-If I lean in too close while the lamp is
-hot, which wins, the red alert or the cap?
+00:07:14,836 --> 00:07:20,324
+The fourth button mutes the buzzer. The
+distance reading and proximity alert stay on.
 
 77
-00:07:24,719 --> 00:07:30,284
-I'll keep the NTC at 2048 and set the
-distance to 21 cm to simulate leaning in.
+00:07:20,602 --> 00:07:25,751
+I'll unmute with that button and restore the
+NTC to normal. The alert is still active.
 
 78
-00:07:30,778 --> 00:07:36,264
-The filtered distance must stay too
-close for 5 seconds to trigger an alert.
+00:07:26,684 --> 00:07:31,932
+I'll select no echo. The distance is now
+invalid and the lamp stays at 70% duty.
 
 79
-00:07:36,837 --> 00:07:42,540
-The lamp flashes red. With the board cool,
-the red channel can reach 90% duty.
+00:07:32,297 --> 00:07:37,992
+Seated time pauses. We keep the last
+valid distance and log no time away.
 
 80
-00:07:43,076 --> 00:07:48,393
-I'll stay at 21 cm and select 1100 to
-trigger the thermal limit at the same time.
+00:07:38,422 --> 00:07:43,291
+Back at 55 cm, the reading is valid
+again and the seated timer resumes.
 
 81
-00:07:48,954 --> 00:07:54,466
-Now even the red channel peaks at 40%.
-The alert can't override the thermal cap.
+00:07:43,677 --> 00:07:49,580
+I'll speed up the long timers to 60×.
+The 5-second proximity delay stays the same.
 
 82
-00:07:55,013 --> 00:08:00,359
-No echo means no valid distance.
-The timer pauses without marking me away.
+00:07:50,008 --> 00:07:56,364
+I'll select 155 cm to simulate leaving.
+The sensor gets a steady run of valid echoes.
 
 83
-00:08:00,891 --> 00:08:06,215
-That wraps up this test. I'll restore the
-distance to 55 cm and the NTC to 2048.
+00:07:57,297 --> 00:08:03,211
+After 3 simulated minutes away, standby
+kicks in. The lamp is now at 10% duty.
 
 84
-00:08:06,769 --> 00:08:12,301
-One last recovery check. At 80 lux,
-output has settled back at 70%.
+00:08:03,795 --> 00:08:08,916
+After 10 minutes away, seated time
+resets to 0. The lamp stays in standby.
 
 85
-00:08:12,828 --> 00:08:18,382
-Both thresholds match the
-10-step NTC test in the report.
+00:08:09,575 --> 00:08:14,936
+I'll return to 55 cm. The system leaves
+standby and duty returns to 70%.
 
 86
-00:08:18,887 --> 00:08:24,236
-We logged 14 firmware regression tests
-and 10 digital pin checks separately.
+00:08:15,368 --> 00:08:20,619
+I'll set the timer back to 1×. Both the
+speed display and the serial reply update.
 
 87
-00:08:24,765 --> 00:08:30,602
-Back to our question. At 1350, did we come
-from normal operation or a hot board?
+00:08:20,981 --> 00:08:26,777
+A blocked sensor pauses the timer. Only
+steady, valid long-range echoes count as away.
 
 88
-00:08:31,185 --> 00:08:36,534
-In these 3 rows we can check each duty
-cycle against the DAC code and 4 CAN bytes.
+00:08:27,587 --> 00:08:33,163
+One last GUARD check. Ambient light is 80 lux,
+the NTC is normal and duty holds at 70%.
 
 89
-00:08:37,063 --> 00:08:42,668
-I'll check the divider response and pin
-voltage, then calibrate for board heating.
+00:08:33,738 --> 00:08:39,968
+All 3 duty levels have matching DAC codes,
+and each passed the CAN loopback test.
 
 90
-00:08:43,122 --> 00:08:49,010
-As the board cools, the lamp waits before
-brightening again. That's it. Thank you.
+00:08:40,248 --> 00:08:46,178
+We ran 7 GUARD checks. A separate 10-step
+NTC test confirmed both thresholds.
+
+91
+00:08:46,579 --> 00:08:53,177
+14 app tests cover logic. 10 pin tests
+include button interrupts and echo capture.
+
+92
+00:08:53,627 --> 00:08:59,461
+We'll check NTC placement and divider wiring,
+then measure board warming and DAC voltage.
+
+93
+00:08:59,958 --> 00:09:06,270
+Blocking the sensor won't dim the lamp.
+Heat limits even the red warning light.
+
+94
+00:09:06,468 --> 00:09:09,010
+That concludes our demo. Thank you.

@@ -90,25 +90,26 @@ The browser injects simulated inputs. Renode runs the firmware and returns the O
 
 ## Project defense
 
-[![EyeCare on the dark 3D simulator. Download the visual walkthrough](docs/media/defense.png)](https://github.com/LINYA515/stm32-liteos-eyecare/raw/refs/heads/main/交付物/可视化答辩/智能护眼学习桌面伴侣_可视化答辩_8分50秒.mp4)
+[![EyeCare on the dark 3D simulator. Download the visual walkthrough](docs/media/defense.png)](https://github.com/LINYA515/stm32-liteos-eyecare/raw/refs/heads/main/交付物/可视化答辩/智能护眼学习桌面伴侣_可视化答辩_9分10秒.mp4)
 
-**[Download video · 08:50 · 1080p · MP4](https://github.com/LINYA515/stm32-liteos-eyecare/raw/refs/heads/main/交付物/可视化答辩/智能护眼学习桌面伴侣_可视化答辩_8分50秒.mp4)**　·　[English subtitles](交付物/可视化答辩/EyeCare.en.srt)　·　[Chinese subtitles](交付物/可视化答辩/答辩字幕.srt)　·　[Chinese transcript](交付物/可视化答辩/答辩讲稿_按时间分段.md)
+**[Download video · 09:10 · 1080p · MP4](https://github.com/LINYA515/stm32-liteos-eyecare/raw/refs/heads/main/交付物/可视化答辩/智能护眼学习桌面伴侣_可视化答辩_9分10秒.mp4)**　·　[English subtitles](交付物/可视化答辩/EyeCare.en.srt)　·　[Chinese subtitles](交付物/可视化答辩/答辩字幕.srt)　·　[Chinese transcript](交付物/可视化答辩/答辩讲稿_按时间分段.md)
 
-At **80 lx**, an NTC reading of **1350** gives **70%** duty on the way into the hot state and **40%** on the way out. At **02:58**, the two cards show both readings. Once protection has engaged, the code must rise to 1500 to clear it.
+At **07:16**, pressing KB4 silences the buzzer while the distance stays at 21 cm and the alert flag stays set. The next chapter compares a missing echo with a valid 155 cm return.
 
-| Time | Action | What to watch |
+| Time | Chapter | Action and feedback |
 | --- | --- | --- |
-| 00:00 | Rotate the 3D board | Locate the display, lamp and fan |
-| 00:49 | Switch from 520 to 80 lx | Duty ramps from 0% to 70% |
-| 01:48 | Vary the NTC divider at constant room temperature | Separate fan control from lamp protection |
-| **02:58** | Return to 1350 from the hot side, then enter 1500 and 1200 | Compare release and trip thresholds |
-| **04:09** | Send `GUARD` at 40% and 70% duty | Read DAC codes 1638 and 2867 |
-| **05:13** | Heat the lamp board and repeat `GUARD` | Decode the four bytes of standard frame `0x321` and check `can=1` |
-| 06:25 | Inject full scale and zero | Both cap duty at 10%. Full scale gives `dac=410` |
-| 07:18 | Trigger the thermal cap during a 21 cm alert | Red peaks at 90% before the cap and stays at or below 40% afterwards |
-| 08:06 | Restore 55 cm and the normal NTC preset | Compare three duty levels, DAC codes and loopback results |
+| 00:00 | Board overview | Locate the keys, displays and sensors in both views |
+| 00:41 | Lighting | Press KB1 and turn RV1. Duty follows 50% → 80% → 34% |
+| 01:39 | Focus timer | Pause and resume with KB2, page through the OLED with KB3, exit with KB4 while paused |
+| 02:35 | Fan control | Approach 27.5 °C from both sides and inject a CRC fault |
+| 03:31 | NTC limit | Return to 1350 from each side and compare 70% with 40% duty |
+| 04:29 | DAC readback | Check codes 1638 and 2867 at 40% and 70% duty |
+| 05:16 | CAN loopback | Compare the four bytes of frame `0x321` and check `can=1` |
+| 06:15 | Faults and alerts | Verify the 10% fault cap. Hold 21 cm to test red-channel limiting and mute with KB4 |
+| 07:26 | Standby | Compare echo loss with 155 cm. Standby begins at 3 minutes and seated time clears at 10 |
+| 08:27 | Review | Return to 55 cm and compare three output levels with the serial log |
 
-The nine chapters include synthesized Mandarin narration and Chinese captions. The controls on the left and the telemetry and serial replies on the right share a single Renode session. The [recording log](docs/答辩演讲稿与演示脚本.md) lists query times and payloads. The DAC readout is a holding-register value. CAN runs in silent internal loopback. PA4 voltage and external bus operation still need bench tests.
+The video has ten chapters, synthesized Mandarin narration and Chinese captions. The recording enlarges the framebuffer, segment data and telemetry. The 60× setting accelerates long timers only. The [seven recorded queries](docs/答辩演讲稿与演示脚本.md) are separate from the [six browser steps](tests/results/ntc_web.json) and [ten firmware checks](tests/results/guard.json). The DAC value comes from a register. CAN uses silent internal loopback. PA4 voltage and external bus operation still need bench tests.
 
 ## Tests and reproduction
 
