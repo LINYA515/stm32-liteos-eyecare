@@ -1,7 +1,7 @@
 {
   "axf_sha256": "047bf85eb91b52c0f641121bdadc348d5bd29675e2e4d8c71d357c9355a86137",
-  "fault_tick": 3114,
-  "restore_tick": 8445,
+  "fault_tick": 3216,
+  "restore_tick": 8598,
   "trace": [
     {
       "tick": 18,
@@ -55,7 +55,7 @@
       "stby": 0,
       "seat_s": 0,
       "near": 0,
-      "bright": 16,
+      "bright": 32,
       "spd": 1
     },
     {
@@ -66,7 +66,7 @@
       "stby": 0,
       "seat_s": 0,
       "near": 0,
-      "bright": 24,
+      "bright": 40,
       "spd": 1
     },
     {
@@ -77,18 +77,18 @@
       "stby": 0,
       "seat_s": 0,
       "near": 0,
-      "bright": 24,
+      "bright": 40,
       "spd": 1
     },
     {
-      "tick": 373,
+      "tick": 374,
       "dist": 55,
       "distok": null,
       "seat": 1,
       "stby": 0,
       "seat_s": 0,
       "near": 0,
-      "bright": 32,
+      "bright": 48,
       "spd": 1
     },
     {
@@ -99,7 +99,7 @@
       "stby": 0,
       "seat_s": 0,
       "near": 0,
-      "bright": 40,
+      "bright": 53,
       "spd": 1
     },
     {
@@ -110,7 +110,7 @@
       "stby": 0,
       "seat_s": 0,
       "near": 0,
-      "bright": 40,
+      "bright": 53,
       "spd": 1
     },
     {
@@ -121,7 +121,7 @@
       "stby": 0,
       "seat_s": 0,
       "near": 0,
-      "bright": 48,
+      "bright": 53,
       "spd": 1
     },
     {
@@ -132,8 +132,8 @@
       "stby": 0,
       "seat_s": 0,
       "near": 0,
-      "bright": 48,
-      "spd": 1
+      "bright": 53,
+      "spd": 60
     },
     {
       "tick": 628,
@@ -797,9 +797,9 @@
     },
     {
       "tick": 3673,
-      "dist": 180,
+      "dist": 55,
       "distok": null,
-      "seat": 0,
+      "seat": 1,
       "stby": 0,
       "seat_s": 120,
       "near": 0,
@@ -808,9 +808,9 @@
     },
     {
       "tick": 3723,
-      "dist": 180,
+      "dist": 55,
       "distok": null,
-      "seat": 0,
+      "seat": 1,
       "stby": 0,
       "seat_s": 120,
       "near": 0,
@@ -819,9 +819,9 @@
     },
     {
       "tick": 3774,
-      "dist": 180,
+      "dist": 55,
       "distok": null,
-      "seat": 0,
+      "seat": 1,
       "stby": 0,
       "seat_s": 120,
       "near": 0,
@@ -830,9 +830,9 @@
     },
     {
       "tick": 3824,
-      "dist": 180,
+      "dist": 55,
       "distok": null,
-      "seat": 0,
+      "seat": 1,
       "stby": 0,
       "seat_s": 120,
       "near": 0,
@@ -972,7 +972,7 @@
       "spd": 60
     },
     {
-      "tick": 4485,
+      "tick": 4484,
       "dist": 180,
       "distok": null,
       "seat": 0,
@@ -1005,7 +1005,7 @@
       "spd": 60
     },
     {
-      "tick": 4638,
+      "tick": 4637,
       "dist": 180,
       "distok": null,
       "seat": 0,
@@ -1038,7 +1038,7 @@
       "spd": 60
     },
     {
-      "tick": 4790,
+      "tick": 4789,
       "dist": 180,
       "distok": null,
       "seat": 0,
@@ -1148,7 +1148,7 @@
       "spd": 60
     },
     {
-      "tick": 5297,
+      "tick": 5298,
       "dist": 180,
       "distok": null,
       "seat": 0,
@@ -1159,7 +1159,7 @@
       "spd": 60
     },
     {
-      "tick": 5348,
+      "tick": 5349,
       "dist": 180,
       "distok": null,
       "seat": 0,
@@ -1214,7 +1214,7 @@
       "spd": 60
     },
     {
-      "tick": 5602,
+      "tick": 5603,
       "dist": 180,
       "distok": null,
       "seat": 0,
@@ -1236,7 +1236,7 @@
       "spd": 60
     },
     {
-      "tick": 5703,
+      "tick": 5704,
       "dist": 180,
       "distok": null,
       "seat": 0,
@@ -1291,7 +1291,7 @@
       "spd": 60
     },
     {
-      "tick": 5957,
+      "tick": 5958,
       "dist": 180,
       "distok": null,
       "seat": 0,
@@ -1313,7 +1313,7 @@
       "spd": 60
     },
     {
-      "tick": 6058,
+      "tick": 6059,
       "dist": 180,
       "distok": null,
       "seat": 0,
@@ -1346,7 +1346,7 @@
       "spd": 60
     },
     {
-      "tick": 6211,
+      "tick": 6212,
       "dist": 180,
       "distok": null,
       "seat": 0,
@@ -1368,7 +1368,7 @@
       "spd": 60
     },
     {
-      "tick": 6312,
+      "tick": 6313,
       "dist": 180,
       "distok": null,
       "seat": 0,
@@ -1423,7 +1423,7 @@
       "spd": 60
     },
     {
-      "tick": 6566,
+      "tick": 6567,
       "dist": 180,
       "distok": null,
       "seat": 0,
@@ -1478,7 +1478,7 @@
       "spd": 60
     },
     {
-      "tick": 6820,
+      "tick": 6821,
       "dist": 180,
       "distok": null,
       "seat": 0,
@@ -1500,7 +1500,7 @@
       "spd": 60
     },
     {
-      "tick": 6921,
+      "tick": 6922,
       "dist": 180,
       "distok": null,
       "seat": 0,
@@ -1610,7 +1610,7 @@
       "spd": 60
     },
     {
-      "tick": 7429,
+      "tick": 7430,
       "dist": 180,
       "distok": null,
       "seat": 0,
@@ -1654,7 +1654,7 @@
       "spd": 60
     },
     {
-      "tick": 7633,
+      "tick": 7634,
       "dist": 180,
       "distok": null,
       "seat": 0,
@@ -1676,7 +1676,7 @@
       "spd": 60
     },
     {
-      "tick": 7734,
+      "tick": 7735,
       "dist": 180,
       "distok": null,
       "seat": 0,
@@ -1731,7 +1731,7 @@
       "spd": 60
     },
     {
-      "tick": 7988,
+      "tick": 7989,
       "dist": 180,
       "distok": null,
       "seat": 0,
@@ -1753,7 +1753,7 @@
       "spd": 60
     },
     {
-      "tick": 8089,
+      "tick": 8090,
       "dist": 180,
       "distok": null,
       "seat": 0,
@@ -1786,7 +1786,7 @@
       "spd": 60
     },
     {
-      "tick": 8242,
+      "tick": 8243,
       "dist": 180,
       "distok": null,
       "seat": 0,
@@ -1808,7 +1808,7 @@
       "spd": 60
     },
     {
-      "tick": 8343,
+      "tick": 8344,
       "dist": 180,
       "distok": null,
       "seat": 0,
@@ -1852,7 +1852,7 @@
       "spd": 60
     },
     {
-      "tick": 8546,
+      "tick": 8547,
       "dist": 180,
       "distok": null,
       "seat": 0,
@@ -1863,7 +1863,7 @@
       "spd": 60
     },
     {
-      "tick": 8597,
+      "tick": 8598,
       "dist": 180,
       "distok": null,
       "seat": 0,
@@ -1929,7 +1929,7 @@
       "spd": 60
     },
     {
-      "tick": 8902,
+      "tick": 8903,
       "dist": 180,
       "distok": null,
       "seat": 0,
@@ -1940,7 +1940,7 @@
       "spd": 60
     },
     {
-      "tick": 8953,
+      "tick": 8954,
       "dist": 180,
       "distok": null,
       "seat": 0,
@@ -1963,10 +1963,10 @@
     },
     {
       "tick": 9055,
-      "dist": 55,
+      "dist": 180,
       "distok": null,
-      "seat": 1,
-      "stby": 0,
+      "seat": 0,
+      "stby": 1,
       "seat_s": 120,
       "near": 0,
       "bright": 10,
@@ -1974,35 +1974,35 @@
     },
     {
       "tick": 9106,
-      "dist": 55,
+      "dist": 180,
       "distok": null,
-      "seat": 1,
-      "stby": 0,
+      "seat": 0,
+      "stby": 1,
       "seat_s": 120,
       "near": 0,
-      "bright": 18,
+      "bright": 10,
       "spd": 60
     },
     {
       "tick": 9157,
-      "dist": 55,
+      "dist": 180,
       "distok": null,
-      "seat": 1,
-      "stby": 0,
+      "seat": 0,
+      "stby": 1,
       "seat_s": 120,
       "near": 0,
-      "bright": 26,
+      "bright": 10,
       "spd": 60
     },
     {
-      "tick": 9207,
-      "dist": 55,
+      "tick": 9208,
+      "dist": 180,
       "distok": null,
-      "seat": 1,
-      "stby": 0,
+      "seat": 0,
+      "stby": 1,
       "seat_s": 120,
       "near": 0,
-      "bright": 26,
+      "bright": 10,
       "spd": 60
     },
     {
@@ -2013,7 +2013,7 @@
       "stby": 0,
       "seat_s": 120,
       "near": 0,
-      "bright": 34,
+      "bright": 10,
       "spd": 60
     },
     {
@@ -2024,7 +2024,7 @@
       "stby": 0,
       "seat_s": 120,
       "near": 0,
-      "bright": 34,
+      "bright": 10,
       "spd": 60
     },
     {
@@ -2035,29 +2035,29 @@
       "stby": 0,
       "seat_s": 120,
       "near": 0,
-      "bright": 42,
+      "bright": 18,
       "spd": 60
     },
     {
-      "tick": 9410,
+      "tick": 9411,
       "dist": 55,
       "distok": null,
       "seat": 1,
       "stby": 0,
       "seat_s": 120,
       "near": 0,
-      "bright": 50,
+      "bright": 26,
       "spd": 60
     },
     {
-      "tick": 9461,
+      "tick": 9462,
       "dist": 55,
       "distok": null,
       "seat": 1,
       "stby": 0,
       "seat_s": 120,
       "near": 0,
-      "bright": 50,
+      "bright": 26,
       "spd": 60
     },
     {
@@ -2068,18 +2068,18 @@
       "stby": 0,
       "seat_s": 120,
       "near": 0,
-      "bright": 50,
+      "bright": 34,
       "spd": 60
     },
     {
-      "tick": 9562,
+      "tick": 9563,
       "dist": 55,
       "distok": null,
       "seat": 1,
       "stby": 0,
       "seat_s": 120,
       "near": 0,
-      "bright": 50,
+      "bright": 42,
       "spd": 60
     },
     {
@@ -2090,7 +2090,7 @@
       "stby": 0,
       "seat_s": 120,
       "near": 0,
-      "bright": 50,
+      "bright": 42,
       "spd": 60
     },
     {
@@ -2149,7 +2149,7 @@
       "spd": 60
     },
     {
-      "tick": 9917,
+      "tick": 9918,
       "dist": 55,
       "distok": null,
       "seat": 1,
@@ -2171,7 +2171,7 @@
       "spd": 60
     },
     {
-      "tick": 10018,
+      "tick": 10019,
       "dist": 55,
       "distok": null,
       "seat": 1,
@@ -2204,7 +2204,7 @@
       "spd": 60
     },
     {
-      "tick": 10171,
+      "tick": 10172,
       "dist": 55,
       "distok": null,
       "seat": 1,
@@ -2237,7 +2237,7 @@
       "spd": 60
     },
     {
-      "tick": 10323,
+      "tick": 10324,
       "dist": 55,
       "distok": null,
       "seat": 1,
@@ -2259,7 +2259,7 @@
       "spd": 60
     },
     {
-      "tick": 10424,
+      "tick": 10425,
       "dist": 55,
       "distok": null,
       "seat": 1,
@@ -2303,7 +2303,51 @@
       "spd": 60
     },
     {
-      "tick": 10627,
+      "tick": 10628,
+      "dist": 55,
+      "distok": null,
+      "seat": 1,
+      "stby": 0,
+      "seat_s": 180,
+      "near": 0,
+      "bright": 50,
+      "spd": 60
+    },
+    {
+      "tick": 10679,
+      "dist": 55,
+      "distok": null,
+      "seat": 1,
+      "stby": 0,
+      "seat_s": 180,
+      "near": 0,
+      "bright": 50,
+      "spd": 60
+    },
+    {
+      "tick": 10729,
+      "dist": 55,
+      "distok": null,
+      "seat": 1,
+      "stby": 0,
+      "seat_s": 180,
+      "near": 0,
+      "bright": 50,
+      "spd": 60
+    },
+    {
+      "tick": 10780,
+      "dist": 55,
+      "distok": null,
+      "seat": 1,
+      "stby": 0,
+      "seat_s": 180,
+      "near": 0,
+      "bright": 50,
+      "spd": 60
+    },
+    {
+      "tick": 10830,
       "dist": 55,
       "distok": null,
       "seat": 1,

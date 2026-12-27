@@ -51,7 +51,7 @@ gcc -B C:/mingw64/bin/ -std=c99 -Wall -Wextra -Werror -Itests/stubs -IApp App/ap
 - 3 个 I²C 条件覆盖末字节超时、写入完成、读取超时恢复 ACK。SSD1306 改为页寻址，对应现有的逐页刷新。启动读取 EEPROM 在调度前完成。运行时，界面刷新和参数跨页写入共用独立的 I²C1 互斥锁。写入前在状态锁内取得快照，释放状态锁后再操作总线。实际并发传输仍需上板观察。
 - 5 个温度用例覆盖全零帧、CRC 正确但温度越界、CRC 错误、−55 ℃ 和 +125 ℃ 两端有效读数。新增的越界检查使用 [DS18B20 数据手册规定的温度范围](https://www.analog.com/media/en/technical-documentation/data-sheets/ds18b20.pdf)。出错时不写入新温度。连续三次失败才进入既有的故障停止逻辑。
 
-Keil MDK5 使用 Arm Compiler 6.16 [全量重编译](../MDK-ARM/build.log)，结果为 0 个错误和 0 个警告。[链接映射](../MDK-ARM/Listings/EyeCare_LiteOSM.map) 对应 Code 28,872 B、RO-data 2,452 B、RW-data 112 B、ZI-data 36,064 B。包含 RW 初值的 ROM 为 31,436 B，运行内存为 36,176 B。已生成 AXF 和 HEX，AXF 摘要见[应用回归记录](../../tests/results/sil_verification_summary.json)。
+Keil MDK5 使用 Arm Compiler 6.16 [全量重编译](../MDK-ARM/build.log)，结果为 0 个错误和 0 个警告。[链接映射](../MDK-ARM/Listings/EyeCare_LiteOSM.map) 对应 Code 29,604 B、RO-data 2,608 B、RW-data 112 B、ZI-data 36,088 B。包含 RW 初值的 ROM 为 32,324 B，运行内存为 36,200 B。已生成 AXF 和 HEX，AXF 摘要见[应用回归记录](../../tests/results/sil_verification_summary.json)。
 
 ## 实物核对项
 

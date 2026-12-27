@@ -13,6 +13,53 @@
 
 static char g_oledRleBuf[2200];
 static uint8_t g_simBridgeActive = 0U;
+static uint8_t g_canActive, g_canPending;
+volatile uint32_t g_testMode;  /* Written by the simulation rig, never by a UART command. */
+
+static uint32_t AlertPayload(void)
+{
+    uint32_t event;
+    AppState_Lock();
+    event = ((uint32_t)g_state.near_eye_alarm | ((uint32_t)g_state.sedentary_alarm << 1)
+            | ((uint32_t)g_state.temp_fault << 2) | ((!g_state.dist_valid) ? 8U : 0U))
+            | ((uint32_t)g_state.thermal_limit << 8)
+            | ((uint32_t)g_state.brightness_pct << 16) | ((uint32_t)g_state.fan_on << 24);
+    AppState_Unlock();
+    return event;
+}
+
+static void PublishAlert(void)
+{
+    static uint32_t last, seq;
+    uint32_t event = AlertPayload();
+    if (g_canPending || event != last) {
+        char msg[64];
+        char *end = msg + sizeof(msg) - 1U;
+        uint8_t ok = BSP_CAN_Publish(event);
+        char *p = StrAppend(msg, end, "[CAN] seq=");
+        p = StrAppendU32(p, end, ++seq);
+        p = StrAppend(p, end, " event="); p = StrAppendU32(p, end, event);
+        p = StrAppend(p, end, " ok="); p = StrAppendU32(p, end, ok);
+        StrAppend(p, end, "\r\n");
+        BSP_UART_SendStr(UART_PORT_SIM, msg);
+        last = event;
+        g_canPending = 0U;
+    }
+}
+
+static void CsvSend(uint8_t port, const char *s, uint32_t *bytes, uint32_t *word)
+{
+    const char *p = s;
+    while (*p) {
+        *word = (*word << 8U) | (uint8_t)*p++;
+        (*bytes)++;
+        if ((*bytes & 3U) == 0U) {
+            CRC->DR = *word;
+            *word = 0U;
+        }
+    }
+    BSP_UART_SendStr(port, s);
+}
 
 static uint8_t StrStartsWith(const char *s, const char *prefix)
 {
@@ -41,7 +88,22 @@ static int32_t ParseInt(const char *s, const char **next_out)
 static void HandleSimCommand(const char *cmd)
 {
     g_simBridgeActive = 1U; /* simulation host opt-in; no sensor overrides at physical boot */
-    if (StrStartsWith(cmd, "SIM LUX ")) {
+    if (StrStartsWith(cmd, "SIM WDG ONCE") && cmd[12] == '\0') {
+        if (g_testMode == 0x45435453UL) {
+            char msg[48];
+            char *end = msg + sizeof(msg) - 1U;
+            char *p = StrAppend(msg, end, "[WDG] task=0 feeds=");
+            g_testMode = 0U;
+            BSP_Guard_OmitLight();
+            p = StrAppendU32(p, end, BSP_Guard_Feeds());
+            StrAppend(p, end, "\r\n");
+            BSP_UART_SendStr(UART_PORT_SIM, msg);
+        } else {
+            BSP_UART_SendStr(UART_PORT_SIM, "[WDG] disabled\r\n");
+        }
+    } else if (StrStartsWith(cmd, "SIM CAN ") && (cmd[8] == '0' || cmd[8] == '1') && cmd[9] == '\0') {
+        g_canPending = g_canActive = (uint8_t)(cmd[8] == '1');
+    } else if (StrStartsWith(cmd, "SIM LUX ")) {
         int32_t v = ParseInt(cmd + 8, 0);
         if (v < 0) { v = 0; }
         BSP_ADC_SimSetLux((uint16_t)v);
@@ -199,15 +261,8 @@ static void HandleControlCommand(uint8_t reply_port, const char *cmd)
         /* Local CAN diagnostic: [alarm flags, thermal cap, brightness, fan]. */
         char msg[160];
         char *end = msg + sizeof(msg) - 2U;
-        uint32_t event;
-        uint8_t loop;
-        AppState_Lock();
-        event = ((uint32_t)g_state.near_eye_alarm | ((uint32_t)g_state.sedentary_alarm << 1)
-                | ((uint32_t)g_state.temp_fault << 2) | ((!g_state.dist_valid) ? 8U : 0U))
-                | ((uint32_t)g_state.thermal_limit << 8)
-                | ((uint32_t)g_state.brightness_pct << 16) | ((uint32_t)g_state.fan_on << 24);
-        AppState_Unlock();
-        loop = BSP_CAN_Loopback(event);
+        uint32_t event = AlertPayload();
+        uint8_t loop = BSP_CAN_Loopback(event);
         char *p = StrAppend(msg, end, "[GUARD] boots=");
         p = StrAppendU32(p, end, BSP_Guard_Boots());
         p = StrAppend(p, end, " valid="); p = StrAppendU32(p, end, BSP_Guard_RecordValid());
@@ -252,7 +307,10 @@ static void HandleControlCommand(uint8_t reply_port, const char *cmd)
     } else if (StrStartsWith(cmd, "EXPORT CSV")) {
         uint16_t cnt = AppState_GetHistoryCount();
         uint16_t i;
-        BSP_UART_SendStr(reply_port, "CSV_BEGIN\r\nseq,rtc_time,ambient_lux,brightness_pct,dist_cm,temp_c,fan_on,pomo_state,alarm_flags\r\n");
+        uint32_t bytes = 0U, word = 0U, rows = 0U;
+        CRC->CR = CRC_CR_RESET;
+        BSP_UART_SendStr(reply_port, "CSV_BEGIN\r\n");
+        CsvSend(reply_port, "seq,rtc_time,ambient_lux,brightness_pct,dist_cm,temp_c,fan_on,pomo_state,alarm_flags\r\n", &bytes, &word);
         for (i = 0U; i < cnt; i++) {
             HistoryRecord_t rec;
             if (AppState_GetHistoryItem(i, &rec)) {
@@ -286,10 +344,22 @@ static void HandleControlCommand(uint8_t reply_port, const char *cmd)
                 p = StrAppend(p, end, ",");
                 p = StrAppendU32(p, end, rec.alarm_flags);
                 p = StrAppend(p, end, "\r\n");
-                BSP_UART_SendStr(reply_port, row);
+                CsvSend(reply_port, row, &bytes, &word);
+                rows++;
             }
         }
+        if (bytes & 3U) { CRC->DR = word << ((4U - (bytes & 3U)) * 8U); }
         BSP_UART_SendStr(reply_port, "CSV_END\r\n");
+        {
+            char msg[64];
+            char *end = msg + sizeof(msg) - 1U;
+            char *p = StrAppend(msg, end, "[CRC] rows=");
+            p = StrAppendU32(p, end, rows);
+            p = StrAppend(p, end, " bytes="); p = StrAppendU32(p, end, bytes);
+            p = StrAppend(p, end, " crc="); p = StrAppendU32(p, end, CRC->DR);
+            StrAppend(p, end, "\r\n");
+            BSP_UART_SendStr(reply_port, msg);
+        }
     } else if (StrStartsWith(cmd, "HELP")) {
         BSP_UART_SendStr(reply_port, "CMDS: STATUS | GUARD | EXPORT CSV | MODE AUTO/MANUAL | BRIGHT n | LUX n | COLOR FOCUS/WARM/REST | POMO START/PAUSE/RESET/SET f b | SPEED 1/60 | PAGE 1..3 | MUTE | TIME HH:MM:SS\r\n");
     }
@@ -403,6 +473,7 @@ void Task_Comm(void *arg)
             HandleControlCommand(UART_PORT_CONSOLE, line);
         }
 
+        if (g_canActive) { PublishAlert(); }
         sync_cnt++;
         if (g_simBridgeActive || sync_cnt >= 10U) {
             SendSimTelemetry((uint8_t)(sync_cnt >= 10U));

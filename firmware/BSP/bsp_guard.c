@@ -53,10 +53,20 @@ void BSP_Guard_DAC(uint8_t duty)
 /* Each thread owns one byte. Only Task_Comm clears them and reloads IWDG. */
 static volatile uint8_t seen[6];
 static uint32_t feeds;
+static volatile uint8_t omit_light;
+
+void BSP_Guard_OmitLight(void)
+{
+    uint32_t irq = __get_PRIMASK();
+    __disable_irq();
+    omit_light = 1U;
+    seen[0] = 0U;
+    __set_PRIMASK(irq);
+}
 
 void BSP_Guard_Beat(uint8_t task)
 {
-    if (task < 6U) { seen[task] = 1U; }
+    if (task < 6U && (task != 0U || !omit_light)) { seen[task] = 1U; }
 }
 
 uint32_t BSP_Guard_Feeds(void)

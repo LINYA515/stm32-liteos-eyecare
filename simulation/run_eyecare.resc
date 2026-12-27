@@ -1,10 +1,15 @@
 logLevel 3
 using sysbus
+include $ORIGIN/diagnostics/DeskObserver.cs
 
 $name?="STM32F103ZC_EyeCare"
 mach create $name
 
 machine LoadPlatformDescription $ORIGIN/stm32f103zc_eyecare.repl
+machine LoadPlatformDescription $ORIGIN/diagnostics/observer.repl
+emulation CreateCANHub "canHub"
+connector Connect sysbus.can1 canHub
+connector Connect sysbus.receiver canHub
 
 emulation CreateServerSocketTerminal 3451 "term_console" false
 connector Connect sysbus.usart1 term_console

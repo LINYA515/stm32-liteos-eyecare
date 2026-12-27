@@ -17,7 +17,10 @@ def scenario(image):
         data=image.read_bytes()
         (tmp/'test.axf').write_bytes(data)
         script=tmp/'run.resc'
-        script.write_text(RESC_PATH.read_text().replace('../firmware/MDK-ARM/Objects/EyeCare_LiteOSM.axf','test.axf'))
+        base = RESC_PATH.read_text(encoding='utf-8').replace('$ORIGIN/diagnostics/', '$ORIGIN/../simulation/diagnostics/')
+        target = '$ORIGIN/../firmware/MDK-ARM/Objects/EyeCare_LiteOSM.axf'
+        assert base.count(target) == 1
+        script.write_text(base.replace(target, '$ORIGIN/test.axf'), encoding='utf-8')
         proc=subprocess.Popen([str(RENODE_EXE),'--disable-gui','--console','--port','0',str(script)],cwd=ROOT,
                               stdin=subprocess.PIPE,stdout=None,stderr=subprocess.STDOUT)
         try:

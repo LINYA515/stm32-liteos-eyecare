@@ -1,0 +1,232 @@
+{
+  "axf_sha256": "0130b04c72d8e989466d0dc46412c4b009c58212cd421c0f16924ebb7561de30",
+  "inputs": [
+    {
+      "uart": 4,
+      "command": "SIM DIST 55",
+      "wait_s": 0.4
+    },
+    {
+      "uart": 4,
+      "command": "SIM TEMP 254",
+      "wait_s": 0.5
+    },
+    {
+      "uart": 4,
+      "command": "SIM LUX 80",
+      "wait_s": 1.5
+    },
+    {
+      "uart": 1,
+      "command": "GUARD",
+      "wait_s": 0.2
+    },
+    {
+      "uart": 4,
+      "command": "SIM CAN 1",
+      "wait_s": 0.4
+    },
+    {
+      "uart": 4,
+      "command": "SIM NTC 1100",
+      "wait_s": 0.4
+    },
+    {
+      "uart": 4,
+      "command": "SIM NTC 0",
+      "wait_s": 0.4
+    },
+    {
+      "uart": 4,
+      "command": "SIM TEMP 320",
+      "wait_s": 1.0
+    },
+    {
+      "uart": 4,
+      "command": "SIM DIST 0",
+      "wait_s": 1.0
+    },
+    {
+      "uart": 4,
+      "command": "SIM DIST 55",
+      "wait_s": 1.0
+    },
+    {
+      "uart": 4,
+      "command": "SIM CAN 0",
+      "wait_s": 0.3
+    },
+    {
+      "uart": 1,
+      "command": "GUARD",
+      "wait_s": 0.2
+    },
+    {
+      "uart": 4,
+      "command": "SIM WDG ONCE",
+      "wait_s": 0.7
+    },
+    {
+      "uart": 1,
+      "command": "GUARD",
+      "wait_s": 3.0
+    },
+    {
+      "uart": 1,
+      "command": "GUARD",
+      "wait_s": 5.2
+    },
+    {
+      "uart": 4,
+      "command": "SIM DIST 55",
+      "wait_s": 0.8
+    },
+    {
+      "uart": 1,
+      "command": "GUARD",
+      "wait_s": 0.2
+    }
+  ],
+  "can": {
+    "transmitted": [
+      {
+        "seq": 1,
+        "event": 4613120,
+        "ok": 1
+      },
+      {
+        "seq": 2,
+        "event": 2631680,
+        "ok": 1
+      },
+      {
+        "seq": 3,
+        "event": 657920,
+        "ok": 1
+      },
+      {
+        "seq": 4,
+        "event": 17435136,
+        "ok": 1
+      },
+      {
+        "seq": 5,
+        "event": 17435144,
+        "ok": 1
+      },
+      {
+        "seq": 6,
+        "event": 17435136,
+        "ok": 1
+      }
+    ],
+    "frames": [
+      {
+        "seq": 1,
+        "id": 801,
+        "dlc": 4,
+        "event": 4613120,
+        "ms": 4162,
+        "flags": 0,
+        "cap": 100,
+        "bright": 70,
+        "fan": 0
+      },
+      {
+        "seq": 2,
+        "id": 801,
+        "dlc": 4,
+        "event": 2631680,
+        "ms": 4618,
+        "flags": 0,
+        "cap": 40,
+        "bright": 40,
+        "fan": 0
+      },
+      {
+        "seq": 3,
+        "id": 801,
+        "dlc": 4,
+        "event": 657920,
+        "ms": 5074,
+        "flags": 0,
+        "cap": 10,
+        "bright": 10,
+        "fan": 0
+      },
+      {
+        "seq": 4,
+        "id": 801,
+        "dlc": 4,
+        "event": 17435136,
+        "ms": 5632,
+        "flags": 0,
+        "cap": 10,
+        "bright": 10,
+        "fan": 1
+      },
+      {
+        "seq": 5,
+        "id": 801,
+        "dlc": 4,
+        "event": 17435144,
+        "ms": 6646,
+        "flags": 8,
+        "cap": 10,
+        "bright": 10,
+        "fan": 1
+      },
+      {
+        "seq": 6,
+        "id": 801,
+        "dlc": 4,
+        "event": 17435136,
+        "ms": 7661,
+        "flags": 0,
+        "cap": 10,
+        "bright": 10,
+        "fan": 1
+      }
+    ],
+    "checks": {
+      "tx_rx_match": true,
+      "standard_frames": true,
+      "matches_telemetry": true,
+      "thermal_fan_echo": true,
+      "silent_loopback": true
+    }
+  },
+  "watchdog": {
+    "pr": 6,
+    "rlr": 999,
+    "feeds": 23,
+    "last_feed_ms": 8826,
+    "reset_ms": 15224,
+    "elapsed_ms": 6398,
+    "csr": 536870915,
+    "iwdg": 1,
+    "csr_after_clear": 3,
+    "resumed": 10,
+    "checks": {
+      "iwdg_setup": true,
+      "heartbeat_omitted": true,
+      "counter_expired": true,
+      "reset_flag": true,
+      "kernel_restarted": true,
+      "feeding_resumed": true
+    }
+  },
+  "checks": {
+    "tx_rx_match": true,
+    "standard_frames": true,
+    "matches_telemetry": true,
+    "thermal_fan_echo": true,
+    "silent_loopback": true,
+    "iwdg_setup": true,
+    "heartbeat_omitted": true,
+    "counter_expired": true,
+    "reset_flag": true,
+    "kernel_restarted": true,
+    "feeding_resumed": true
+  }
+}

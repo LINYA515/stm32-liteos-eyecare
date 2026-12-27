@@ -30,6 +30,8 @@ int main(void)
     static const osThreadAttr_t attr_comm  = { "Task_Comm",     0U, NULL, 0U, NULL, 2560U, osPriorityNormal,      0U, 0U };
 
     /* 1. Initialize STM32F103ZCT6 System Clock (nominal 72 MHz) & Board Peripherals */
+    uint32_t csr = RCC->CSR;
+    RCC->CSR |= RCC_CSR_RMVF;
     BSP_SystemInit();
     BSP_UART_DMA_Init();
     BSP_GPIO_EXTI_Init();
@@ -47,6 +49,17 @@ int main(void)
                      ((SystemCoreClock == 64000000UL) ? "64MHz HSI+PLL\r\n" : "8MHz HSI\r\n"));
     BSP_UART_SendStr(UART_PORT_CONSOLE, " Kernel: OpenHarmony LiteOS-M (CMSIS-RTOS v2, 24KB Heap)\r\n");
     BSP_UART_SendStr(UART_PORT_CONSOLE, "========================================================\r\n");
+
+    {
+        char msg[56];
+        char *end = msg + sizeof(msg) - 1U;
+        char *p = StrAppend(msg, end, "[RESET] csr=");
+        p = StrAppendU32(p, end, csr);
+        p = StrAppend(p, end, " iwdg=");
+        p = StrAppendU32(p, end, (csr & RCC_CSR_IWDGRSTF) != 0U);
+        StrAppend(p, end, "\r\n");
+        BSP_UART_SendStr(UART_PORT_CONSOLE, msg);
+    }
 
     /* 2. Initialize OpenHarmony LiteOS-M Kernel via CMSIS-RTOS v2 */
     if ((osKernelInitialize() == osOK) && AppState_Init()) {

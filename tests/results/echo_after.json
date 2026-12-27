@@ -1,7 +1,7 @@
 {
-  "axf_sha256": "fea0bfec27ed2303839938bf828365c431633f010fb30051bfd60388371159c2",
-  "fault_tick": 3363,
-  "restore_tick": 8694,
+  "axf_sha256": "0130b04c72d8e989466d0dc46412c4b009c58212cd421c0f16924ebb7561de30",
+  "fault_tick": 3515,
+  "restore_tick": 8847,
   "trace": [
     {
       "tick": 471,
@@ -67,7 +67,7 @@
       "seat_s": 0,
       "near": 0,
       "bright": 32,
-      "spd": 1
+      "spd": 60
     },
     {
       "tick": 826,
@@ -78,7 +78,7 @@
       "seat_s": 0,
       "near": 0,
       "bright": 40,
-      "spd": 1
+      "spd": 60
     },
     {
       "tick": 877,
@@ -89,7 +89,7 @@
       "seat_s": 0,
       "near": 0,
       "bright": 40,
-      "spd": 1
+      "spd": 60
     },
     {
       "tick": 927,
@@ -642,12 +642,12 @@
       "spd": 60
     },
     {
-      "tick": 3465,
+      "tick": 3464,
       "dist": 55,
-      "distok": 0,
+      "distok": 1,
       "seat": 1,
       "stby": 0,
-      "seat_s": 144,
+      "seat_s": 156,
       "near": 0,
       "bright": 53,
       "spd": 60
@@ -655,10 +655,10 @@
     {
       "tick": 3515,
       "dist": 55,
-      "distok": 0,
+      "distok": 1,
       "seat": 1,
       "stby": 0,
-      "seat_s": 144,
+      "seat_s": 156,
       "near": 0,
       "bright": 53,
       "spd": 60
@@ -666,10 +666,10 @@
     {
       "tick": 3566,
       "dist": 55,
-      "distok": 0,
+      "distok": 1,
       "seat": 1,
       "stby": 0,
-      "seat_s": 144,
+      "seat_s": 156,
       "near": 0,
       "bright": 53,
       "spd": 60
@@ -677,10 +677,10 @@
     {
       "tick": 3617,
       "dist": 55,
-      "distok": 0,
+      "distok": 1,
       "seat": 1,
       "stby": 0,
-      "seat_s": 144,
+      "seat_s": 156,
       "near": 0,
       "bright": 53,
       "spd": 60
@@ -691,7 +691,7 @@
       "distok": 0,
       "seat": 1,
       "stby": 0,
-      "seat_s": 144,
+      "seat_s": 156,
       "near": 0,
       "bright": 53,
       "spd": 60
@@ -702,7 +702,7 @@
       "distok": 0,
       "seat": 1,
       "stby": 0,
-      "seat_s": 144,
+      "seat_s": 156,
       "near": 0,
       "bright": 53,
       "spd": 60
@@ -713,7 +713,7 @@
       "distok": 0,
       "seat": 1,
       "stby": 0,
-      "seat_s": 144,
+      "seat_s": 156,
       "near": 0,
       "bright": 53,
       "spd": 60
@@ -724,7 +724,7 @@
       "distok": 0,
       "seat": 1,
       "stby": 0,
-      "seat_s": 144,
+      "seat_s": 156,
       "near": 0,
       "bright": 53,
       "spd": 60
@@ -735,7 +735,7 @@
       "distok": 0,
       "seat": 1,
       "stby": 0,
-      "seat_s": 144,
+      "seat_s": 156,
       "near": 0,
       "bright": 53,
       "spd": 60
@@ -746,7 +746,7 @@
       "distok": 0,
       "seat": 1,
       "stby": 0,
-      "seat_s": 144,
+      "seat_s": 156,
       "near": 0,
       "bright": 53,
       "spd": 60
@@ -757,7 +757,7 @@
       "distok": 0,
       "seat": 1,
       "stby": 0,
-      "seat_s": 144,
+      "seat_s": 156,
       "near": 0,
       "bright": 53,
       "spd": 60
@@ -768,7 +768,7 @@
       "distok": 0,
       "seat": 1,
       "stby": 0,
-      "seat_s": 144,
+      "seat_s": 156,
       "near": 0,
       "bright": 53,
       "spd": 60
@@ -779,7 +779,7 @@
       "distok": 0,
       "seat": 1,
       "stby": 0,
-      "seat_s": 144,
+      "seat_s": 156,
       "near": 0,
       "bright": 53,
       "spd": 60
@@ -790,7 +790,7 @@
       "distok": 0,
       "seat": 1,
       "stby": 0,
-      "seat_s": 144,
+      "seat_s": 156,
       "near": 0,
       "bright": 53,
       "spd": 60
@@ -801,7 +801,7 @@
       "distok": 0,
       "seat": 1,
       "stby": 0,
-      "seat_s": 144,
+      "seat_s": 156,
       "near": 0,
       "bright": 53,
       "spd": 60
@@ -812,7 +812,7 @@
       "distok": 0,
       "seat": 1,
       "stby": 0,
-      "seat_s": 144,
+      "seat_s": 156,
       "near": 0,
       "bright": 53,
       "spd": 60
@@ -823,7 +823,7 @@
       "distok": 0,
       "seat": 1,
       "stby": 0,
-      "seat_s": 144,
+      "seat_s": 156,
       "near": 0,
       "bright": 53,
       "spd": 60
@@ -834,7 +834,7 @@
       "distok": 0,
       "seat": 1,
       "stby": 0,
-      "seat_s": 144,
+      "seat_s": 156,
       "near": 0,
       "bright": 53,
       "spd": 60
@@ -845,7 +845,7 @@
       "distok": 0,
       "seat": 1,
       "stby": 0,
-      "seat_s": 144,
+      "seat_s": 156,
       "near": 0,
       "bright": 53,
       "spd": 60
@@ -856,7 +856,7 @@
       "distok": 0,
       "seat": 1,
       "stby": 0,
-      "seat_s": 144,
+      "seat_s": 156,
       "near": 0,
       "bright": 53,
       "spd": 60
@@ -867,7 +867,7 @@
       "distok": 0,
       "seat": 1,
       "stby": 0,
-      "seat_s": 144,
+      "seat_s": 156,
       "near": 0,
       "bright": 53,
       "spd": 60
@@ -878,7 +878,7 @@
       "distok": 0,
       "seat": 1,
       "stby": 0,
-      "seat_s": 144,
+      "seat_s": 156,
       "near": 0,
       "bright": 53,
       "spd": 60
@@ -889,7 +889,7 @@
       "distok": 0,
       "seat": 1,
       "stby": 0,
-      "seat_s": 144,
+      "seat_s": 156,
       "near": 0,
       "bright": 53,
       "spd": 60
@@ -900,7 +900,7 @@
       "distok": 0,
       "seat": 1,
       "stby": 0,
-      "seat_s": 144,
+      "seat_s": 156,
       "near": 0,
       "bright": 53,
       "spd": 60
@@ -911,7 +911,7 @@
       "distok": 0,
       "seat": 1,
       "stby": 0,
-      "seat_s": 144,
+      "seat_s": 156,
       "near": 0,
       "bright": 53,
       "spd": 60
@@ -922,7 +922,7 @@
       "distok": 0,
       "seat": 1,
       "stby": 0,
-      "seat_s": 144,
+      "seat_s": 156,
       "near": 0,
       "bright": 53,
       "spd": 60
@@ -933,7 +933,7 @@
       "distok": 0,
       "seat": 1,
       "stby": 0,
-      "seat_s": 144,
+      "seat_s": 156,
       "near": 0,
       "bright": 53,
       "spd": 60
@@ -944,7 +944,7 @@
       "distok": 0,
       "seat": 1,
       "stby": 0,
-      "seat_s": 144,
+      "seat_s": 156,
       "near": 0,
       "bright": 53,
       "spd": 60
@@ -955,7 +955,7 @@
       "distok": 0,
       "seat": 1,
       "stby": 0,
-      "seat_s": 144,
+      "seat_s": 156,
       "near": 0,
       "bright": 53,
       "spd": 60
@@ -966,7 +966,7 @@
       "distok": 0,
       "seat": 1,
       "stby": 0,
-      "seat_s": 144,
+      "seat_s": 156,
       "near": 0,
       "bright": 53,
       "spd": 60
@@ -977,7 +977,7 @@
       "distok": 0,
       "seat": 1,
       "stby": 0,
-      "seat_s": 144,
+      "seat_s": 156,
       "near": 0,
       "bright": 53,
       "spd": 60
@@ -988,7 +988,7 @@
       "distok": 0,
       "seat": 1,
       "stby": 0,
-      "seat_s": 144,
+      "seat_s": 156,
       "near": 0,
       "bright": 53,
       "spd": 60
@@ -999,7 +999,7 @@
       "distok": 0,
       "seat": 1,
       "stby": 0,
-      "seat_s": 144,
+      "seat_s": 156,
       "near": 0,
       "bright": 53,
       "spd": 60
@@ -1010,7 +1010,7 @@
       "distok": 0,
       "seat": 1,
       "stby": 0,
-      "seat_s": 144,
+      "seat_s": 156,
       "near": 0,
       "bright": 53,
       "spd": 60
@@ -1021,7 +1021,7 @@
       "distok": 0,
       "seat": 1,
       "stby": 0,
-      "seat_s": 144,
+      "seat_s": 156,
       "near": 0,
       "bright": 53,
       "spd": 60
@@ -1032,7 +1032,7 @@
       "distok": 0,
       "seat": 1,
       "stby": 0,
-      "seat_s": 144,
+      "seat_s": 156,
       "near": 0,
       "bright": 53,
       "spd": 60
@@ -1043,7 +1043,7 @@
       "distok": 0,
       "seat": 1,
       "stby": 0,
-      "seat_s": 144,
+      "seat_s": 156,
       "near": 0,
       "bright": 53,
       "spd": 60
@@ -1054,7 +1054,7 @@
       "distok": 0,
       "seat": 1,
       "stby": 0,
-      "seat_s": 144,
+      "seat_s": 156,
       "near": 0,
       "bright": 53,
       "spd": 60
@@ -1065,7 +1065,7 @@
       "distok": 0,
       "seat": 1,
       "stby": 0,
-      "seat_s": 144,
+      "seat_s": 156,
       "near": 0,
       "bright": 53,
       "spd": 60
@@ -1076,7 +1076,7 @@
       "distok": 0,
       "seat": 1,
       "stby": 0,
-      "seat_s": 144,
+      "seat_s": 156,
       "near": 0,
       "bright": 53,
       "spd": 60
@@ -1087,7 +1087,7 @@
       "distok": 0,
       "seat": 1,
       "stby": 0,
-      "seat_s": 144,
+      "seat_s": 156,
       "near": 0,
       "bright": 53,
       "spd": 60
@@ -1098,7 +1098,7 @@
       "distok": 0,
       "seat": 1,
       "stby": 0,
-      "seat_s": 144,
+      "seat_s": 156,
       "near": 0,
       "bright": 53,
       "spd": 60
@@ -1109,7 +1109,7 @@
       "distok": 0,
       "seat": 1,
       "stby": 0,
-      "seat_s": 144,
+      "seat_s": 156,
       "near": 0,
       "bright": 53,
       "spd": 60
@@ -1120,7 +1120,7 @@
       "distok": 0,
       "seat": 1,
       "stby": 0,
-      "seat_s": 144,
+      "seat_s": 156,
       "near": 0,
       "bright": 53,
       "spd": 60
@@ -1131,7 +1131,7 @@
       "distok": 0,
       "seat": 1,
       "stby": 0,
-      "seat_s": 144,
+      "seat_s": 156,
       "near": 0,
       "bright": 53,
       "spd": 60
@@ -1142,7 +1142,7 @@
       "distok": 0,
       "seat": 1,
       "stby": 0,
-      "seat_s": 144,
+      "seat_s": 156,
       "near": 0,
       "bright": 53,
       "spd": 60
@@ -1153,7 +1153,7 @@
       "distok": 0,
       "seat": 1,
       "stby": 0,
-      "seat_s": 144,
+      "seat_s": 156,
       "near": 0,
       "bright": 53,
       "spd": 60
@@ -1164,7 +1164,7 @@
       "distok": 0,
       "seat": 1,
       "stby": 0,
-      "seat_s": 144,
+      "seat_s": 156,
       "near": 0,
       "bright": 53,
       "spd": 60
@@ -1175,7 +1175,7 @@
       "distok": 0,
       "seat": 1,
       "stby": 0,
-      "seat_s": 144,
+      "seat_s": 156,
       "near": 0,
       "bright": 53,
       "spd": 60
@@ -1186,7 +1186,7 @@
       "distok": 0,
       "seat": 1,
       "stby": 0,
-      "seat_s": 144,
+      "seat_s": 156,
       "near": 0,
       "bright": 53,
       "spd": 60
@@ -1197,7 +1197,7 @@
       "distok": 0,
       "seat": 1,
       "stby": 0,
-      "seat_s": 144,
+      "seat_s": 156,
       "near": 0,
       "bright": 53,
       "spd": 60
@@ -1208,7 +1208,7 @@
       "distok": 0,
       "seat": 1,
       "stby": 0,
-      "seat_s": 144,
+      "seat_s": 156,
       "near": 0,
       "bright": 53,
       "spd": 60
@@ -1219,7 +1219,7 @@
       "distok": 0,
       "seat": 1,
       "stby": 0,
-      "seat_s": 144,
+      "seat_s": 156,
       "near": 0,
       "bright": 53,
       "spd": 60
@@ -1230,7 +1230,7 @@
       "distok": 0,
       "seat": 1,
       "stby": 0,
-      "seat_s": 144,
+      "seat_s": 156,
       "near": 0,
       "bright": 53,
       "spd": 60
@@ -1241,7 +1241,7 @@
       "distok": 0,
       "seat": 1,
       "stby": 0,
-      "seat_s": 144,
+      "seat_s": 156,
       "near": 0,
       "bright": 53,
       "spd": 60
@@ -1252,7 +1252,7 @@
       "distok": 0,
       "seat": 1,
       "stby": 0,
-      "seat_s": 144,
+      "seat_s": 156,
       "near": 0,
       "bright": 53,
       "spd": 60
@@ -1263,7 +1263,7 @@
       "distok": 0,
       "seat": 1,
       "stby": 0,
-      "seat_s": 144,
+      "seat_s": 156,
       "near": 0,
       "bright": 53,
       "spd": 60
@@ -1274,7 +1274,7 @@
       "distok": 0,
       "seat": 1,
       "stby": 0,
-      "seat_s": 144,
+      "seat_s": 156,
       "near": 0,
       "bright": 53,
       "spd": 60
@@ -1285,7 +1285,7 @@
       "distok": 0,
       "seat": 1,
       "stby": 0,
-      "seat_s": 144,
+      "seat_s": 156,
       "near": 0,
       "bright": 53,
       "spd": 60
@@ -1296,7 +1296,7 @@
       "distok": 0,
       "seat": 1,
       "stby": 0,
-      "seat_s": 144,
+      "seat_s": 156,
       "near": 0,
       "bright": 53,
       "spd": 60
@@ -1307,7 +1307,7 @@
       "distok": 0,
       "seat": 1,
       "stby": 0,
-      "seat_s": 144,
+      "seat_s": 156,
       "near": 0,
       "bright": 53,
       "spd": 60
@@ -1318,7 +1318,7 @@
       "distok": 0,
       "seat": 1,
       "stby": 0,
-      "seat_s": 144,
+      "seat_s": 156,
       "near": 0,
       "bright": 53,
       "spd": 60
@@ -1329,7 +1329,7 @@
       "distok": 0,
       "seat": 1,
       "stby": 0,
-      "seat_s": 144,
+      "seat_s": 156,
       "near": 0,
       "bright": 53,
       "spd": 60
@@ -1340,7 +1340,7 @@
       "distok": 0,
       "seat": 1,
       "stby": 0,
-      "seat_s": 144,
+      "seat_s": 156,
       "near": 0,
       "bright": 53,
       "spd": 60
@@ -1351,7 +1351,7 @@
       "distok": 0,
       "seat": 1,
       "stby": 0,
-      "seat_s": 144,
+      "seat_s": 156,
       "near": 0,
       "bright": 53,
       "spd": 60
@@ -1362,7 +1362,7 @@
       "distok": 0,
       "seat": 1,
       "stby": 0,
-      "seat_s": 144,
+      "seat_s": 156,
       "near": 0,
       "bright": 53,
       "spd": 60
@@ -1373,7 +1373,7 @@
       "distok": 0,
       "seat": 1,
       "stby": 0,
-      "seat_s": 144,
+      "seat_s": 156,
       "near": 0,
       "bright": 53,
       "spd": 60
@@ -1384,7 +1384,7 @@
       "distok": 0,
       "seat": 1,
       "stby": 0,
-      "seat_s": 144,
+      "seat_s": 156,
       "near": 0,
       "bright": 53,
       "spd": 60
@@ -1395,7 +1395,7 @@
       "distok": 0,
       "seat": 1,
       "stby": 0,
-      "seat_s": 144,
+      "seat_s": 156,
       "near": 0,
       "bright": 53,
       "spd": 60
@@ -1406,7 +1406,7 @@
       "distok": 0,
       "seat": 1,
       "stby": 0,
-      "seat_s": 144,
+      "seat_s": 156,
       "near": 0,
       "bright": 53,
       "spd": 60
@@ -1417,7 +1417,7 @@
       "distok": 0,
       "seat": 1,
       "stby": 0,
-      "seat_s": 144,
+      "seat_s": 156,
       "near": 0,
       "bright": 53,
       "spd": 60
@@ -1428,7 +1428,7 @@
       "distok": 0,
       "seat": 1,
       "stby": 0,
-      "seat_s": 144,
+      "seat_s": 156,
       "near": 0,
       "bright": 53,
       "spd": 60
@@ -1439,7 +1439,7 @@
       "distok": 0,
       "seat": 1,
       "stby": 0,
-      "seat_s": 144,
+      "seat_s": 156,
       "near": 0,
       "bright": 53,
       "spd": 60
@@ -1450,7 +1450,7 @@
       "distok": 0,
       "seat": 1,
       "stby": 0,
-      "seat_s": 144,
+      "seat_s": 156,
       "near": 0,
       "bright": 53,
       "spd": 60
@@ -1461,7 +1461,7 @@
       "distok": 0,
       "seat": 1,
       "stby": 0,
-      "seat_s": 144,
+      "seat_s": 156,
       "near": 0,
       "bright": 53,
       "spd": 60
@@ -1472,7 +1472,7 @@
       "distok": 0,
       "seat": 1,
       "stby": 0,
-      "seat_s": 144,
+      "seat_s": 156,
       "near": 0,
       "bright": 53,
       "spd": 60
@@ -1483,7 +1483,7 @@
       "distok": 0,
       "seat": 1,
       "stby": 0,
-      "seat_s": 144,
+      "seat_s": 156,
       "near": 0,
       "bright": 53,
       "spd": 60
@@ -1494,7 +1494,7 @@
       "distok": 0,
       "seat": 1,
       "stby": 0,
-      "seat_s": 144,
+      "seat_s": 156,
       "near": 0,
       "bright": 53,
       "spd": 60
@@ -1505,7 +1505,7 @@
       "distok": 0,
       "seat": 1,
       "stby": 0,
-      "seat_s": 144,
+      "seat_s": 156,
       "near": 0,
       "bright": 53,
       "spd": 60
@@ -1516,7 +1516,7 @@
       "distok": 0,
       "seat": 1,
       "stby": 0,
-      "seat_s": 144,
+      "seat_s": 156,
       "near": 0,
       "bright": 53,
       "spd": 60
@@ -1527,7 +1527,7 @@
       "distok": 0,
       "seat": 1,
       "stby": 0,
-      "seat_s": 144,
+      "seat_s": 156,
       "near": 0,
       "bright": 53,
       "spd": 60
@@ -1538,7 +1538,7 @@
       "distok": 0,
       "seat": 1,
       "stby": 0,
-      "seat_s": 144,
+      "seat_s": 156,
       "near": 0,
       "bright": 53,
       "spd": 60
@@ -1549,7 +1549,7 @@
       "distok": 0,
       "seat": 1,
       "stby": 0,
-      "seat_s": 144,
+      "seat_s": 156,
       "near": 0,
       "bright": 53,
       "spd": 60
@@ -1560,7 +1560,7 @@
       "distok": 0,
       "seat": 1,
       "stby": 0,
-      "seat_s": 144,
+      "seat_s": 156,
       "near": 0,
       "bright": 53,
       "spd": 60
@@ -1571,7 +1571,7 @@
       "distok": 0,
       "seat": 1,
       "stby": 0,
-      "seat_s": 144,
+      "seat_s": 156,
       "near": 0,
       "bright": 53,
       "spd": 60
@@ -1582,7 +1582,7 @@
       "distok": 0,
       "seat": 1,
       "stby": 0,
-      "seat_s": 144,
+      "seat_s": 156,
       "near": 0,
       "bright": 53,
       "spd": 60
@@ -1593,7 +1593,7 @@
       "distok": 0,
       "seat": 1,
       "stby": 0,
-      "seat_s": 144,
+      "seat_s": 156,
       "near": 0,
       "bright": 53,
       "spd": 60
@@ -1604,7 +1604,7 @@
       "distok": 0,
       "seat": 1,
       "stby": 0,
-      "seat_s": 144,
+      "seat_s": 156,
       "near": 0,
       "bright": 53,
       "spd": 60
@@ -1615,7 +1615,7 @@
       "distok": 0,
       "seat": 1,
       "stby": 0,
-      "seat_s": 144,
+      "seat_s": 156,
       "near": 0,
       "bright": 53,
       "spd": 60
@@ -1626,7 +1626,7 @@
       "distok": 0,
       "seat": 1,
       "stby": 0,
-      "seat_s": 144,
+      "seat_s": 156,
       "near": 0,
       "bright": 53,
       "spd": 60
@@ -1637,7 +1637,7 @@
       "distok": 0,
       "seat": 1,
       "stby": 0,
-      "seat_s": 144,
+      "seat_s": 156,
       "near": 0,
       "bright": 53,
       "spd": 60
@@ -1648,7 +1648,7 @@
       "distok": 0,
       "seat": 1,
       "stby": 0,
-      "seat_s": 144,
+      "seat_s": 156,
       "near": 0,
       "bright": 53,
       "spd": 60
@@ -1659,7 +1659,7 @@
       "distok": 0,
       "seat": 1,
       "stby": 0,
-      "seat_s": 144,
+      "seat_s": 156,
       "near": 0,
       "bright": 53,
       "spd": 60
@@ -1670,7 +1670,7 @@
       "distok": 0,
       "seat": 1,
       "stby": 0,
-      "seat_s": 144,
+      "seat_s": 156,
       "near": 0,
       "bright": 53,
       "spd": 60
@@ -1681,7 +1681,7 @@
       "distok": 0,
       "seat": 1,
       "stby": 0,
-      "seat_s": 144,
+      "seat_s": 156,
       "near": 0,
       "bright": 53,
       "spd": 60
@@ -1692,7 +1692,7 @@
       "distok": 0,
       "seat": 1,
       "stby": 0,
-      "seat_s": 144,
+      "seat_s": 156,
       "near": 0,
       "bright": 53,
       "spd": 60
@@ -1703,7 +1703,7 @@
       "distok": 0,
       "seat": 1,
       "stby": 0,
-      "seat_s": 144,
+      "seat_s": 156,
       "near": 0,
       "bright": 53,
       "spd": 60
@@ -1714,7 +1714,7 @@
       "distok": 0,
       "seat": 1,
       "stby": 0,
-      "seat_s": 144,
+      "seat_s": 156,
       "near": 0,
       "bright": 53,
       "spd": 60
@@ -1725,7 +1725,7 @@
       "distok": 0,
       "seat": 1,
       "stby": 0,
-      "seat_s": 144,
+      "seat_s": 156,
       "near": 0,
       "bright": 53,
       "spd": 60
@@ -1736,7 +1736,7 @@
       "distok": 0,
       "seat": 1,
       "stby": 0,
-      "seat_s": 144,
+      "seat_s": 156,
       "near": 0,
       "bright": 53,
       "spd": 60
@@ -1747,7 +1747,7 @@
       "distok": 0,
       "seat": 1,
       "stby": 0,
-      "seat_s": 144,
+      "seat_s": 156,
       "near": 0,
       "bright": 53,
       "spd": 60
@@ -1758,7 +1758,7 @@
       "distok": 0,
       "seat": 1,
       "stby": 0,
-      "seat_s": 144,
+      "seat_s": 156,
       "near": 0,
       "bright": 53,
       "spd": 60
@@ -1769,7 +1769,7 @@
       "distok": 0,
       "seat": 1,
       "stby": 0,
-      "seat_s": 144,
+      "seat_s": 156,
       "near": 0,
       "bright": 53,
       "spd": 60
@@ -1780,7 +1780,7 @@
       "distok": 0,
       "seat": 1,
       "stby": 0,
-      "seat_s": 144,
+      "seat_s": 156,
       "near": 0,
       "bright": 53,
       "spd": 60
@@ -1791,7 +1791,7 @@
       "distok": 0,
       "seat": 1,
       "stby": 0,
-      "seat_s": 144,
+      "seat_s": 156,
       "near": 0,
       "bright": 53,
       "spd": 60
@@ -1802,7 +1802,7 @@
       "distok": 0,
       "seat": 1,
       "stby": 0,
-      "seat_s": 144,
+      "seat_s": 156,
       "near": 0,
       "bright": 53,
       "spd": 60
@@ -1813,7 +1813,7 @@
       "distok": 0,
       "seat": 1,
       "stby": 0,
-      "seat_s": 144,
+      "seat_s": 156,
       "near": 0,
       "bright": 53,
       "spd": 60
@@ -1821,10 +1821,10 @@
     {
       "tick": 8897,
       "dist": 55,
-      "distok": 1,
+      "distok": 0,
       "seat": 1,
       "stby": 0,
-      "seat_s": 144,
+      "seat_s": 156,
       "near": 0,
       "bright": 53,
       "spd": 60
@@ -1832,10 +1832,10 @@
     {
       "tick": 8948,
       "dist": 55,
-      "distok": 1,
+      "distok": 0,
       "seat": 1,
       "stby": 0,
-      "seat_s": 144,
+      "seat_s": 156,
       "near": 0,
       "bright": 53,
       "spd": 60
@@ -1843,10 +1843,10 @@
     {
       "tick": 8998,
       "dist": 55,
-      "distok": 1,
+      "distok": 0,
       "seat": 1,
       "stby": 0,
-      "seat_s": 144,
+      "seat_s": 156,
       "near": 0,
       "bright": 53,
       "spd": 60
@@ -2204,7 +2204,7 @@
       "spd": 60
     },
     {
-      "tick": 10673,
+      "tick": 10672,
       "dist": 55,
       "distok": 1,
       "seat": 1,
@@ -2254,6 +2254,50 @@
       "seat": 1,
       "stby": 0,
       "seat_s": 264,
+      "near": 0,
+      "bright": 53,
+      "spd": 60
+    },
+    {
+      "tick": 10926,
+      "dist": 55,
+      "distok": 1,
+      "seat": 1,
+      "stby": 0,
+      "seat_s": 264,
+      "near": 0,
+      "bright": 53,
+      "spd": 60
+    },
+    {
+      "tick": 10976,
+      "dist": 55,
+      "distok": 1,
+      "seat": 1,
+      "stby": 0,
+      "seat_s": 264,
+      "near": 0,
+      "bright": 53,
+      "spd": 60
+    },
+    {
+      "tick": 11027,
+      "dist": 55,
+      "distok": 1,
+      "seat": 1,
+      "stby": 0,
+      "seat_s": 264,
+      "near": 0,
+      "bright": 53,
+      "spd": 60
+    },
+    {
+      "tick": 11078,
+      "dist": 55,
+      "distok": 1,
+      "seat": 1,
+      "stby": 0,
+      "seat_s": 276,
       "near": 0,
       "bright": 53,
       "spd": 60

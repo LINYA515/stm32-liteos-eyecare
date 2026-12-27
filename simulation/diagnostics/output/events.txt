@@ -1,0 +1,41 @@
+[FEED] n=1 ms=69
+[FEED] n=2 ms=420
+[FEED] n=3 ms=822
+[FEED] n=4 ms=1223
+[FEED] n=5 ms=1626
+[FEED] n=6 ms=2032
+[FEED] n=7 ms=2437
+[FEED] n=8 ms=2843
+[FEED] n=9 ms=3249
+[FEED] n=10 ms=3654
+[FEED] n=11 ms=4060
+[RX] seq=1 id=801 dlc=4 event=4613120 ms=4162
+[FEED] n=12 ms=4465
+[RX] seq=2 id=801 dlc=4 event=2631680 ms=4618
+[FEED] n=13 ms=4871
+[RX] seq=3 id=801 dlc=4 event=657920 ms=5074
+[FEED] n=14 ms=5226
+[FEED] n=15 ms=5632
+[RX] seq=4 id=801 dlc=4 event=17435136 ms=5632
+[FEED] n=16 ms=6037
+[FEED] n=17 ms=6443
+[RX] seq=5 id=801 dlc=4 event=17435144 ms=6646
+[FEED] n=18 ms=6849
+[FEED] n=19 ms=7255
+[FEED] n=20 ms=7660
+[RX] seq=6 id=801 dlc=4 event=17435136 ms=7661
+[FEED] n=21 ms=8066
+[FEED] n=22 ms=8471
+[FEED] n=23 ms=8826
+[TIMEOUT] iwdg=1 ms=15224
+[REBOOT] iwdg=1 ms=15224
+[FEED] n=1 ms=15294
+[FEED] n=2 ms=15645
+[FEED] n=3 ms=16046
+[FEED] n=4 ms=16447
+[FEED] n=5 ms=16848
+[FEED] n=6 ms=17249
+[FEED] n=7 ms=17650
+[FEED] n=8 ms=18053
+[FEED] n=9 ms=18459
+[FEED] n=10 ms=18865

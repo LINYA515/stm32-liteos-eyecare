@@ -1,0 +1,2 @@
+receiver: Sensors.DeskObserver @ sysbus 0x40021024
+    watchdog: iwdg

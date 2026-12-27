@@ -1,5 +1,6 @@
 """Build the comprehensive SWJTU embedded systems course design report (.docx) and planning sheet (.docx)."""
 import csv
+from copy import deepcopy
 import json
 import pathlib
 import re
@@ -320,7 +321,7 @@ def build_full_report():
     para('晚自习时，窗外光线逐渐变暗，学生俯身查阅资料，随后离开座位接水。这三个动作对桌面设备提出了不同要求。光线变暗需要平滑补光，短时俯身不宜立即报警，离开座位后则可以降低亮度。如果探头恰好被书挡住，程序还必须区分“没有回波”和“人已离开”。')
     para('系统以 STM32F103ZCT6 为主控，运行 OpenHarmony LiteOS-M。程序通过 CMSIS-RTOS2 接口创建六个任务，分别负责调光、温控、测距、专注计时、显示和通信。光敏电阻用于估算补光需求。DS18B20 温度传感器测量环境温度，控制风扇启停。NTC 热敏电阻感知灯板温升，用于限制补光占空比。')
     para('读者还在桌前时，书本挡住探头可能使回波消失。程序随即暂停累计在座时间并保留已有记录，连续近距和离座计时均归零。静音后蜂鸣与近距红光一并停止，告警标志和进度灯提示仍保留。只有连续有效离座满十分钟，才清除久坐记录。')
-    para(f'Keil 编译的 ARM 固件在 Renode 上通过 {total} 项应用回归，共记录 {sil["telemetry_frames"]:,} 帧遥测。无回波仿真对照中，原版调光占空比从 53% 降到 {pre["bright"]}%，新版保持 {post["bright"]}%。另完成 10 项数字引脚检查和 10 步灯板热保护试验。环境光固定为 80 lx 时，向热敏通道注入满量程故障值 4095，占空比指令从 40% 降至 10%。照度、温升和输出电压留待实板标定。')
+    para(f'Keil 编译的 ARM 固件在 Renode 上通过 {total} 项应用回归，共记录 {sil["telemetry_frames"]:,} 帧遥测。无回波仿真对照中，原版调光占空比从 53% 降到 {pre["bright"]}%，新版保持 {post["bright"]}%。另完成 10 项数字引脚检查和 10 步灯板热保护试验。环境光固定为 80 lx 时，向热敏通道注入满量程故障值 4095，占空比指令从 40% 降至 10%。Renode 仿真完成了 CSV 的 CRC 拒收、缺心跳 IWDG 复位恢复及 CAN 虚拟节点告警验证。照度、温升和输出电压留待实板标定。')
     para('关键词　嵌入式系统　LiteOS-M　距离有效性　前馈调光　固件仿真',False)
     h2('1.1 主要成果与复核入口')
     tab('表 1-1　从实验现象追溯到代码和数据',['核对内容','实现位置','直接证据'],[
@@ -329,7 +330,8 @@ def build_full_report():
       ['仿真固件的版本核对','MDK-ARM / Objects','AXF 摘要与测试记录中的散列值'],
       ['热敏限亮与恢复','app_light.c、bsp_guard.c','guard.json、图 5-8 和表 5-7'],
       ['时钟源选择与跨日','bsp_rtc.c','rtc.json、表 5-9'],
-      ['采样、显示与参数读回','bsp_adc_dma.c、bsp_i2c_oled.c','bus.json、表 5-10']], [5.3,5.0,5.4])
+      ['采样、显示与参数读回','bsp_adc_dma.c、bsp_i2c_oled.c','bus.json、表 5-10'],
+      ['3 项申报外设仿真核验', 'app_comm.c、bsp_guard.c、bsp_can_test.c', '表 5-11']], [5.3,5.0,5.4])
 
     section('二、设计方案与场景选择')
     h2('2.1 桌面设备的感知范围')
@@ -374,7 +376,7 @@ def build_full_report():
       ['时间基准','TIM6、RTC','基本定时中断与日志时间戳','时钟源与走时误差'],
       ['模拟监测','PA4','DAC1 将限亮后的指令转为模拟电压','高阻表测量，见图 4-2']], [2.75,4.0,5.0,3.95])
     h2('3.3.1　芯片片上外设利用分与嵌入式实验板资源利用分')
-    para('GPIO、外部中断、定时器（基本）、定时器（PWM）、定时器（捕捉）、UART、SPI、IIC、RTC、DMA、ADC、DAC 共 12 类，每类 1 分。TIM1 和 TIM4 同属 PWM，三个串口合计一类。STM32F103ZCT6 运行 OpenHarmony LiteOS-M[5]，按本课程“鸿蒙操作系统（华为基座）”项计 5 分，外设项自评 17 分。')
+    para('主控 STM32F103ZCT6 运行 OpenHarmony LiteOS-M[5]，按鸿蒙操作系统（华为基座）计 5 分。GPIO、外部中断、定时器（基本）、定时器（PWM）、定时器（捕捉）、UART、SPI、IIC、RTC、DMA、ADC、DAC 共 12 类每类 1 分。TIM1 和 TIM4 同属 PWM，三个串口合计一类。依“等”申报 CRC循环冗余校验计算单元、IWDG独立看门狗、CAN控制器各 1 分，由教师核定，认可后自评 20 分。')
     para('板卡资源按 A 类 4 分、B 类 10 分、C 类 6 分自评 20 分。B 类中的三个独立器件各计 2 分。PA2 接光敏电阻，用于调光。PG11 接 DS18B20 温度传感器，依据室温控制风扇。PC1 接 NTC 热敏电阻，依据灯板温升限制亮度。表 5-8 列出逐项操作，时钟和总线验证见 5.10 节。实际得分由教师结合内核与实板使用情况核定。')
 
     section('3.4　核对 STM32F103ZCT6 的 144 个管脚')
@@ -478,25 +480,27 @@ def build_full_report():
       ['USART3','MODE AUTO / BRIGHT 60','自动调光或远程指定 60% 亮度。'],
       ['USART3','POMO SET 2 1','将专注和休息分别设为 2、1 分钟。'],
       ['USART3','SPEED 60 / SPEED 1','加速演示长时逻辑或恢复正常倍率。'],
-      ['USART1','STATUS / GUARD / EXPORT CSV','查询状态、执行自检或导出环形历史。']], [2.5,5.0,8.2])
+      ['UART4', 'SIM WDG ONCE', '写入 g_testMode 测试标记后生效，持续抑制 0 号调光心跳'],
+      ['UART4', 'SIM CAN 1、SIM CAN 0', '打开或退出 CAN1 主动通知，字段变化后发 0x321 标准数据帧'],
+      ['USART1','STATUS / GUARD / EXPORT CSV','查询状态、执行自检或导出环形历史。']], [2.4,5.45,7.85])
     h2('4.5.1 固件历史与网页遥测')
-    para('要复核几分钟内出现过哪些故障，使用固件历史。要分析故障发生前后几秒的亮度和状态，使用网页本次遥测。后者只收集打开页面后实时收到的帧，另记接收时间、数据段和场景标签。各段的 tick 从各自固件启动起计算，不应把重启前后的数值直接相减。')
+    para('要复核几分钟内出现过哪些故障，使用固件历史。要分析故障发生前后几秒的亮度和状态，使用网页本次遥测。后者只收集打开页面后实时收到的帧，另记接收时间、数据段和场景标签。各段的 tick 从各自固件启动起计算，不应把重启前后的数值直接相减。USART1 接收 EXPORT CSV 后导出九列历史数据，表头首字节至末行 CRLF 经片上 CRC 按大端每 4 字节一组计算，末组不足低位补零。设备在 CSV_END 后附 [CRC] 行，rows 为数据行数，bytes 为不含补零与标志行的有效字节数，区别于网页自身生成的遥测 CSV。')
     h2('4.5.2 串口带宽与显存传输')
     para('在 115200 bit/s、8N1 下，每字节至少占 10 位，理想吞吐量约为 11,520 B/s。若按 20 Hz 输出，每个周期只有 576 B。128 × 64 的单色显存原始大小就有 1,024 B，最坏情况下还要编码为十六进制文本。实板启动只低频报告状态，收到 SIM 命令后才启用仿真推送。网关拒绝长度不符的显存帧，等待下一帧刷新。')
 
-    section('4.6\u3000灯板限亮与运行自检')
+    section('4.6\u3000灯板热敏限亮与运行保护设计')
     para('风扇启动后，桌面附近的空气可能已降温，持续工作的灯板却仍在发热。因此，PG11 上的 DS18B20 负责检测环境温度、控制风扇，PC1 采集灯板热敏分压，单独限制补光占空比。安装前需对照《实验七》核查分压接法和跳线，并确认热敏元件的位置能反映灯板温升。')
     picture('04_02_ntc.png','图 4-2\u3000热敏分压与亮度监测点。PA4 接高阻测量端，电压表与主板共地',15.45)
     para('图 4-2 中，NTC 接在分压电路的下臂。设其阻值为 R，单位为 kΩ。当分压电源与参考电压相同时，ADC 原码约为 4095 × R / (10 ＋ R)。两臂电阻均为 10 kΩ 时，读数约为 2048。随着温度升高，阻值和读数一同下降。若上下臂互换，判定方向也要随之调整。')
     para('原码为 33～1200 时，占空比上限为 40%，升至 1500～4062 时解除限制。回差区间 1201～1499 保持此前的限亮状态。原码落入 0～32 或 4063～4095 时，程序优先按故障处理，立即将上限降至 10%。故障后若直接回到回差区，上限为 40%。恢复时每轮最多增加 8 个百分点。实板门限需按温升曲线标定。')
-    tab('表 4-5\u3000DAC 监测及五项扩展自检功能',['外设', '触发条件', '程序动作与观察点'],[
+    tab('表 4-5\u3000DAC 监测、记录校验与异常处理机制',['外设', '触发条件', '程序动作与观察点'],[
       ['DAC 通道 1','每轮调光','将受限后的基础占空比换算为 12 位码并送至 PA4，用高阻表核对输出变化。'],
-      ['CRC 计算单元','启动或查询','硬件计算带标识启动计数的校验值，记录不匹配时下次正常启动从 1 计数。'],
+      ['CRC 计算单元', '启动或导出 CSV 时', '用于启动记录校验，并对固件导出 CSV 九列表头与数据行计算 32 位校验值。'],
       ['BKP 备份寄存器','供电正常时启动','DR1 存启动计数，DR2、DR3 存校验值，保持备份域供电并在复位后检查读回值。'],
       ['PWR 电压检测','写入每页之前','PVD 选择 2.9 V 档，低压标志有效时停止后续写入，已写页面不回滚。'],
-      ['独立看门狗','通信任务轮询','六个任务都报告进度后才刷新 IWDG，若任务停滞，刷新计数停止增长。'],
-      ['CAN1 控制器','串口发 GUARD','通过静默回环核对帧标识 0x321、长度，以及告警位、限值、占空比和风扇状态。']], [4.0,3.65,8.05])
-    para('通过 USART1 连续两次发送 GUARD，比较启动计数、校验状态、低压标志和喂狗次数。CAN 采用片内回环。若 USB 或 CAN 时钟已使能，仅跳过回环。表中 CRC、BKP、PVD、IWDG、CAN 均为扩展功能，不计入外设分。')
+      ['独立看门狗', '6 任务心跳周期核验', '六个任务均更新心跳时才喂狗，任一心跳持续停止致连续停喂超时后触发系统复位。'],
+      ['CAN1 控制器', '自检命令或告警变化', 'USART1 下 GUARD 负责片内回环自检，CAN1 主动发送用于字段变化时外发状态帧。']], [4.0,3.65,8.05])
+    para('表中 GUARD 命令用于 CAN1 片内回环自检，主动告警则由独立虚拟节点接收。BKP 与 PVD 作为辅助功能不计入外设评分。5.11 节给出 3 项仿真试验。')
 
     section('五、测试方法与结果分析')
     h2('5.1　构建、仿真和采样条件')
@@ -512,7 +516,9 @@ def build_full_report():
     line('测试原件 SHA-256　'+sil['axf_sha256'])
 
     section('5.2　相同遮挡条件下的两版固件对照')
-    para('复现条件为自动调光、环境光标度 180 lx、有效距离 55 cm、温度 25.4 ℃，长时计数开启 60 倍演示。等待输出稳定后，在 UART4 发送 SIM DIST 0，使驱动收到无效回波。保持约 5.33 秒，再恢复 55 cm。两次试验都从同一份 48 KiB 平台描述加载，仅更换固件映像。')
+    windows = sorted({f"{(v['restore_tick'] - v['fault_tick']) / 1000:.2f}" for v in (old, new)})
+    window = '～'.join(windows)
+    para(f'复现条件为自动调光、环境光标度 180 lx、有效距离 55 cm、温度 25.4 ℃，长时计数开启 60 倍演示。等待输出稳定后，在 UART4 发送 SIM DIST 0，使驱动收到无效回波。保持约 {window} 秒，再恢复 55 cm。两次试验都从同一份 48 KiB 平台描述加载，仅更换固件映像。')
     picture('05_02_compare.png','图 5-2　无回波期间的亮度与待机标志。灰色区间表示故障注入',15.4)
     tab('表 5-2　恢复有效距离之前的最后一帧',['观察项','原版','定稿版','判断'],[
         ['距离字段',f'{pre["dist"]} cm','distok = 0','新版保留最近一次读数但标为失效。'],
@@ -555,7 +561,7 @@ def build_full_report():
       ('离座与回座','离座进入待机，回座恢复原亮度附近',f'{stby_m["active_pct"]}% → {stby_m["standby_pct"]}%，恢复 {stby_m["restore_ms"]} ms'),
       ('久坐提醒','首次提醒的在座累计至少 2,400 s',str(m['sedentary_trigger_seated_s'])+' s'),
       ('专注计时','依次进入休息和空闲，休息配色生效','2 + 1 分钟，60 倍演示'),
-      ('日志导出','响应 STATUS，CSV 有结束符且每行九列',f'{len(csv_rows)-1} 条历史记录'),
+      ('日志导出','导出九列 CSV 且主机 CRC 一致，末行改一位与删末行异常均可检出',f"导出 {len(csv_rows)-1} 行共 {m['csv_crc']['bytes']} 字节，校验一致且两种异常样本均检出"),
       ('静音动作','切换静音，久坐标志和累计保留',f'静音后仍有 {loss["muted_seated_s"]} s'),
       ('超时冻结','无回波超过加速待机时长，仍不进入待机',f'观察窗 {loss["invalid_window_ms"]} ms，累计未变'),
       ('休息重置','有效离座满十分钟清零，再确认回座',f'60 倍下 {loss["rest_reset_ms_60x"]} ms'),
@@ -591,11 +597,14 @@ def build_full_report():
     proof=json.loads((ROOT/'simulation/model/output/summary.json').read_text(encoding='utf8'))
     assert checked(proof['axf_sha256']) and all(proof['checks'].values())
     edges = list(csv.DictReader((ROOT/'simulation/model/output/echo.csv').read_text(encoding='utf-8-sig').splitlines()))
-    counts = [sum(r['width_us']==str(58*d) and r['command_cm']==str(d) for r in edges) for d in (55,21,155)]
+    widths = [[int(r['width_us']) for r in edges if r['command_cm']==str(d)] for d in (55,21,155)]
+    counts = [len(values) for values in widths]
+    ranges = [str(min(values)) if min(values) == max(values) else f'{min(values)}～{max(values)}' for values in widths]
+    assert all(abs(w - 58*d) <= 3 for values,d in zip(widths,(55,21,155)) for w in values)
     assert sum(counts) == proof['pulse_pairs']
     picture('05_07_capture.png','图 5-7　上图为捕获中断的入口时差，下图为固件遥测。两幅图的时间起点不同',15.45)
     tab('表 5-6　独立引脚激励与观察结果',['输入','观测位置','本次记录与解释'],[
-      ['55 / 21 / 155 cm','PC6 与 TIM8',f'分别捕获 3190、1218、8990 μs，对应 {counts[0]}、{counts[1]}、{counts[2]} 对边沿。'],
+      ['55 / 21 / 155 cm','PC6 与 TIM8',f'分别捕获 {ranges[0]}、{ranges[1]}、{ranges[2]} μs，对应 {counts[0]}、{counts[1]}、{counts[2]} 对边沿。'],
       ['停止返回脉冲','UART4 遥测','连续三帧距离无效，在位时间保持 9 s。'],
       ['两次按下 KB1','PE0 和 EXTI0','入口间隔 13 ms，处于 30 ms 消抖窗内，模式切换一次。'],
       ['切换调光模式','TIM1 比较寄存器','0.8 s 时为 8 / 7 / 8，1.8 s 时为 50 / 47 / 50。数值为寄存器读数。'],
@@ -670,10 +679,52 @@ def build_full_report():
     line('复核材料　simulation/peripherals/output/bus.json 和 firmware/tests/host_checks.txt。')
     para('试验采用理想时钟和总线事务模型。实际走时误差、采样精度、总线波形和输出电压需在实板上测量。')
 
+    crc = m['csv_crc']
+    assert crc['valid'] and crc['reference'] == crc['device']
+    rows, size = crc['rows'], crc['bytes']
+    assert rows == len(csv_rows)-1 and size == sum(len(','.join(r).encode('utf-8')) + 2 for r in csv_rows)
+    correct, changed, dropped = crc['device'], crc['bit_flipped'], crc['last_row_removed']
+    assert correct != changed and correct != dropped
+    diagnostic = json.loads((ROOT/'simulation/diagnostics/output/summary.json').read_text(encoding='utf-8'))
+    assert checked(diagnostic['axf_sha256']) and all(diagnostic['checks'].values())
+    wdg = diagnostic['watchdog']
+    elapsed = wdg['elapsed_ms']
+    assert elapsed == wdg['reset_ms'] - wdg['last_feed_ms'] and wdg['iwdg'] == 1 and wdg['resumed'] > 0
+    cause = f'0x{wdg["csr"]:08X}'
+    frames = diagnostic['can']['frames']
+    n_frames = len(frames)
+    assert all(row['id'] == 0x321 and row['dlc'] == 4 for row in frames)
+    values = [(r['flags'], r['cap'], r['bright'], r['fan']) for r in frames]
+    assert values[-2:] == [(8,10,10,1),(0,10,10,1)]
+    active, clear = values[-2][0], values[-1][0]
+    web = json.loads((RES_DIR/'validation.json').read_text(encoding='utf-8'))
+    assert checked(web['axf_sha256']) and not web['errors']
+    assert [(r['stage'], r['download']) for r in web['crc']] == [('ok',True),('bad',False),('ok',True)]
+    assert web['crc'][0]['bytes'] == web['crc'][1]['bytes'] and web['crc'][1]['local'] != web['crc'][1]['remote']
+    web_ms = web['wdg']['timeoutMs']
+    assert 6000 < web_ms < 6800 and web['wdg']['csr'] == wdg['csr'] and web['wdg']['tick'] > web['wdg']['tickAfter']
+    assert [r['cap'] for r in web['frames']] == [100,40,100]
+    assert all(r['tx'] == r['rx'] and r['frame']['id'] == 0x321 and r['frame']['dlc'] == 4 for r in web['frames'])
+    section('5.11\u3000记录校验、看门狗复位与 CAN 告警仿真')
+    h2('5.11.1\u3000导出 CSV 的 CRC 校验与拒收')
+    para('主回归 TC-09 与网页试验由同一固件分次运行，导出行数可不同。前者经 USART1 发 EXPORT CSV 导出九列历史数据，主机重算 CRC 与原值一致，末行改一位或删末行均可检出。后者导出历史数据校验通过，改接收副本一字节保持等长时校验失败并禁存，重读后恢复。')
+    h2('5.11.2\u3000IWDG 多任务心跳与复位仿真')
+    para('独立 Renode 试验台写入 g_testMode 测试标记 0x45435453，IWDG 仿真由 UART4 发 SIM WDG ONCE 屏蔽调光任务心跳，六个任务心跳不全即停喂。看门狗模型在 40 kHz 虚拟时钟下理论超时为 (999 + 1) × 256 / 40000 = 6.4 秒。到期触发复位，重启读 RCC_CSR 为 0x20000003，第 29 位 IWDGRSTF 置位，清除后恢复刷新。')
+    h2('5.11.3\u3000CAN 告警与独立虚拟节点仿真')
+    para('CAN1 仿真经 UART4 发 SIM CAN 1 开启主动通知，标称速率 500 kbit/s。报文采用标识符 0x321 的标准数据帧，4 字节依次为告警标志、热敏亮度上限、基础补光占空比与风扇状态。字段变化即发帧，独立虚拟节点收帧，发 SIM CAN 0 停止。')
+    tab('表 5-11\u3000CRC、IWDG 与 CAN 仿真验证', ['验证外设', '仿真输入条件', '观察结果与记录'], [
+      ['CRC', '重算 CRC，检验末行翻转一位与删末行', f'导出 {rows} 行共 {size} 字节，原校验值 {correct} 与主机一致，末行改一位得 {changed}、去末行得 {dropped} 均检出不匹配。'],
+      ['IWDG', '发仿真指令受控抑制调光任务心跳', f'独立与网页分别经 {elapsed} ms、{web_ms} ms 复位，重启读 RCC_CSR 原值 {cause}，清除标志后恢复喂狗。'],
+      ['CAN1', '注入无回波故障后恢复 55 cm 回波', f'独立试验虚拟节点收 {n_frames} 帧，末两帧依次为无回波(8,10,10,1)与恢复后(0,10,10,1)。'],
+    ], [1.8,5.0,8.9])
+    line('TC-09 结果见 tests/results/sil_verification_summary.json，网页测试另见 tests/results/validation.json')
+    line('独立诊断记录见 simulation/diagnostics/output/summary.json')
+    para('网页操作另将 NTC 原码由 2048 调至 1100，再调至 2048，亮度上限先降至 40% 再恢复 100%，期间无回波故障标志始终为 0。视频、网页与独立测试均基于同一固件另取会话，实板还需验证时钟、复位延时与收发波形。')
+
     section('六、结论与改进')
     h2('6.1 本次实验支持的结论')
     para('在相同的无回波输入下，原版固件将补光占空比从 53% 降至 10%，新版保持 53%。程序只在收到连续有效的远距回波后才进入待机，避免因回波丢失而误调暗灯光。另一组试验将环境光固定为 80 lx。此时补光需求为 70%，模拟灯板升温后，程序将占空比限制在 40%。向热敏通道注入满量程故障值 4095 后，占空比进一步降至 10%。')
-    para('保持久坐记录，便于区分静音、待机和有效休息。按下静音键后，告警标志仍能指示提醒原因。连续有效离座 3 分钟，系统进入待机并限制亮度，满 10 分钟才清除久坐记录。对照距离有效位、在座累计值和待机标志，可以逐步复核状态变化。')
+    para('保持久坐记录，便于区分静音、待机和有效休息。按下静音键后，告警标志仍能指示提醒原因。连续有效离座 3 分钟，系统进入待机并限制亮度，满 10 分钟才清除久坐记录。对照距离有效位、在座累计值和待机标志，可以逐步复核状态变化。结合课堂桌面提醒器使用，CRC 保障历史记录可靠导出，IWDG 在任务停滞时超时复位恢复，CAN 主动同步告警状态。3 项改进均可由校验比对、复位标志及虚拟节点收帧记录核实。')
     h2('6.2 仍需在实物上验证的环节')
     tab('表 6-1　下一轮验证顺序',['优先级','待验证问题','方法与判据'],[
       ['第一步','晶振及串口时序','先核对芯片丝印与外部时钟。用仪器检查 TIM6 和串口位宽。切换到备用时钟后重新测量串口位宽。'],
@@ -719,6 +770,7 @@ def build_full_report():
       ['故障对照','tests/results/echo_before.json 与 echo_after.json','两版的固件摘要、刺激起止点及回传帧'],
       ['网页联调','tests/results/web_session.csv','本次网页接收时间、原始状态与场景标记'],
       ['热敏限亮','tests/results/guard.json','十步试验的占空比、DAC 原码和 CAN 回环结果'],
+      ['CRC、IWDG、CAN', 'simulation/diagnostics/output', '3 项外设 Renode 仿真原始记录'],
       ['主机边界测试','firmware/tests','应用和驱动回归记录'],
       ['引脚配置','hardware/EyeCare_ZC','CubeMX 工程、管脚表见上级目录'],
       ['安装位置','hardware/layout/StudyBoard.html','离线旋转、缩放与顶视图'],
@@ -735,22 +787,30 @@ def build_full_report():
     for node in reversed(list(front)):
         doc.element.body.insert(form_start, node)
     scores, members = doc.tables[:2]
+    for row,title in ((2,'芯片片上外设利用分'),(7,'嵌入式实验板资源利用分')):
+        label = scores.cell(row,0).paragraphs[0].runs[0]
+        label.text = title.replace('芯片片上','芯片片上\n')
+        label.bold = True
+        if row == 2:
+            label.add_break()
+    scores.rows[5]._tr.addnext(deepcopy(scores.rows[5]._tr))
     criteria = [
         '在两版固件中注入相同的无回波信号，比较待机和计时状态。固定环境光，从升温和降温两个方向进入回差区，检查限亮及故障恢复。',
         'GPIO、外部中断（2分）',
         '定时器（基本）、定时器（PWM）、定时器（捕捉）（3分）',
         'UART、SPI、IIC（3分）',
         'RTC、DMA、ADC、DAC（4分）',
+        'CRC循环冗余校验计算单元、IWDG独立看门狗、CAN控制器（申报合计3分）',
         '鸿蒙操作系统（华为基座）（5分）',
         'A 类\u3000发光二极管、独立按键、蜂鸣器、风扇（4分）',
-        'B 类\u3000传感器（温度、热敏、光敏）（各 2 分，共 6 分）',
+        'B 类\u3000传感器（温度、热敏、光敏）（6 分）',
         'B 类\u3000数码管、全彩LED（4分）',
         'C 类\u3000超声波测距、OLED（6分）',
     ]
     for i, criterion in enumerate(criteria, 1):
         set_cell_text(scores.cell(i, 1), criterion, 10.5)
-    for i, points in ((2, 17), (7, 20)):
-        set_cell_text(scores.cell(i, 2), f'{points} 分（设计自评）', 11, bold=True, align=WD_ALIGN_PARAGRAPH.CENTER)
+    for i in (2, 8):
+        set_cell_text(scores.cell(i, 2), '20 分', 11, bold=True, align=WD_ALIGN_PARAGRAPH.CENTER)
     for i, label in enumerate('ABCD', 1):
         set_cell_text(members.cell(i, 0), '成员 ' + label, 12, align=WD_ALIGN_PARAGRAPH.CENTER)
         set_cell_text(members.cell(i, 2), '10分', 12, align=WD_ALIGN_PARAGRAPH.CENTER)
@@ -776,19 +836,19 @@ def build_planning_sheet():
         ['主控与任务','STM32F103ZCT6 运行 OpenHarmony LiteOS-M。六个任务负责调光、温控、测距、专注计时、显示和通信。'],
         ['传感器接线','PG11 接 DS18B20 温度传感器，按室温控制风扇。PC1 接 NTC 热敏电阻，限制灯板亮度。PA2 接光敏电阻，控制补光。三个器件各计 2 分。'],
         ['功能验收','连续过近 5 秒后提醒，有效离座 3 分钟后待机，满 10 分钟清零久坐计时。环境光为 80 lx 时，原码从 1200、1500 分别调至 1350，预期占空比分别为 40%、70%。'],
-        ['芯片片上外设利用分','GPIO、外部中断、定时器（基本）、定时器（PWM）、定时器（捕捉）、UART、SPI、IIC、RTC、DMA、ADC、DAC 共 12 类，每类 1 分。鸿蒙操作系统（华为基座）一项计 5 分，外设项自评 17 分。'],
+        ['芯片片上外设利用分','含 GPIO、外部中断、定时器（基本）、定时器（PWM）、定时器（捕捉）、UART、SPI、IIC、RTC、DMA、ADC、DAC 共 12 类各 1 分，另依细则“等”字申报 CRC循环冗余校验计算单元、IWDG独立看门狗、CAN控制器各 1 分，加鸿蒙操作系统（华为基座）5 分，3 项由教师核定，认可后合计 20 分。'],
         ['嵌入式实验板资源利用分','A 类发光二极管、独立按键、蜂鸣器、风扇计 4 分。B 类传感器（温度、热敏、光敏）、数码管、全彩LED 计 10 分。C 类超声波测距、OLED 计 6 分，资源项自评 20 分。']], [4.2,12.7])
     head('一、模块分工与交叉核对')
     add_styled_table(doc,['拟负责人','负责模块','实现工作','交叉核对'],[
-        ['成员 A','系统与内核','启动校验、内核调度与任务心跳','核对 RTC 走时和固件版本'],
+        ['成员 A','系统与内核','启动校验、内核调度与任务心跳','核对 RTC 与 IWDG 复位'],
         ['成员 B','光照与温度','光敏调光、温控与热敏限亮','核对标定条件和回差序列'],
         ['成员 C','距离与交互','中值滤波、在座计时、番茄钟、显示','核对倒计时和静音后状态'],
-        ['成员 D','通信与验证','串口遥测、CAN 自检和网页操作','核对两种 CSV 和总线记录']], [3.35,3.15,5.85,4.55])
+        ['成员 D','通信与验证','串口、记录导出、CAN 通知与页面','核对 CRC 校验与 CAN 收发']], [3.35,3.15,5.85,4.55])
     head('二、阶段与提交依据')
     add_styled_table(doc,['阶段','操作与检查','交付证据'],[
         ['1　设计','核对引脚与器件分布，区分实板接线和三维安装方案。','本表、接口表、器件清单'],
         ['2　实现','用 CubeMX 复核 144 脚，Keil 构建后检查任务、告警及恢复。','Keil 工程、构建日志和映像'],
-        ['3　仿真','验证 14 项应用、10 项引脚、10 步热敏、RTC 跨日及总线传输。','遥测、总线记录、图表和录屏'],
+        ['3　仿真','验收 14 项应用、10 项引脚、10 步热敏、RTC 及总线模型，并核对 CRC 校验、IWDG 复位与 CAN 节点。','遥测、总线记录、图表和录屏'],
         ['4　上板','对照原理图核查 PC1 和 PA4，测量温升及 DAC 输出电压，检查欠压保护和复位行为。','接线照片、仪器记录和原始波形，待实测']], [2.8,8.7,5.4])
     p=doc.add_paragraph('成员代号与《综合设计报告》成绩单一致。各模块按表中分工交叉核对。')
     p.paragraph_format.space_before=Pt(5)

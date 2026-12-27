@@ -6,6 +6,7 @@ own millisecond tick (field `tick`) so latencies are measured on the MCU timelin
 """
 import json
 import hashlib
+import re
 import sys
 import pathlib
 import socket
@@ -39,7 +40,7 @@ class LineSocket:
     def send_cmd(self, cmd: str):
         self.sock.sendall((cmd.strip() + '\n').encode('ascii'))
 
-    def read_lines(self, duration: float = 0.25) -> list:
+    def read_lines(self, duration: float = 0.25, raw_lines=False) -> list:
         end = time.time() + duration
         lines = []
         while time.time() < end:
@@ -55,6 +56,9 @@ class LineSocket:
                     break
             while b'\n' in self.buf:
                 raw, self.buf = self.buf.split(b'\n', 1)
+                if raw_lines:
+                    lines.append(raw + b'\n')
+                    continue
                 s = raw.decode('ascii', errors='ignore').strip()
                 if s:
                     lines.append(s)
@@ -99,6 +103,15 @@ class Rig:
                     return t
             scanned = max(0, len(self.trace) - 1)
         return None
+
+
+def stm32_crc(data):
+    crc = 0xFFFFFFFF
+    for byte in data + b'\0' * (-len(data) % 4):
+        crc ^= byte << 24
+        for _ in range(8):
+            crc = ((crc << 1) ^ (0x04C11DB7 if crc & 0x80000000 else 0)) & 0xFFFFFFFF
+    return crc
 
 
 def main():
@@ -352,17 +365,26 @@ def main():
         rig.console.send_cmd('STATUS')
         status_lines = rig.console.read_lines(0.6)
         rig.console.send_cmd('EXPORT CSV')
-        csv_lines = rig.console.read_lines(1.5)
-        body, inside = [], False
-        for ln in csv_lines:
-            if 'CSV_BEGIN' in ln: inside = True; continue
-            if 'CSV_END' in ln: inside = False; continue
-            if inside: body.append(ln)
-        (DATA_DIR / 'exported_history.csv').write_text('\n'.join(body) + '\n', encoding='utf-8')
+        raw = rig.console.read_lines(1.5, raw_lines=True)
+        csv_lines = [line.decode('ascii').rstrip('\r\n') for line in raw]
+        begin = csv_lines.index('CSV_BEGIN')
+        end = csv_lines.index('CSV_END', begin + 1)
+        body = csv_lines[begin + 1:end]
+        payload = b''.join(raw[begin + 1:end])
+        (DATA_DIR / 'exported_history.csv').write_bytes(payload)
+        trailer = re.fullmatch(r'\[CRC\] rows=(\d+) bytes=(\d+) crc=(\d+)', csv_lines[end + 1])
+        rows, size, device = map(int, trailer.groups())
+        reference = stm32_crc(payload)
+        changed = stm32_crc(payload[:-3] + bytes([payload[-3] ^ 1]) + payload[-2:])
+        dropped = stm32_crc(b''.join(raw[begin + 1:end - 1]))
+        crc_ok = (rows == len(body) - 1 and size == len(payload) and device == reference
+                  and device != changed and device != dropped)
+        results['metrics']['csv_crc'] = dict(rows=rows, bytes=size, device=device, reference=reference,
+                                             bit_flipped=changed, last_row_removed=dropped, valid=crc_ok)
         cols_ok = bool(body and body[0]=='seq,rtc_time,ambient_lux,brightness_pct,dist_cm,temp_c,fan_on,pomo_state,alarm_flags'
-                       and all(len(r.split(',')) == 9 for r in body) and 'CSV_END' in csv_lines and not inside)
-        record('TC-09', 'USART1 历史导出', 5 < len(body) <= 65 and cols_ok and any('[STATUS]' in row for row in status_lines),
-               f"{len(body) - 1} rows, column check={'ok' if cols_ok else 'bad'}")
+                       and all(len(r.split(',')) == 9 for r in body) and all(row.endswith(b'\r\n') for row in raw[begin + 1:end]))
+        record('TC-09', 'USART1 历史导出', 5 < len(body) <= 65 and cols_ok and crc_ok and any('[STATUS]' in row for row in status_lines),
+               f"{len(body) - 1} rows, column check={'ok' if cols_ok else 'bad'}, crc={device}, valid={crc_ok}")
 
         record('TC-10', '静音保留久坐记录', mute_ok, f"mute={muted['mute']} sed={muted['sed']} seat_s={muted['seat_s']}")
         record('TC-11', '无回波不判离座', freeze, f"{len(invalid)} frames, no standby, seated_s={lost['seat_s'] if lost else None}")

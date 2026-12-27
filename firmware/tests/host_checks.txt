@@ -9,3 +9,4 @@ PASS BKP: 1 -> 2 -> 2 (PVDO) -> 1 (invalid record)
 PASS DAC: 0/25/70/100 percent -> 0/1024/2867/4095 register codes
 PASS EEPROM: 0/1/2 pages for PVDO before first/before second/never
 PASS IWDG: all six missing-task cases blocked, six full sets reloaded once each
+PASS IWDG: suppressed light task clears old heartbeat and blocks the next reload

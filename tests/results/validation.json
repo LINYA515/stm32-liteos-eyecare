@@ -1,0 +1,168 @@
+{
+  "axf_sha256": "0130b04c72d8e989466d0dc46412c4b009c58212cd421c0f16924ebb7561de30",
+  "errors": [],
+  "crc": [
+    {
+      "stage": "ok",
+      "rows": 2,
+      "bytes": 155,
+      "local": 547018908,
+      "remote": 547018908,
+      "changed": false,
+      "expectedRows": 2,
+      "expectedBytes": 155,
+      "last": "0x209AD89C = 0x209AD89C",
+      "download": true
+    },
+    {
+      "stage": "bad",
+      "rows": 2,
+      "bytes": 155,
+      "local": 1558682058,
+      "remote": 547018908,
+      "changed": true,
+      "expectedRows": 2,
+      "expectedBytes": 155,
+      "last": "仅本地副本变更 · 0x209AD89C ≠ 0x5CE799CA",
+      "download": false
+    },
+    {
+      "stage": "ok",
+      "rows": 2,
+      "bytes": 155,
+      "local": 547018908,
+      "remote": 547018908,
+      "changed": false,
+      "expectedRows": 2,
+      "expectedBytes": 155,
+      "last": "0x209AD89C = 0x209AD89C",
+      "download": true
+    }
+  ],
+  "frames": [
+    {
+      "count": 1,
+      "tx": 4613120,
+      "rx": 4613120,
+      "cap": 100,
+      "bright": 70,
+      "frame": {
+        "seq": 1,
+        "id": 801,
+        "dlc": 4,
+        "event": 4613120,
+        "ms": 7419
+      }
+    },
+    {
+      "count": 2,
+      "tx": 2631680,
+      "rx": 2631680,
+      "cap": 40,
+      "bright": 40,
+      "frame": {
+        "seq": 2,
+        "id": 801,
+        "dlc": 4,
+        "event": 2631680,
+        "ms": 7825
+      }
+    },
+    {
+      "count": 6,
+      "tx": 4613120,
+      "rx": 4613120,
+      "cap": 100,
+      "bright": 70,
+      "frame": {
+        "seq": 6,
+        "id": 801,
+        "dlc": 4,
+        "event": 4613120,
+        "ms": 8687
+      }
+    }
+  ],
+  "wdg": {
+    "tick": 9355,
+    "tickAfter": 471,
+    "stalled": 24,
+    "timeoutMs": 6402,
+    "csr": 536870915,
+    "log": [
+      [
+        -872,
+        "FEED",
+        {
+          "n": 23,
+          "ms": 8839
+        }
+      ],
+      [
+        -347,
+        "FEED",
+        {
+          "n": 24,
+          "ms": 9245
+        }
+      ],
+      [
+        0,
+        "WDG",
+        {
+          "task": 0,
+          "feeds": 24
+        }
+      ],
+      [
+        5994,
+        "TIMEOUT",
+        {
+          "iwdg": 1,
+          "ms": 15647
+        }
+      ],
+      [
+        5994,
+        "REBOOT",
+        {
+          "iwdg": 1,
+          "ms": 15647
+        }
+      ],
+      [
+        6028,
+        "RESET",
+        {
+          "csr": 536870915,
+          "iwdg": 1
+        }
+      ],
+      [
+        6049,
+        "FEED",
+        {
+          "n": 1,
+          "ms": 15717
+        }
+      ],
+      [
+        6373,
+        "resumed",
+        {
+          "n": 2,
+          "ms": 16068
+        }
+      ],
+      [
+        6373,
+        "FEED",
+        {
+          "n": 2,
+          "ms": 16068
+        }
+      ]
+    ]
+  },
+  "csv_sha256": "b78ef59c20f8ba80db334c223183daa62bad4ecf544e33a647991fc7cec4e6ab"
+}

@@ -1,0 +1,18 @@
+.status-line { grid-template-columns: minmax(0,1fr) auto; gap: 10px }
+#btnValidation { color: var(--teal); min-height: 30px; padding: 2px 11px; font-size:13px; border-color:#325856; background:#112929 }
+#validation { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--gap); margin:4px 0 var(--gap) }
+#validation article { min-width:0; padding:18px; background:linear-gradient(145deg,#172736,#101b27); border:1px solid var(--line); border-radius:12px; display:flex; flex-direction:column }
+#validation header { display:flex; align-items:center; justify-content:space-between; gap:6px; margin-bottom:12px }
+#validation header small { font:600 13px var(--mono); letter-spacing:1px; color:var(--dist) }
+#validation header strong {font-size:13px}
+#validation p { margin:6px 0 10px; color:var(--mute); font-size:13px; min-height:41px }
+#validation dl { display:grid; grid-template-columns:1fr auto; align-items:baseline; margin:0 0 12px; border-top:1px solid var(--line); padding-top:10px }
+#validation dt {font-size:13px;color:var(--mute)}
+#validation dd {margin:0; font:600 16px/1.84 var(--mono);text-align:right}
+.lab-buttons {display:flex; flex-wrap:wrap; gap:6px; margin-top:auto; align-items:center}
+.lab-buttons button {min-height:33px; padding:4px 10px; font-size:13px}
+#lab-crcRead,#lab-listen {color:var(--teal);background:var(--pale);border-color:#305759}
+#lab-corrupt,#lab-miss,#lab-hot {color:var(--rust)}
+#validation samp {display:block; color:var(--mute); font:12px/1.5 var(--mono); margin-top:12px; padding:9px; min-height:52px; overflow-wrap:anywhere; background:var(--well);border-radius:6px}
+@media(max-width:1000px){#validation {grid-template-columns:1fr}#validation p{min-height:0}}
+@media(max-width:680px){.status-line{grid-template-columns:1fr;gap:0}#btnValidation{margin-bottom:10px}}

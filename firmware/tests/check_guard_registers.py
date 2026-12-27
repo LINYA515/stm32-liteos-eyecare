@@ -105,6 +105,13 @@ static void heartbeats(void)
         assert(BSP_Guard_Feeds() == missing + 1);
     }
     puts("PASS IWDG: all six missing-task cases blocked, six full sets reloaded once each");
+    IWDG->KR = 0;
+    BSP_Guard_Beat(0);
+    BSP_Guard_OmitLight();
+    for (unsigned task = 0; task < 6; ++task) { BSP_Guard_Beat(task); }
+    BSP_Guard_Poll();
+    assert(IWDG->KR == 0 && BSP_Guard_Feeds() == 6);
+    puts("PASS IWDG: suppressed light task clears old heartbeat and blocks the next reload");
 }
 
 int main(void)

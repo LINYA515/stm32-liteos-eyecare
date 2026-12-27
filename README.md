@@ -14,16 +14,17 @@
 
 ![Renode 实录。回波丢失后灯光保持稳定，目标靠近至 21 cm 后触发告警，恢复到 55 cm 后解除](docs/media/renode-demo.gif)
 
-*18 秒实录，使用仓库内的 ARM 固件。左侧显示固件输出，右侧设置模拟输入。*
+*18 秒实录，使用 ARM 固件。左侧显示固件输出，右侧设置模拟输入。*
 
 留意左侧 OLED 的距离读数。环境光设为 **80 lx** 时，测距从 55 cm 变为无回波，亮度指令保持在 70%。恢复测距后，将目标移到 21 cm，持续约 5 秒触发提醒。回到 55 cm 后提醒解除。
 
 ### 同一次遮挡，两版固件的反应
 
-另一次对照试验将环境光设为 **180 lx**，长计时设为 **60 倍**。两版固件各注入一次无回波，按失效与恢复的节拍差计算，两次均持续 **5.331 秒**。
+另一次对照试验将环境光设为 **180 lx**，长计时设为 **60 倍**。两版固件各注入一次无回波，按失效与恢复的节拍差计算。
 
 | 观察项 | [原版固件](tests/results/echo_before.json) | [当前固件](tests/results/echo_after.json) |
 | --- | --- | --- |
+| 失效与恢复的节拍差 | **5.382 秒** | **5.332 秒** |
 | 测距失效时 | 用 180 cm 代替失效读数 | 置 `distok=0`，暂停在位累计 |
 | 是否进入待机 | 是 | 否 |
 | 亮度指令 | 53% → 10% | **53% → 53%** |
@@ -58,6 +59,20 @@ python simulation\gateway.py
 
 网页发送的是模拟输入，显示结果取自 Renode 运行的固件。OLED 读取显存，数码管按段码点亮。风扇仅回传开关，动画转速与灯光颜色仅作示意。遥测中断时保留最后一帧，停止转动和音效。
 
+### 片上扩展外设功能验证（CRC / CAN / IWDG）
+
+![片上扩展外设功能验证（CRC / CAN / IWDG）](docs/figures/ui_validation.png)
+
+**验证工作台**　请先关闭自动演示模式，再执行手动故障注入与闭环核验。IWDG 触发系统复位后会清空运行期积累的历史记录，看门狗故障注入须置于最后执行。
+
+| 操作 | [网页联调](tests/results/validation.json) |
+| --- | --- |
+| **CRC**　回读并核验 → 改写副本单字节 → 回读并核验 | 设备硬件 CRC 与网页复算值一致且可保存。仅修改网页副本 1 个字节且保持长度不变，提示校验失败并禁止保存。重新读取导出后，页面恢复校验通过与可保存状态。 |
+| **CAN**　开启主动上报 → 模拟灯板发热 → 恢复正常工况 → 停用主动上报 | 由独立虚拟接收端解析 0x321 四字节帧，核对告警位、亮度上限 100→40→100、基础占空比与风扇状态。 |
+| **IWDG**　注入单次漏报 | 停止喂狗后经 6402 毫秒触发超时复位，系统重启后恢复正常喂狗。 |
+
+[CAN / IWDG · Renode 仿真原始记录](simulation/diagnostics/output/summary.json) · [复现方法](simulation/diagnostics/check_diagnostics.py)
+
 <details>
 <summary>端口、计时和 CSV 字段</summary>
 
@@ -90,39 +105,42 @@ python simulation\gateway.py
 
 ## 答辩视频
 
-[![智能护眼学习桌面伴侣的暗色三维仿真答辩，点击下载可视化答辩 MP4](docs/media/defense.png)](https://github.com/LINYA515/stm32-liteos-eyecare/raw/refs/heads/main/交付物/可视化答辩/智能护眼学习桌面伴侣_可视化答辩_9分54秒.mp4)
+[![智能护眼学习桌面伴侣的暗色三维仿真答辩，点击下载可视化答辩 MP4](docs/media/defense.png)](https://github.com/LINYA515/stm32-liteos-eyecare/raw/refs/heads/main/交付物/可视化答辩/智能护眼学习桌面伴侣_可视化答辩_9分43秒.mp4)
 
-**[下载完整视频 · 09:54 · 1080p · MP4](https://github.com/LINYA515/stm32-liteos-eyecare/raw/refs/heads/main/交付物/可视化答辩/智能护眼学习桌面伴侣_可视化答辩_9分54秒.mp4)**　·　[中文字幕](交付物/可视化答辩/答辩字幕.srt)　·　[English subtitles](交付物/可视化答辩/EyeCare.en.srt)　·　[分段讲稿](交付物/可视化答辩/答辩讲稿_按时间分段.md)
+**[下载完整视频 · 09:43 · 1080p · MP4](https://github.com/LINYA515/stm32-liteos-eyecare/raw/refs/heads/main/交付物/可视化答辩/智能护眼学习桌面伴侣_可视化答辩_9分43秒.mp4)**　·　[中文字幕](交付物/可视化答辩/答辩字幕.srt)　·　[English subtitles](交付物/可视化答辩/EyeCare.en.srt)　·　[分段讲稿](交付物/可视化答辩/答辩讲稿_按时间分段.md)
 
-在 **07:20**，距离保持在 21 cm，按 KB4 后蜂鸣器停止，过近标志仍为 1。进入离座演示后，先让探头失去回波，再提供有效的 155 cm 远距信号。两种情况下，灯光和在座累计有不同的变化。
+在 **06:26**，距离保持在 21 cm，按 KB4 后蜂鸣器停止，过近标志仍为 1。进入离座演示后，先让探头失去回波，再提供有效的 155 cm 远距信号。两种情况下，灯光和在座累计有不同的变化。
 
 | 时间 | 章节 | 操作与反馈 |
 | --- | --- | --- |
 | 00:00 | 系统与场景 | 切换俯视和斜视，定位按键、显示器与传感器 |
-| 00:37 | 自动与手动调光 | KB1 切换模式，拖动 RV1，观察 50% → 80% → 34% |
-| 01:42 | 专注计时 | KB2 暂停、续计，KB3 翻页。演示完整的专注与休息周期 |
-| 03:11 | 温控 | 从两个方向回到 27.5 ℃，风扇转动时注入校验错误，再恢复 |
-| 04:04 | 热敏限亮 | 原码两次回到 1350，占空比分别为 70% 和 40% |
-| 04:56 | DAC 监测 | 分别在 40% 和 70% 时读取 1638、2867 |
-| 05:31 | CAN 回环 | 比较 `0x321` 的四字节载荷和 `can=1` |
-| 06:09 | 距离与保护 | 比较短时俯身、30 cm 和 29 cm。观察红光限幅及静音 |
-| 07:31 | 久坐与离座 | 无回波时冻结累计，久坐触发提醒，离座 3 分钟待机、10 分钟清零，导出历史 |
-| 08:55 | 独立复核 | 三档 DAC、RTC 跨午夜和停钟回退、ADC 与 DMA 循环搬运、560 lx 参数读回 |
+| 00:31 | 自动与手动调光 | KB1 切换模式，拖动 RV1，观察 50% → 80% → 34% |
+| 01:27 | 专注计时 | KB2 暂停、续计，KB3 翻页。演示完整的专注与休息周期 |
+| 02:48 | 温控 | 从两个方向回到 27.5 ℃，风扇转动时注入校验错误，再恢复 |
+| 03:33 | 热敏限亮 | 原码两次回到 1350，占空比分别为 70% 和 40% |
+| 04:19 | DAC 监测 | 分别在 40% 和 70% 时读取 1638、2867 |
+| 04:48 | CAN 回环 | 比较 `0x321` 的四字节载荷和 `can=1` |
+| 05:20 | 距离与保护 | 比较短时俯身、30 cm 和 29 cm。观察红光限幅及静音 |
+| 06:36 | 久坐与离座 | 无回波时冻结累计，久坐触发提醒，离座 3 分钟待机、10 分钟清零，导出历史 |
+| 07:53 | 历史 CRC 校验 | 读取九列 CSV 核对硬件 CRC，改 1 字节校验失败禁存，重导恢复通过 |
+| 08:09 | CAN 工位接收 | 切换灯板发热与正常工况，观测 CAN 独立接收节点收帧及限亮响应 |
+| 08:31 | IWDG 失联复位 | 停报单任务心跳，观测刷新停滞、看门狗超时复位标志与重启恢复 |
+| 08:53 | 独立复核 | 三档 DAC、RTC 跨午夜和停钟回退、ADC 与 DMA 循环搬运、560 lx 参数读回 |
 
-视频含 10 个章节、普通话合成旁白与中文字幕。录制界面将固件显存、段码和遥测放大显示。专注、久坐与离座演示对长计时使用 60 倍速，近距提醒按原时基运行。片中 [7 次串口回读](docs/答辩演讲稿与演示脚本.md) 与独立的 [6 步网页测试](tests/results/ntc_web.json)、[10 步固件试验](tests/results/guard.json) 分别记录。DAC 为寄存器读数，CAN 为静默片内回环。PA4 电压和外部总线仍待实测。
+视频含 13 个章节、普通话合成旁白与中文字幕。录制界面将固件显存、段码和遥测放大显示。专注、久坐与离座演示对长计时使用 60 倍速，近距提醒按原时基运行。片中 [7 次串口回读](docs/答辩演讲稿与演示脚本.md) 与独立的 [6 步网页测试](tests/results/ntc_web.json)、[10 步固件试验](tests/results/guard.json) 分别记录。DAC 为寄存器读数。PA4 电压和外部总线仍待实测。
 
 ## 测试与复现
 
 | 验证方式 | 已记录的结果 | 证据 |
 | --- | --- | --- |
 | Keil MDK5 构建 | 0 错误、0 警告 | [构建日志](firmware/MDK-ARM/build.log) · [内存映射](firmware/MDK-ARM/Listings/EyeCare_LiteOSM.map) |
-| UART4 注入 | 14 项通过，共 3,964 帧遥测 | [回归摘要](tests/results/sil_verification_summary.json) · [时序数据](tests/results/telemetry_trace.json) |
+| UART4 注入 | 14 项通过，共 3,969 帧遥测 | [回归摘要](tests/results/sil_verification_summary.json) · [时序数据](tests/results/telemetry_trace.json) |
 | 灯板保护与诊断 | 10 组串口测试和 6 步网页操作，核对热敏限亮、DAC 码及 CAN 回环 | [串口诊断](tests/results/guard.json) · [网页记录](tests/results/ntc_web.json) |
 | 独立引脚模型 | 10 项通过，69 次触发中捕获 63 对边沿，另有 6 次预设无回波 | [模型说明](simulation/model/README.md) · [结果](simulation/model/output/summary.json) · [回波](simulation/model/output/echo.csv) |
 | 网页联调 | 4 个单场景、8 个自动演示阶段 | [场景记录](tests/results/web_verification.json) · [自动演示](tests/results/demo_verification.json) |
 | 时钟与总线 | RTC 三组试验和总线十项检查通过 | [复现方法](simulation/peripherals/README.md) · [时钟](simulation/peripherals/output/rtc.json) · [总线](simulation/peripherals/output/bus.json) |
 
-**芯片片上外设利用分　17/20**　GPIO、定时器（基本）、定时器（PWM）、定时器（捕捉）、外部中断、UART、SPI、IIC、RTC、DMA、ADC、DAC各计 1 分，鸿蒙操作系统（华为基座）计 5 分。工程在 STM32F103ZCT6 上运行 OpenHarmony LiteOS-M。CAN 等诊断功能不另计分。
+**芯片片上外设利用分**　主控 STM32F103ZCT6 运行 OpenHarmony LiteOS-M，按鸿蒙操作系统（华为基座）计 5 分。GPIO、定时器（基本）、定时器（PWM）、定时器（捕捉）、外部中断、UART、SPI、IIC、RTC、DMA、ADC、DAC 共 12 类每类 1 分（同类不拆）。依“等”申报 CRC 循环冗余校验计算单元、IWDG 独立看门狗、CAN 控制器各 1 分，由教师核定，认可后自评 **20/20**。
 
 **嵌入式实验板资源利用分　20/20**
 
@@ -145,6 +163,7 @@ python simulation\gateway.py
 python simulation\model\check_model.py
 python simulation\peripherals\check_rtc.py
 python simulation\peripherals\check_bus.py
+python simulation\diagnostics\check_diagnostics.py
 python tests\verify_all.py
 python tests\check_guard.py
 python tests\compare_echo.py before tests\baseline\original.axf
@@ -153,7 +172,7 @@ python tests\compare_echo.py after firmware\MDK-ARM\Objects\EyeCare_LiteOSM.axf
 
 要复测网页，先安装 Node.js、Playwright 和 Microsoft Edge，重新运行网关，在另一终端依次运行 `node tests/check_scenarios.cjs` 与 `node tests/check_demo.cjs`。
 
-用新启动的网关运行 `node tests/check_ntc.cjs` 检查热敏预设。重启网关后运行 `node tests/check_board.cjs`，可复测模型按键、四路拖动、故障反馈、断流和无 WebGL 运行。测试会改变仿真状态，之后请重启网关。
+用新启动的网关运行 `node tests/check_ntc.cjs` 检查热敏预设。重启网关后运行 `node tests/check_board.cjs`，可复测模型按键、四路拖动、故障反馈、断流和无 WebGL 运行。重启网关后运行 `node tests/check_validation.cjs`。测试会改变仿真状态，之后请重启网关。
 
 重新绘图和生成报告需要 NumPy、Pillow、Matplotlib、python-docx、宋体和 Times New Roman。PDF 导出依赖 Microsoft Word。更新数据后要复核报告正文的数值与图表。
 
@@ -174,7 +193,7 @@ python tests\build_course_report.py
 <summary>固件版本与原始数据</summary>
 
 - 两份 AXF 的调试信息和编译注释已去除本机路径。入口与加载段各自保持不变。对照[摘要清单](tests/results/image_provenance.json)可从报告中的原件 SHA-256 找到公开文件。
-- 公开版复跑了数字引脚试验，回波、中断、寄存器与串口记录均与原试验一致。其他回归保留原记录。本轮 `rtcsrc=0` 使用回退时基，`cfg=0` 未验证 EEPROM 掉电恢复。
+- 本轮 `rtcsrc=0` 使用回退时基，`cfg=0` 未验证 EEPROM 掉电恢复。
 - [网页会话](tests/results/web_session.csv)和[固件历史](tests/results/exported_history.csv)来自两次独立运行。更多改动见[问题修正记录](docs/defect_log.md)。
 
 </details>

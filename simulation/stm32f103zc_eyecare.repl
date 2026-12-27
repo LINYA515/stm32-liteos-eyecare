@@ -1,10 +1,12 @@
 // Offline STM32F103ZCT6 Platform Description for Renode 1.17+
 // Zero external network dependency; 72 MHz Cortex-M3 + SysTick + selected peripheral models; ADC and RCC registers are tagged
 
-flash_alias: Memory.MappedMemory @ sysbus 0x00000000
-    size: 0x00040000
-
-flash: Memory.MappedMemory @ sysbus 0x08000000
+// BOOT0 low: after a hardware reset VTOR returns to zero. Both addresses
+// must expose the same vector table without reloading the ELF.
+flash: Memory.MappedMemory @ {
+        sysbus 0x08000000;
+        sysbus <0x00000000, +0x00040000>
+    }
     size: 0x00040000
 
 sram: Memory.MappedMemory @ sysbus 0x20000000

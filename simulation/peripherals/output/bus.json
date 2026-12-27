@@ -1,5 +1,5 @@
 {
-  "axf_sha256": "fea0bfec27ed2303839938bf828365c431633f010fb30051bfd60388371159c2",
+  "axf_sha256": "0130b04c72d8e989466d0dc46412c4b009c58212cd421c0f16924ebb7561de30",
   "platform": "Renode transaction fixtures, no physical measurements",
   "adc_inputs": [
     [
@@ -33,7 +33,7 @@
   },
   "snapshots": {
     "initial": {
-      "dma_usart1_bytes": 300,
+      "dma_usart1_bytes": 322,
       "dma_scans": 0,
       "adc_sqr3": 11362,
       "adc_dr_reads": 0,
@@ -52,7 +52,7 @@
       "dma_cmar1": 536870916
     },
     "hot": {
-      "dma_usart1_bytes": 300,
+      "dma_usart1_bytes": 322,
       "dma_scans": 1,
       "adc_sqr3": 11362,
       "adc_dr_reads": 3,
@@ -71,7 +71,7 @@
       "dma_cmar1": 536870916
     },
     "cool": {
-      "dma_usart1_bytes": 300,
+      "dma_usart1_bytes": 322,
       "dma_scans": 2,
       "adc_sqr3": 11362,
       "adc_dr_reads": 6,
@@ -90,7 +90,7 @@
       "dma_cmar1": 536870916
     },
     "reboot": {
-      "dma_usart1_bytes": 300,
+      "dma_usart1_bytes": 322,
       "dma_scans": 0,
       "adc_sqr3": 11362,
       "adc_dr_reads": 0,

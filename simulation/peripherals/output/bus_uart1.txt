@@ -3,10 +3,12 @@
  Smart Eye-Care Study Companion | STM32F103ZCT6 @ 72MHz HSE+PLL
  Kernel: OpenHarmony LiteOS-M (CMSIS-RTOS v2, 24KB Heap)
 ========================================================
+[RESET] csr=3 iwdg=0
 [BOOT] 6 CMSIS-RTOS2 Tasks Created. Starting Scheduler...
 
 ========================================================
  Smart Eye-Care Study Companion | STM32F103ZCT6 @ 72MHz HSE+PLL
  Kernel: OpenHarmony LiteOS-M (CMSIS-RTOS v2, 24KB Heap)
 ========================================================
+[RESET] csr=3 iwdg=0
 [BOOT] 6 CMSIS-RTOS2 Tasks Created. Starting Scheduler...
