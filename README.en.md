@@ -93,6 +93,8 @@ The browser injects simulated inputs. Renode runs the firmware and returns the O
 
 **[Download video · 09:00 · 1080p · MP4](https://github.com/LINYA515/stm32-liteos-eyecare/raw/refs/heads/main/交付物/9分钟答辩/智能护眼学习桌面伴侣_工程定稿版_9分钟答辩.mp4)**　·　[English subtitles](交付物/9分钟答辩/EyeCare.en.srt)　·　[Chinese subtitles](交付物/9分钟答辩/答辩字幕.srt)　·　[Chinese transcript](交付物/9分钟答辩/答辩讲稿_按时间分段.md)
 
+At **03:16**, five seconds at close range trigger the buzzer. The display reads 21 cm. Pressing KB4 at **03:26** silences the buzzer while the distance warning stays on.
+
 At **05:15**, the fan test asks a question that a single reading can’t answer. At 27.5 °C, should the fan be running? Watch what happens when the probe reaches that temperature first from above, then from below.
 
 This recording follows a live Renode session on the dark 3D dashboard. The firmware drives both displays, the LEDs and the fan state. The demonstration switches to 60× for the long timers. The video includes 11 chapters, synthesized Mandarin narration, Chinese captions and the dashboard’s proximity alert. Load `EyeCare.en.srt` for English subtitles.
