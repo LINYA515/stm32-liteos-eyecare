@@ -38,7 +38,7 @@ def inputs():
         yield MDK + '/' + name
     for name in ['verify_all.py', 'compare_echo.py', 'baseline/original.axf',
                  'check_scenarios.cjs', 'check_demo.cjs', 'report/plates.py', 'report/placement.py',
-                 'report/placement.cjs', 'image_check.py', 'build_course_report.py',
+                 'report/placement.cjs', 'report/front_forms.xml', 'image_check.py', 'build_course_report.py',
                  'export_pdf.ps1', 'package_submission.py', 'layout/board.js',
                  'layout/board.template', 'layout/bundle.cjs', 'layout/capture.cjs', 'layout/package.json']:
         yield 'tests/' + name

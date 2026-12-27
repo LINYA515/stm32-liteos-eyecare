@@ -62,6 +62,17 @@ def black_font(rp):
     rp.insert(0,fonts)
     color=OxmlElement('w:color');color.set(qn('w:val'),'000000');rp.append(color)
 
+def grid_table(tbl):
+    tbl.alignment = WD_TABLE_ALIGNMENT.CENTER
+    borders = OxmlElement('w:tblBorders')
+    for edge in ('top', 'left', 'bottom', 'right', 'insideH', 'insideV'):
+        line = OxmlElement('w:' + edge)
+        line.set(qn('w:val'), 'single')
+        line.set(qn('w:sz'), '4')
+        line.set(qn('w:color'), '000000')
+        borders.append(line)
+    tbl._tbl.tblPr.insert_element_before(borders, 'w:tblLayout', 'w:tblLook')
+
 def three_line_table(tbl):
     tbl.alignment=WD_TABLE_ALIGNMENT.CENTER
     el=tbl._tbl; pr=el.tblPr
@@ -85,8 +96,6 @@ def three_line_table(tbl):
         if pr.find(qn('w:cantSplit')) is None:pr.append(OxmlElement('w:cantSplit'))
 
 def finalize(doc):
-    for tbl in doc.tables:
-        three_line_table(tbl)
     for style in doc.styles.element.iter(qn('w:rPr')):black_font(style)
     for part in doc.part.package.parts:
         if not (part.partname.startswith(('/word/header','/word/footer')) or part is doc.part):continue
@@ -164,40 +173,10 @@ def build_full_report():
         para_title.paragraph_format.space_before = Pt(before)
         set_run_font(para_title.add_run(title), size, bold=size > 18)
 
-    def mark_head(t):
-        p=doc.add_paragraph()
-        p.paragraph_format.page_break_before=True
-        p.paragraph_format.space_after=Pt(20)
-        p.alignment=WD_ALIGN_PARAGRAPH.CENTER
-        set_run_font(p.add_run(t),18,bold=True)
-    def marks_note(t):
-        p=doc.add_paragraph()
-        p.paragraph_format.line_spacing=Pt(21)
-        p.paragraph_format.space_after=Pt(7)
-        set_run_font(p.add_run(t),10.5)
-    mark_head('小组设计评分表')
-    add_styled_table(doc,['评分项目','评分依据和可复核材料','分数'],[
-     ['创新及难度\n（≤20 分）','将暂时遮挡与有效离座分开处理。利用相同的无回波输入，比较两版固件的亮度和待机状态。利用数字引脚模型复核防抖、定时器捕获和无效读数恢复。',''],
-     ['片上外设\n（≤20 分）','GPIO、基本定时、PWM、输入捕获、外部中断、UART、SPI、I²C、RTC、DMA、ADC 共 11 类。使用 OpenHarmony LiteOS-M 内核，按课程要求由教师核定加分。',''],
-     ['实验板资源\n（≤20 分）','A 类为 LED、按键、蜂鸣器和风扇。B 类为数码管、RGB、温度和光敏。C 类为 OLED、超声波测距和蓝牙。按实板演示与教师核验计分。',''],
-     ['报告撰写\n（≤20 分）','核对封装与引脚、板级电路、软件结构、可重复试验、数据分析和复核记录。',''],
-     ['合计','','']],[3.55,10.05,2.1])
-    for row in doc.tables[0].rows[1:]:
-        for cell in row.cells:
-            for p in cell.paragraphs:
-                p.paragraph_format.space_before=Pt(10);p.paragraph_format.space_after=Pt(10)
-                p.paragraph_format.line_spacing=Pt(20)
-                for r in p.runs:set_run_font(r,10.5)
-    marks_note('片上外设与板载资源按实际使用情况填写。引脚仿真和串口回传用于说明程序行为，实板验收时另附测试记录。')
-    mark_head('成绩单')
-    add_styled_table(doc,['小组成员','小组设计分','设计贡献分','总分（≤100 分）'],[
-      [f'成员 {r} __________','','',''] for r in 'ABCD'],[4.0,3.65,3.75,4.3])
-    for r in doc.tables[1].rows[1:]:r.height=Cm(1.8)
-    marks_note('设计贡献分按课程模板分配。')
-    add_styled_table(doc,['小组人数','贡献分合计','每人上限'],[['1 人','10 分','10 分'],['2 人','30 分','20 分'],['3 人','40 分','20 分'],['4 人','40 分','20 分']],[5.1,5.5,5.1])
-    marks_note('本表由项目组学生按实际成员和分工填写。')
+    # Only the anonymised form layout is distributed with the public report.
+    front = parse_xml((ROOT / 'tests/report/front_forms.xml').read_bytes())
+    form_start = len(doc.paragraphs)
 
-    # 5. Add New Section for Main Report Body with Page Number Footer "— 1 —"
     sec = doc.add_section(WD_SECTION_START.NEW_PAGE)
     sec.header.is_linked_to_previous = False
     sec.footer.is_linked_to_previous = False
@@ -606,6 +585,7 @@ def build_full_report():
     para('如果实物只能增加一个模块，先补测距探头并验证安装位置，确认日常活动与离座能够区分。照度标定可借用实验室仪器。若同一组 PWM 指令在不同灯高下偏差较大，先采用按灯高、配色分别标定的增益表，再判断是否需要增加工作面传感器。')
     para('软件方面，下一步把番茄计时改为按内核节拍差值累加，再用 25 分钟正常速度对照秒表。为复核已加入的总线互斥保护，应在显示刷新期间触发参数保存，统计写失败次数、读回错误和最长等待时间。')
 
+    body_table_count = len(doc.tables)
     section('附录 A　实板复测工作页')
     para('实验日期 __________　操作人 __________　板卡编号 __________　芯片丝印 __________')
     para('先按原理图确认供电和电平，断电接线后再上电。记录仪器型号、探头到参考平面的几何位置和环境条件。保留每一次原始记录及失败读数，计算均值时同时注明有效样本数。')
@@ -644,7 +624,15 @@ def build_full_report():
       ['独立引脚试验','simulation/model/output','中断、回波、遥测与寄存器记录']], [3.1,6.55,6.05])
     doc.core_properties.title='基于 STM32 与 OpenHarmony LiteOS-M 的智能护眼学习桌面伴侣'
     doc.core_properties.author='课程设计小组'
+    for i, tbl in enumerate(doc.tables):
+        if i < body_table_count:
+            three_line_table(tbl)
+        else:
+            grid_table(tbl)
     finalize(doc)
+    # Insert the original forms after typesetting the report body.
+    for node in reversed(list(front)):
+        doc.element.body.insert(form_start, node)
     doc.save(REPORT_DOCX)
 
 def build_planning_sheet():
@@ -681,6 +669,9 @@ def build_planning_sheet():
     p=doc.add_paragraph('组别 __________　指导教师 __________　计划验收日期 __________　组员确认 __________')
     p.paragraph_format.space_before=Pt(5)
     for r in p.runs:set_run_font(r,10)
+    # The separate planning sheet is a fill-in form, not a data table.
+    for tbl in doc.tables:
+        grid_table(tbl)
     finalize(doc)
     doc.save(PLAN_DOCX)
 

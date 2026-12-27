@@ -1,0 +1,2130 @@
+<?xml version='1.0' encoding='utf-8'?>
+<forms xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+  <w:p>
+    <w:pPr>
+      <w:pageBreakBefore/>
+      <w:widowControl/>
+      <w:ind w:firstLineChars="500" w:firstLine="2610"/>
+      <w:jc w:val="both"/>
+      <w:rPr>
+        <w:sz w:val="28"/>
+        <w:szCs w:val="28"/>
+      </w:rPr>
+      <w:spacing w:after="0" w:line="360" w:lineRule="atLeast"/>
+    </w:pPr>
+    <w:r>
+      <w:rPr>
+        <w:rFonts w:ascii="黑体" w:eastAsia="黑体" w:hAnsi="黑体" w:hint="eastAsia"/>
+        <w:b/>
+        <w:color w:val="000000"/>
+        <w:sz w:val="52"/>
+        <w:szCs w:val="52"/>
+      </w:rPr>
+      <w:t>小组设计评分表</w:t>
+    </w:r>
+  </w:p>
+  <w:tbl>
+    <w:tblPr>
+      <w:tblW w:w="9180" w:type="dxa"/>
+      <w:tblInd w:w="135" w:type="dxa"/>
+      <w:tblBorders>
+        <w:top w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+        <w:left w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+        <w:bottom w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+        <w:right w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+        <w:insideH w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+        <w:insideV w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+      </w:tblBorders>
+      <w:tblLayout w:type="fixed"/>
+      <w:tblCellMar>
+        <w:top w:w="15" w:type="dxa"/>
+        <w:left w:w="15" w:type="dxa"/>
+        <w:bottom w:w="15" w:type="dxa"/>
+        <w:right w:w="15" w:type="dxa"/>
+      </w:tblCellMar>
+      <w:tblLook w:val="04A0" w:firstRow="1" w:lastRow="0" w:firstColumn="1" w:lastColumn="0" w:noHBand="0" w:noVBand="1"/>
+    </w:tblPr>
+    <w:tblGrid>
+      <w:gridCol w:w="1575"/>
+      <w:gridCol w:w="3519"/>
+      <w:gridCol w:w="4086"/>
+    </w:tblGrid>
+    <w:tr>
+      <w:trPr>
+        <w:trHeight w:val="480"/>
+      </w:trPr>
+      <w:tc>
+        <w:tcPr>
+          <w:tcW w:w="1575" w:type="dxa"/>
+          <w:vAlign w:val="center"/>
+        </w:tcPr>
+        <w:p>
+          <w:pPr>
+            <w:rPr>
+              <w:rFonts w:ascii="黑体" w:eastAsia="黑体" w:hAnsi="宋体"/>
+              <w:b/>
+              <w:color w:val="000000"/>
+              <w:szCs w:val="24"/>
+            </w:rPr>
+            <w:spacing w:after="0" w:line="360" w:lineRule="atLeast"/>
+          </w:pPr>
+        </w:p>
+      </w:tc>
+      <w:tc>
+        <w:tcPr>
+          <w:tcW w:w="3519" w:type="dxa"/>
+          <w:hideMark/>
+        </w:tcPr>
+        <w:p>
+          <w:pPr>
+            <w:rPr>
+              <w:rFonts w:ascii="黑体" w:eastAsia="黑体" w:hAnsi="宋体"/>
+              <w:b/>
+              <w:color w:val="000000"/>
+            </w:rPr>
+            <w:spacing w:after="0" w:line="360" w:lineRule="atLeast"/>
+          </w:pPr>
+          <w:r>
+            <w:rPr>
+              <w:rFonts w:ascii="黑体" w:eastAsia="黑体" w:hAnsi="黑体" w:hint="eastAsia"/>
+              <w:b/>
+              <w:color w:val="000000"/>
+              <w:sz w:val="24"/>
+            </w:rPr>
+            <w:t>评分依据</w:t>
+          </w:r>
+        </w:p>
+      </w:tc>
+      <w:tc>
+        <w:tcPr>
+          <w:tcW w:w="4086" w:type="dxa"/>
+          <w:vAlign w:val="center"/>
+          <w:hideMark/>
+        </w:tcPr>
+        <w:p>
+          <w:pPr>
+            <w:widowControl/>
+            <w:ind w:firstLineChars="100" w:firstLine="241"/>
+            <w:textAlignment w:val="center"/>
+            <w:rPr>
+              <w:rFonts w:ascii="黑体" w:eastAsia="黑体" w:hAnsi="宋体"/>
+              <w:b/>
+              <w:color w:val="000000"/>
+            </w:rPr>
+            <w:spacing w:after="0" w:line="360" w:lineRule="atLeast"/>
+          </w:pPr>
+          <w:r>
+            <w:rPr>
+              <w:rFonts w:ascii="黑体" w:eastAsia="黑体" w:hAnsi="黑体" w:hint="eastAsia"/>
+              <w:b/>
+              <w:color w:val="000000"/>
+              <w:sz w:val="24"/>
+            </w:rPr>
+            <w:t>分数</w:t>
+          </w:r>
+        </w:p>
+      </w:tc>
+    </w:tr>
+    <w:tr>
+      <w:trPr>
+        <w:trHeight w:val="480"/>
+      </w:trPr>
+      <w:tc>
+        <w:tcPr>
+          <w:tcW w:w="1575" w:type="dxa"/>
+          <w:vAlign w:val="center"/>
+          <w:hideMark/>
+        </w:tcPr>
+        <w:p>
+          <w:pPr>
+            <w:rPr>
+              <w:rFonts w:ascii="黑体" w:eastAsia="黑体" w:hAnsi="宋体"/>
+              <w:b/>
+              <w:color w:val="000000"/>
+            </w:rPr>
+            <w:spacing w:after="0" w:line="360" w:lineRule="atLeast"/>
+          </w:pPr>
+          <w:r>
+            <w:rPr>
+              <w:rFonts w:ascii="黑体" w:eastAsia="黑体" w:hAnsi="黑体" w:hint="eastAsia"/>
+              <w:b/>
+              <w:color w:val="000000"/>
+              <w:sz w:val="24"/>
+            </w:rPr>
+            <w:t>创新及难度分</w:t>
+          </w:r>
+        </w:p>
+        <w:p>
+          <w:pPr>
+            <w:rPr>
+              <w:rFonts w:ascii="黑体" w:eastAsia="黑体" w:hAnsi="宋体"/>
+              <w:b/>
+              <w:color w:val="000000"/>
+            </w:rPr>
+            <w:spacing w:after="0" w:line="360" w:lineRule="atLeast"/>
+          </w:pPr>
+          <w:r>
+            <w:rPr>
+              <w:rFonts w:ascii="黑体" w:eastAsia="黑体" w:hAnsi="黑体" w:hint="eastAsia"/>
+              <w:b/>
+              <w:color w:val="000000"/>
+              <w:sz w:val="24"/>
+            </w:rPr>
+            <w:t>（&lt;=20分）</w:t>
+          </w:r>
+        </w:p>
+      </w:tc>
+      <w:tc>
+        <w:tcPr>
+          <w:tcW w:w="3519" w:type="dxa"/>
+          <w:vAlign w:val="center"/>
+          <w:hideMark/>
+        </w:tcPr>
+        <w:p>
+          <w:pPr>
+            <w:widowControl/>
+            <w:textAlignment w:val="center"/>
+            <w:rPr>
+              <w:rFonts w:ascii="黑体" w:eastAsia="黑体" w:hAnsi="宋体"/>
+              <w:b/>
+              <w:color w:val="000000"/>
+            </w:rPr>
+            <w:spacing w:after="0" w:line="360" w:lineRule="atLeast"/>
+          </w:pPr>
+          <w:r>
+            <w:rPr>
+              <w:rFonts w:ascii="宋体" w:hAnsi="宋体" w:hint="eastAsia" w:eastAsia="宋体"/>
+              <w:i/>
+              <w:color w:val="FF0000"/>
+              <w:sz w:val="28"/>
+              <w:szCs w:val="28"/>
+            </w:rPr>
+            <w:t>（学生填写）</w:t>
+          </w:r>
+        </w:p>
+      </w:tc>
+      <w:tc>
+        <w:tcPr>
+          <w:tcW w:w="4086" w:type="dxa"/>
+          <w:vAlign w:val="center"/>
+        </w:tcPr>
+        <w:p>
+          <w:pPr>
+            <w:widowControl/>
+            <w:ind w:firstLineChars="100" w:firstLine="241"/>
+            <w:textAlignment w:val="center"/>
+            <w:rPr>
+              <w:rFonts w:ascii="黑体" w:eastAsia="黑体" w:hAnsi="宋体"/>
+              <w:b/>
+              <w:color w:val="000000"/>
+            </w:rPr>
+            <w:spacing w:after="0" w:line="360" w:lineRule="atLeast"/>
+          </w:pPr>
+        </w:p>
+      </w:tc>
+    </w:tr>
+    <w:tr>
+      <w:trPr>
+        <w:trHeight w:val="480"/>
+      </w:trPr>
+      <w:tc>
+        <w:tcPr>
+          <w:tcW w:w="1575" w:type="dxa"/>
+          <w:vMerge w:val="restart"/>
+          <w:vAlign w:val="center"/>
+          <w:hideMark/>
+        </w:tcPr>
+        <w:p>
+          <w:pPr>
+            <w:rPr>
+              <w:rFonts w:ascii="黑体" w:eastAsia="黑体" w:hAnsi="宋体"/>
+              <w:b/>
+              <w:color w:val="000000"/>
+            </w:rPr>
+            <w:spacing w:after="0" w:line="360" w:lineRule="atLeast"/>
+          </w:pPr>
+          <w:r>
+            <w:rPr>
+              <w:rFonts w:ascii="宋体" w:hAnsi="宋体" w:hint="eastAsia" w:eastAsia="宋体"/>
+              <w:bCs/>
+              <w:sz w:val="24"/>
+            </w:rPr>
+            <w:t>外设利用分</w:t>
+          </w:r>
+          <w:r>
+            <w:rPr>
+              <w:rFonts w:ascii="黑体" w:eastAsia="黑体" w:hAnsi="黑体" w:hint="eastAsia"/>
+              <w:b/>
+              <w:color w:val="000000"/>
+              <w:sz w:val="24"/>
+            </w:rPr>
+            <w:t>（&lt;=2</w:t>
+          </w:r>
+          <w:r>
+            <w:rPr>
+              <w:rFonts w:ascii="黑体" w:eastAsia="黑体" w:hAnsi="宋体" w:hint="eastAsia"/>
+              <w:b/>
+              <w:color w:val="000000"/>
+              <w:sz w:val="24"/>
+            </w:rPr>
+            <w:t>0</w:t>
+          </w:r>
+          <w:r>
+            <w:rPr>
+              <w:rFonts w:ascii="黑体" w:eastAsia="黑体" w:hAnsi="黑体" w:hint="eastAsia"/>
+              <w:b/>
+              <w:color w:val="000000"/>
+              <w:sz w:val="24"/>
+            </w:rPr>
+            <w:t>分）</w:t>
+          </w:r>
+        </w:p>
+      </w:tc>
+      <w:tc>
+        <w:tcPr>
+          <w:tcW w:w="3519" w:type="dxa"/>
+          <w:vAlign w:val="center"/>
+          <w:hideMark/>
+        </w:tcPr>
+        <w:p>
+          <w:pPr>
+            <w:widowControl/>
+            <w:spacing w:line="320" w:lineRule="exact" w:after="0"/>
+            <w:ind w:firstLineChars="50" w:firstLine="120"/>
+            <w:textAlignment w:val="center"/>
+            <w:rPr>
+              <w:rFonts w:ascii="黑体" w:eastAsia="黑体" w:hAnsi="宋体"/>
+              <w:b/>
+              <w:color w:val="000000"/>
+            </w:rPr>
+          </w:pPr>
+          <w:r>
+            <w:rPr>
+              <w:rFonts w:ascii="黑体" w:eastAsia="黑体" w:hAnsi="黑体" w:hint="eastAsia"/>
+              <w:b/>
+              <w:color w:val="000000"/>
+              <w:sz w:val="24"/>
+            </w:rPr>
+            <w:t>GPIO（1分）</w:t>
+          </w:r>
+        </w:p>
+      </w:tc>
+      <w:tc>
+        <w:tcPr>
+          <w:tcW w:w="4086" w:type="dxa"/>
+          <w:vMerge w:val="restart"/>
+          <w:hideMark/>
+        </w:tcPr>
+        <w:p>
+          <w:pPr>
+            <w:widowControl/>
+            <w:ind w:firstLineChars="100" w:firstLine="280"/>
+            <w:textAlignment w:val="center"/>
+            <w:rPr>
+              <w:rFonts w:ascii="黑体" w:eastAsia="黑体" w:hAnsi="宋体"/>
+              <w:b/>
+              <w:color w:val="000000"/>
+            </w:rPr>
+            <w:spacing w:after="0" w:line="360" w:lineRule="atLeast"/>
+          </w:pPr>
+          <w:r>
+            <w:rPr>
+              <w:rFonts w:ascii="宋体" w:hAnsi="宋体" w:hint="eastAsia" w:eastAsia="宋体"/>
+              <w:i/>
+              <w:color w:val="FF0000"/>
+              <w:sz w:val="28"/>
+              <w:szCs w:val="28"/>
+            </w:rPr>
+            <w:t>（学生填写）</w:t>
+          </w:r>
+        </w:p>
+      </w:tc>
+    </w:tr>
+    <w:tr>
+      <w:trPr>
+        <w:trHeight w:val="480"/>
+      </w:trPr>
+      <w:tc>
+        <w:tcPr>
+          <w:tcW w:w="1575" w:type="dxa"/>
+          <w:vMerge/>
+          <w:vAlign w:val="center"/>
+          <w:hideMark/>
+        </w:tcPr>
+        <w:p>
+          <w:pPr>
+            <w:widowControl/>
+            <w:adjustRightInd/>
+            <w:spacing w:line="240" w:lineRule="auto" w:after="0"/>
+            <w:textAlignment w:val="auto"/>
+            <w:rPr>
+              <w:rFonts w:ascii="黑体" w:eastAsia="黑体" w:hAnsi="宋体"/>
+              <w:b/>
+              <w:color w:val="000000"/>
+              <w:szCs w:val="24"/>
+            </w:rPr>
+          </w:pPr>
+        </w:p>
+      </w:tc>
+      <w:tc>
+        <w:tcPr>
+          <w:tcW w:w="3519" w:type="dxa"/>
+          <w:vAlign w:val="center"/>
+          <w:hideMark/>
+        </w:tcPr>
+        <w:p>
+          <w:pPr>
+            <w:widowControl/>
+            <w:spacing w:line="320" w:lineRule="exact" w:after="0"/>
+            <w:ind w:firstLineChars="50" w:firstLine="120"/>
+            <w:textAlignment w:val="center"/>
+            <w:rPr>
+              <w:rFonts w:ascii="黑体" w:eastAsia="黑体" w:hAnsi="宋体"/>
+              <w:b/>
+              <w:color w:val="000000"/>
+            </w:rPr>
+          </w:pPr>
+          <w:r>
+            <w:rPr>
+              <w:rFonts w:ascii="黑体" w:eastAsia="黑体" w:hAnsi="黑体" w:hint="eastAsia"/>
+              <w:b/>
+              <w:color w:val="000000"/>
+              <w:sz w:val="24"/>
+            </w:rPr>
+            <w:t>UART（1分）</w:t>
+          </w:r>
+        </w:p>
+      </w:tc>
+      <w:tc>
+        <w:tcPr>
+          <w:tcW w:w="4086" w:type="dxa"/>
+          <w:vMerge/>
+          <w:vAlign w:val="center"/>
+          <w:hideMark/>
+        </w:tcPr>
+        <w:p>
+          <w:pPr>
+            <w:widowControl/>
+            <w:adjustRightInd/>
+            <w:spacing w:line="240" w:lineRule="auto" w:after="0"/>
+            <w:textAlignment w:val="auto"/>
+            <w:rPr>
+              <w:rFonts w:ascii="黑体" w:eastAsia="黑体" w:hAnsi="宋体"/>
+              <w:b/>
+              <w:color w:val="000000"/>
+              <w:szCs w:val="24"/>
+            </w:rPr>
+          </w:pPr>
+        </w:p>
+      </w:tc>
+    </w:tr>
+    <w:tr>
+      <w:trPr>
+        <w:trHeight w:val="480"/>
+      </w:trPr>
+      <w:tc>
+        <w:tcPr>
+          <w:tcW w:w="1575" w:type="dxa"/>
+          <w:vMerge/>
+          <w:vAlign w:val="center"/>
+          <w:hideMark/>
+        </w:tcPr>
+        <w:p>
+          <w:pPr>
+            <w:widowControl/>
+            <w:adjustRightInd/>
+            <w:spacing w:line="240" w:lineRule="auto" w:after="0"/>
+            <w:textAlignment w:val="auto"/>
+            <w:rPr>
+              <w:rFonts w:ascii="黑体" w:eastAsia="黑体" w:hAnsi="宋体"/>
+              <w:b/>
+              <w:color w:val="000000"/>
+              <w:szCs w:val="24"/>
+            </w:rPr>
+          </w:pPr>
+        </w:p>
+      </w:tc>
+      <w:tc>
+        <w:tcPr>
+          <w:tcW w:w="3519" w:type="dxa"/>
+          <w:vAlign w:val="center"/>
+          <w:hideMark/>
+        </w:tcPr>
+        <w:p>
+          <w:pPr>
+            <w:widowControl/>
+            <w:spacing w:line="320" w:lineRule="exact" w:after="0"/>
+            <w:ind w:firstLineChars="50" w:firstLine="140"/>
+            <w:textAlignment w:val="center"/>
+            <w:rPr>
+              <w:rFonts w:ascii="黑体" w:eastAsia="黑体" w:hAnsi="宋体"/>
+              <w:b/>
+              <w:color w:val="000000"/>
+            </w:rPr>
+          </w:pPr>
+          <w:r>
+            <w:rPr>
+              <w:rFonts w:ascii="宋体" w:hAnsi="宋体" w:hint="eastAsia" w:eastAsia="宋体"/>
+              <w:i/>
+              <w:color w:val="FF0000"/>
+              <w:sz w:val="28"/>
+              <w:szCs w:val="28"/>
+            </w:rPr>
+            <w:t>（学生填写）</w:t>
+          </w:r>
+        </w:p>
+      </w:tc>
+      <w:tc>
+        <w:tcPr>
+          <w:tcW w:w="4086" w:type="dxa"/>
+          <w:vMerge/>
+          <w:vAlign w:val="center"/>
+          <w:hideMark/>
+        </w:tcPr>
+        <w:p>
+          <w:pPr>
+            <w:widowControl/>
+            <w:adjustRightInd/>
+            <w:spacing w:line="240" w:lineRule="auto" w:after="0"/>
+            <w:textAlignment w:val="auto"/>
+            <w:rPr>
+              <w:rFonts w:ascii="黑体" w:eastAsia="黑体" w:hAnsi="宋体"/>
+              <w:b/>
+              <w:color w:val="000000"/>
+              <w:szCs w:val="24"/>
+            </w:rPr>
+          </w:pPr>
+        </w:p>
+      </w:tc>
+    </w:tr>
+    <w:tr>
+      <w:trPr>
+        <w:trHeight w:val="480"/>
+      </w:trPr>
+      <w:tc>
+        <w:tcPr>
+          <w:tcW w:w="1575" w:type="dxa"/>
+          <w:vMerge/>
+          <w:vAlign w:val="center"/>
+          <w:hideMark/>
+        </w:tcPr>
+        <w:p>
+          <w:pPr>
+            <w:widowControl/>
+            <w:adjustRightInd/>
+            <w:spacing w:line="240" w:lineRule="auto" w:after="0"/>
+            <w:textAlignment w:val="auto"/>
+            <w:rPr>
+              <w:rFonts w:ascii="黑体" w:eastAsia="黑体" w:hAnsi="宋体"/>
+              <w:b/>
+              <w:color w:val="000000"/>
+              <w:szCs w:val="24"/>
+            </w:rPr>
+          </w:pPr>
+        </w:p>
+      </w:tc>
+      <w:tc>
+        <w:tcPr>
+          <w:tcW w:w="3519" w:type="dxa"/>
+          <w:vAlign w:val="center"/>
+        </w:tcPr>
+        <w:p>
+          <w:pPr>
+            <w:widowControl/>
+            <w:spacing w:line="320" w:lineRule="exact" w:after="0"/>
+            <w:ind w:firstLineChars="50" w:firstLine="140"/>
+            <w:textAlignment w:val="center"/>
+            <w:rPr>
+              <w:i/>
+              <w:color w:val="FF0000"/>
+              <w:sz w:val="28"/>
+              <w:szCs w:val="28"/>
+            </w:rPr>
+          </w:pPr>
+        </w:p>
+      </w:tc>
+      <w:tc>
+        <w:tcPr>
+          <w:tcW w:w="4086" w:type="dxa"/>
+          <w:vMerge/>
+          <w:vAlign w:val="center"/>
+          <w:hideMark/>
+        </w:tcPr>
+        <w:p>
+          <w:pPr>
+            <w:widowControl/>
+            <w:adjustRightInd/>
+            <w:spacing w:line="240" w:lineRule="auto" w:after="0"/>
+            <w:textAlignment w:val="auto"/>
+            <w:rPr>
+              <w:rFonts w:ascii="黑体" w:eastAsia="黑体" w:hAnsi="宋体"/>
+              <w:b/>
+              <w:color w:val="000000"/>
+              <w:szCs w:val="24"/>
+            </w:rPr>
+          </w:pPr>
+        </w:p>
+      </w:tc>
+    </w:tr>
+    <w:tr>
+      <w:trPr>
+        <w:trHeight w:val="480"/>
+      </w:trPr>
+      <w:tc>
+        <w:tcPr>
+          <w:tcW w:w="1575" w:type="dxa"/>
+          <w:vMerge/>
+          <w:vAlign w:val="center"/>
+          <w:hideMark/>
+        </w:tcPr>
+        <w:p>
+          <w:pPr>
+            <w:widowControl/>
+            <w:adjustRightInd/>
+            <w:spacing w:line="240" w:lineRule="auto" w:after="0"/>
+            <w:textAlignment w:val="auto"/>
+            <w:rPr>
+              <w:rFonts w:ascii="黑体" w:eastAsia="黑体" w:hAnsi="宋体"/>
+              <w:b/>
+              <w:color w:val="000000"/>
+              <w:szCs w:val="24"/>
+            </w:rPr>
+          </w:pPr>
+        </w:p>
+      </w:tc>
+      <w:tc>
+        <w:tcPr>
+          <w:tcW w:w="3519" w:type="dxa"/>
+          <w:vAlign w:val="center"/>
+        </w:tcPr>
+        <w:p>
+          <w:pPr>
+            <w:widowControl/>
+            <w:spacing w:line="320" w:lineRule="exact" w:after="0"/>
+            <w:ind w:firstLineChars="50" w:firstLine="120"/>
+            <w:textAlignment w:val="center"/>
+            <w:rPr>
+              <w:rFonts w:ascii="黑体" w:eastAsia="黑体" w:hAnsi="宋体"/>
+              <w:b/>
+              <w:color w:val="000000"/>
+              <w:szCs w:val="24"/>
+            </w:rPr>
+          </w:pPr>
+        </w:p>
+      </w:tc>
+      <w:tc>
+        <w:tcPr>
+          <w:tcW w:w="4086" w:type="dxa"/>
+          <w:vMerge/>
+          <w:vAlign w:val="center"/>
+          <w:hideMark/>
+        </w:tcPr>
+        <w:p>
+          <w:pPr>
+            <w:widowControl/>
+            <w:adjustRightInd/>
+            <w:spacing w:line="240" w:lineRule="auto" w:after="0"/>
+            <w:textAlignment w:val="auto"/>
+            <w:rPr>
+              <w:rFonts w:ascii="黑体" w:eastAsia="黑体" w:hAnsi="宋体"/>
+              <w:b/>
+              <w:color w:val="000000"/>
+              <w:szCs w:val="24"/>
+            </w:rPr>
+          </w:pPr>
+        </w:p>
+      </w:tc>
+    </w:tr>
+    <w:tr>
+      <w:trPr>
+        <w:trHeight w:val="480"/>
+      </w:trPr>
+      <w:tc>
+        <w:tcPr>
+          <w:tcW w:w="1575" w:type="dxa"/>
+          <w:vMerge w:val="restart"/>
+          <w:vAlign w:val="center"/>
+          <w:hideMark/>
+        </w:tcPr>
+        <w:p>
+          <w:pPr>
+            <w:rPr>
+              <w:rFonts w:ascii="黑体" w:eastAsia="黑体" w:hAnsi="宋体"/>
+              <w:b/>
+              <w:color w:val="000000"/>
+            </w:rPr>
+            <w:spacing w:after="0" w:line="360" w:lineRule="atLeast"/>
+          </w:pPr>
+          <w:r>
+            <w:rPr>
+              <w:rFonts w:ascii="黑体" w:eastAsia="黑体" w:hAnsi="黑体" w:hint="eastAsia"/>
+              <w:b/>
+              <w:color w:val="000000"/>
+              <w:sz w:val="24"/>
+            </w:rPr>
+            <w:t>资源利用分</w:t>
+          </w:r>
+        </w:p>
+        <w:p>
+          <w:pPr>
+            <w:rPr>
+              <w:rFonts w:ascii="黑体" w:eastAsia="黑体" w:hAnsi="宋体"/>
+              <w:b/>
+              <w:color w:val="000000"/>
+            </w:rPr>
+            <w:spacing w:after="0" w:line="360" w:lineRule="atLeast"/>
+          </w:pPr>
+          <w:r>
+            <w:rPr>
+              <w:rFonts w:ascii="黑体" w:eastAsia="黑体" w:hAnsi="黑体" w:hint="eastAsia"/>
+              <w:b/>
+              <w:color w:val="000000"/>
+              <w:sz w:val="24"/>
+            </w:rPr>
+            <w:t>（&lt;=2</w:t>
+          </w:r>
+          <w:r>
+            <w:rPr>
+              <w:rFonts w:ascii="黑体" w:eastAsia="黑体" w:hAnsi="宋体" w:hint="eastAsia"/>
+              <w:b/>
+              <w:color w:val="000000"/>
+              <w:sz w:val="24"/>
+            </w:rPr>
+            <w:t>0</w:t>
+          </w:r>
+          <w:r>
+            <w:rPr>
+              <w:rFonts w:ascii="黑体" w:eastAsia="黑体" w:hAnsi="黑体" w:hint="eastAsia"/>
+              <w:b/>
+              <w:color w:val="000000"/>
+              <w:sz w:val="24"/>
+            </w:rPr>
+            <w:t>分）</w:t>
+          </w:r>
+        </w:p>
+      </w:tc>
+      <w:tc>
+        <w:tcPr>
+          <w:tcW w:w="3519" w:type="dxa"/>
+          <w:vAlign w:val="center"/>
+          <w:hideMark/>
+        </w:tcPr>
+        <w:p>
+          <w:pPr>
+            <w:widowControl/>
+            <w:spacing w:line="320" w:lineRule="exact" w:after="0"/>
+            <w:textAlignment w:val="center"/>
+            <w:rPr>
+              <w:rFonts w:ascii="黑体" w:eastAsia="黑体" w:hAnsi="宋体"/>
+              <w:b/>
+              <w:color w:val="000000"/>
+            </w:rPr>
+          </w:pPr>
+          <w:r>
+            <w:rPr>
+              <w:rFonts w:ascii="黑体" w:eastAsia="黑体" w:hAnsi="黑体" w:hint="eastAsia"/>
+              <w:b/>
+              <w:color w:val="000000"/>
+              <w:sz w:val="24"/>
+            </w:rPr>
+            <w:t>LED（1分）</w:t>
+          </w:r>
+        </w:p>
+      </w:tc>
+      <w:tc>
+        <w:tcPr>
+          <w:tcW w:w="4086" w:type="dxa"/>
+          <w:vMerge w:val="restart"/>
+          <w:hideMark/>
+        </w:tcPr>
+        <w:p>
+          <w:pPr>
+            <w:ind w:firstLineChars="100" w:firstLine="280"/>
+            <w:textAlignment w:val="center"/>
+            <w:rPr>
+              <w:rFonts w:ascii="黑体" w:eastAsia="黑体" w:hAnsi="宋体"/>
+              <w:b/>
+              <w:color w:val="000000"/>
+            </w:rPr>
+            <w:spacing w:after="0" w:line="360" w:lineRule="atLeast"/>
+          </w:pPr>
+          <w:r>
+            <w:rPr>
+              <w:rFonts w:ascii="宋体" w:hAnsi="宋体" w:hint="eastAsia" w:eastAsia="宋体"/>
+              <w:i/>
+              <w:color w:val="FF0000"/>
+              <w:sz w:val="28"/>
+              <w:szCs w:val="28"/>
+            </w:rPr>
+            <w:t>（学生填写）</w:t>
+          </w:r>
+        </w:p>
+      </w:tc>
+    </w:tr>
+    <w:tr>
+      <w:trPr>
+        <w:trHeight w:val="480"/>
+      </w:trPr>
+      <w:tc>
+        <w:tcPr>
+          <w:tcW w:w="1575" w:type="dxa"/>
+          <w:vMerge/>
+          <w:vAlign w:val="center"/>
+          <w:hideMark/>
+        </w:tcPr>
+        <w:p>
+          <w:pPr>
+            <w:widowControl/>
+            <w:adjustRightInd/>
+            <w:spacing w:line="240" w:lineRule="auto" w:after="0"/>
+            <w:textAlignment w:val="auto"/>
+            <w:rPr>
+              <w:rFonts w:ascii="黑体" w:eastAsia="黑体" w:hAnsi="宋体"/>
+              <w:b/>
+              <w:color w:val="000000"/>
+              <w:szCs w:val="24"/>
+            </w:rPr>
+          </w:pPr>
+        </w:p>
+      </w:tc>
+      <w:tc>
+        <w:tcPr>
+          <w:tcW w:w="3519" w:type="dxa"/>
+          <w:vAlign w:val="center"/>
+          <w:hideMark/>
+        </w:tcPr>
+        <w:p>
+          <w:pPr>
+            <w:widowControl/>
+            <w:spacing w:line="320" w:lineRule="exact" w:after="0"/>
+            <w:textAlignment w:val="center"/>
+            <w:rPr>
+              <w:rFonts w:ascii="黑体" w:eastAsia="黑体" w:hAnsi="宋体"/>
+              <w:b/>
+              <w:color w:val="000000"/>
+            </w:rPr>
+          </w:pPr>
+          <w:r>
+            <w:rPr>
+              <w:rFonts w:ascii="黑体" w:eastAsia="黑体" w:hAnsi="黑体" w:hint="eastAsia"/>
+              <w:b/>
+              <w:color w:val="000000"/>
+              <w:sz w:val="24"/>
+            </w:rPr>
+            <w:t>蜂鸣器（</w:t>
+          </w:r>
+          <w:r>
+            <w:rPr>
+              <w:rFonts w:ascii="黑体" w:eastAsia="黑体" w:hAnsi="宋体" w:hint="eastAsia"/>
+              <w:b/>
+              <w:color w:val="000000"/>
+              <w:sz w:val="24"/>
+            </w:rPr>
+            <w:t>1</w:t>
+          </w:r>
+          <w:r>
+            <w:rPr>
+              <w:rFonts w:ascii="黑体" w:eastAsia="黑体" w:hAnsi="黑体" w:hint="eastAsia"/>
+              <w:b/>
+              <w:color w:val="000000"/>
+              <w:sz w:val="24"/>
+            </w:rPr>
+            <w:t>分）</w:t>
+          </w:r>
+        </w:p>
+      </w:tc>
+      <w:tc>
+        <w:tcPr>
+          <w:tcW w:w="4086" w:type="dxa"/>
+          <w:vMerge/>
+          <w:vAlign w:val="center"/>
+          <w:hideMark/>
+        </w:tcPr>
+        <w:p>
+          <w:pPr>
+            <w:widowControl/>
+            <w:adjustRightInd/>
+            <w:spacing w:line="240" w:lineRule="auto" w:after="0"/>
+            <w:textAlignment w:val="auto"/>
+            <w:rPr>
+              <w:rFonts w:ascii="黑体" w:eastAsia="黑体" w:hAnsi="宋体"/>
+              <w:b/>
+              <w:color w:val="000000"/>
+              <w:szCs w:val="24"/>
+            </w:rPr>
+          </w:pPr>
+        </w:p>
+      </w:tc>
+    </w:tr>
+    <w:tr>
+      <w:trPr>
+        <w:trHeight w:val="480"/>
+      </w:trPr>
+      <w:tc>
+        <w:tcPr>
+          <w:tcW w:w="1575" w:type="dxa"/>
+          <w:vMerge/>
+          <w:vAlign w:val="center"/>
+          <w:hideMark/>
+        </w:tcPr>
+        <w:p>
+          <w:pPr>
+            <w:widowControl/>
+            <w:adjustRightInd/>
+            <w:spacing w:line="240" w:lineRule="auto" w:after="0"/>
+            <w:textAlignment w:val="auto"/>
+            <w:rPr>
+              <w:rFonts w:ascii="黑体" w:eastAsia="黑体" w:hAnsi="宋体"/>
+              <w:b/>
+              <w:color w:val="000000"/>
+              <w:szCs w:val="24"/>
+            </w:rPr>
+          </w:pPr>
+        </w:p>
+      </w:tc>
+      <w:tc>
+        <w:tcPr>
+          <w:tcW w:w="3519" w:type="dxa"/>
+          <w:vAlign w:val="center"/>
+          <w:hideMark/>
+        </w:tcPr>
+        <w:p>
+          <w:pPr>
+            <w:widowControl/>
+            <w:spacing w:line="320" w:lineRule="exact" w:after="0"/>
+            <w:textAlignment w:val="center"/>
+            <w:rPr>
+              <w:i/>
+              <w:color w:val="FF0000"/>
+              <w:sz w:val="28"/>
+              <w:szCs w:val="28"/>
+            </w:rPr>
+          </w:pPr>
+          <w:r>
+            <w:rPr>
+              <w:rFonts w:ascii="宋体" w:hAnsi="宋体" w:hint="eastAsia" w:eastAsia="宋体"/>
+              <w:i/>
+              <w:color w:val="FF0000"/>
+              <w:sz w:val="28"/>
+              <w:szCs w:val="28"/>
+            </w:rPr>
+            <w:t>（学生填写）</w:t>
+          </w:r>
+        </w:p>
+      </w:tc>
+      <w:tc>
+        <w:tcPr>
+          <w:tcW w:w="4086" w:type="dxa"/>
+          <w:vMerge/>
+          <w:vAlign w:val="center"/>
+          <w:hideMark/>
+        </w:tcPr>
+        <w:p>
+          <w:pPr>
+            <w:widowControl/>
+            <w:adjustRightInd/>
+            <w:spacing w:line="240" w:lineRule="auto" w:after="0"/>
+            <w:textAlignment w:val="auto"/>
+            <w:rPr>
+              <w:rFonts w:ascii="黑体" w:eastAsia="黑体" w:hAnsi="宋体"/>
+              <w:b/>
+              <w:color w:val="000000"/>
+              <w:szCs w:val="24"/>
+            </w:rPr>
+          </w:pPr>
+        </w:p>
+      </w:tc>
+    </w:tr>
+    <w:tr>
+      <w:trPr>
+        <w:trHeight w:val="480"/>
+      </w:trPr>
+      <w:tc>
+        <w:tcPr>
+          <w:tcW w:w="1575" w:type="dxa"/>
+          <w:vMerge/>
+          <w:vAlign w:val="center"/>
+          <w:hideMark/>
+        </w:tcPr>
+        <w:p>
+          <w:pPr>
+            <w:widowControl/>
+            <w:adjustRightInd/>
+            <w:spacing w:line="240" w:lineRule="auto" w:after="0"/>
+            <w:textAlignment w:val="auto"/>
+            <w:rPr>
+              <w:rFonts w:ascii="黑体" w:eastAsia="黑体" w:hAnsi="宋体"/>
+              <w:b/>
+              <w:color w:val="000000"/>
+              <w:szCs w:val="24"/>
+            </w:rPr>
+          </w:pPr>
+        </w:p>
+      </w:tc>
+      <w:tc>
+        <w:tcPr>
+          <w:tcW w:w="3519" w:type="dxa"/>
+          <w:vAlign w:val="center"/>
+        </w:tcPr>
+        <w:p>
+          <w:pPr>
+            <w:widowControl/>
+            <w:spacing w:line="320" w:lineRule="exact" w:after="0"/>
+            <w:textAlignment w:val="center"/>
+            <w:rPr>
+              <w:i/>
+              <w:color w:val="FF0000"/>
+              <w:sz w:val="28"/>
+              <w:szCs w:val="28"/>
+            </w:rPr>
+          </w:pPr>
+        </w:p>
+      </w:tc>
+      <w:tc>
+        <w:tcPr>
+          <w:tcW w:w="4086" w:type="dxa"/>
+          <w:vMerge/>
+          <w:vAlign w:val="center"/>
+          <w:hideMark/>
+        </w:tcPr>
+        <w:p>
+          <w:pPr>
+            <w:widowControl/>
+            <w:adjustRightInd/>
+            <w:spacing w:line="240" w:lineRule="auto" w:after="0"/>
+            <w:textAlignment w:val="auto"/>
+            <w:rPr>
+              <w:rFonts w:ascii="黑体" w:eastAsia="黑体" w:hAnsi="宋体"/>
+              <w:b/>
+              <w:color w:val="000000"/>
+              <w:szCs w:val="24"/>
+            </w:rPr>
+          </w:pPr>
+        </w:p>
+      </w:tc>
+    </w:tr>
+    <w:tr>
+      <w:trPr>
+        <w:trHeight w:val="514"/>
+      </w:trPr>
+      <w:tc>
+        <w:tcPr>
+          <w:tcW w:w="1575" w:type="dxa"/>
+          <w:vAlign w:val="center"/>
+          <w:hideMark/>
+        </w:tcPr>
+        <w:p>
+          <w:pPr>
+            <w:rPr>
+              <w:rFonts w:ascii="黑体" w:eastAsia="黑体" w:hAnsi="宋体"/>
+              <w:b/>
+              <w:color w:val="000000"/>
+              <w:szCs w:val="24"/>
+            </w:rPr>
+            <w:spacing w:after="0" w:line="360" w:lineRule="atLeast"/>
+          </w:pPr>
+          <w:r>
+            <w:rPr>
+              <w:rFonts w:ascii="黑体" w:eastAsia="黑体" w:hAnsi="黑体" w:hint="eastAsia"/>
+              <w:b/>
+              <w:color w:val="000000"/>
+              <w:sz w:val="24"/>
+            </w:rPr>
+            <w:t>报告撰写分</w:t>
+          </w:r>
+        </w:p>
+        <w:p>
+          <w:pPr>
+            <w:rPr>
+              <w:rFonts w:ascii="黑体" w:eastAsia="黑体" w:hAnsi="宋体"/>
+              <w:b/>
+              <w:color w:val="000000"/>
+            </w:rPr>
+            <w:spacing w:after="0" w:line="360" w:lineRule="atLeast"/>
+          </w:pPr>
+          <w:r>
+            <w:rPr>
+              <w:rFonts w:ascii="黑体" w:eastAsia="黑体" w:hAnsi="黑体" w:hint="eastAsia"/>
+              <w:b/>
+              <w:color w:val="000000"/>
+              <w:sz w:val="24"/>
+            </w:rPr>
+            <w:t>（&lt;=</w:t>
+          </w:r>
+          <w:r>
+            <w:rPr>
+              <w:rFonts w:ascii="黑体" w:eastAsia="黑体" w:hAnsi="宋体" w:hint="eastAsia"/>
+              <w:b/>
+              <w:color w:val="000000"/>
+              <w:sz w:val="24"/>
+            </w:rPr>
+            <w:t>2</w:t>
+          </w:r>
+          <w:r>
+            <w:rPr>
+              <w:rFonts w:ascii="黑体" w:eastAsia="黑体" w:hAnsi="黑体" w:hint="eastAsia"/>
+              <w:b/>
+              <w:color w:val="000000"/>
+              <w:sz w:val="24"/>
+            </w:rPr>
+            <w:t>0分）</w:t>
+          </w:r>
+        </w:p>
+      </w:tc>
+      <w:tc>
+        <w:tcPr>
+          <w:tcW w:w="3519" w:type="dxa"/>
+          <w:vAlign w:val="center"/>
+        </w:tcPr>
+        <w:p>
+          <w:pPr>
+            <w:rPr>
+              <w:rFonts w:ascii="宋体" w:hAnsi="宋体"/>
+              <w:color w:val="000000"/>
+            </w:rPr>
+            <w:spacing w:after="0" w:line="360" w:lineRule="atLeast"/>
+          </w:pPr>
+        </w:p>
+      </w:tc>
+      <w:tc>
+        <w:tcPr>
+          <w:tcW w:w="4086" w:type="dxa"/>
+          <w:vAlign w:val="center"/>
+        </w:tcPr>
+        <w:p>
+          <w:pPr>
+            <w:rPr>
+              <w:rFonts w:ascii="宋体" w:hAnsi="宋体"/>
+              <w:color w:val="000000"/>
+            </w:rPr>
+            <w:spacing w:after="0" w:line="360" w:lineRule="atLeast"/>
+          </w:pPr>
+        </w:p>
+      </w:tc>
+    </w:tr>
+    <w:tr>
+      <w:trPr>
+        <w:trHeight w:val="514"/>
+      </w:trPr>
+      <w:tc>
+        <w:tcPr>
+          <w:tcW w:w="1575" w:type="dxa"/>
+          <w:vAlign w:val="center"/>
+          <w:hideMark/>
+        </w:tcPr>
+        <w:p>
+          <w:pPr>
+            <w:ind w:firstLineChars="100" w:firstLine="241"/>
+            <w:rPr>
+              <w:rFonts w:ascii="黑体" w:eastAsia="黑体" w:hAnsi="宋体"/>
+              <w:b/>
+              <w:color w:val="000000"/>
+            </w:rPr>
+            <w:spacing w:after="0" w:line="360" w:lineRule="atLeast"/>
+          </w:pPr>
+          <w:r>
+            <w:rPr>
+              <w:rFonts w:ascii="黑体" w:eastAsia="黑体" w:hAnsi="黑体" w:hint="eastAsia"/>
+              <w:b/>
+              <w:color w:val="000000"/>
+              <w:sz w:val="24"/>
+            </w:rPr>
+            <w:t>合计</w:t>
+          </w:r>
+        </w:p>
+      </w:tc>
+      <w:tc>
+        <w:tcPr>
+          <w:tcW w:w="3519" w:type="dxa"/>
+          <w:vAlign w:val="center"/>
+        </w:tcPr>
+        <w:p>
+          <w:pPr>
+            <w:rPr>
+              <w:rFonts w:ascii="宋体" w:hAnsi="宋体"/>
+              <w:color w:val="000000"/>
+            </w:rPr>
+            <w:spacing w:after="0" w:line="360" w:lineRule="atLeast"/>
+          </w:pPr>
+        </w:p>
+      </w:tc>
+      <w:tc>
+        <w:tcPr>
+          <w:tcW w:w="4086" w:type="dxa"/>
+          <w:vAlign w:val="center"/>
+        </w:tcPr>
+        <w:p>
+          <w:pPr>
+            <w:rPr>
+              <w:rFonts w:ascii="宋体" w:hAnsi="宋体"/>
+              <w:color w:val="000000"/>
+            </w:rPr>
+            <w:spacing w:after="0" w:line="360" w:lineRule="atLeast"/>
+          </w:pPr>
+        </w:p>
+      </w:tc>
+    </w:tr>
+  </w:tbl>
+  <w:p>
+    <w:pPr>
+      <w:ind w:left="360"/>
+      <w:rPr>
+        <w:sz w:val="28"/>
+        <w:szCs w:val="28"/>
+      </w:rPr>
+      <w:spacing w:after="0" w:line="360" w:lineRule="atLeast"/>
+    </w:pPr>
+    <w:r>
+      <w:rPr>
+        <w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="宋体"/>
+        <w:sz w:val="28"/>
+        <w:szCs w:val="28"/>
+      </w:rPr>
+      <w:t xml:space="preserve"> </w:t>
+    </w:r>
+  </w:p>
+  <w:p>
+    <w:pPr>
+      <w:ind w:left="360"/>
+      <w:rPr>
+        <w:sz w:val="28"/>
+        <w:szCs w:val="28"/>
+      </w:rPr>
+      <w:spacing w:after="0" w:line="360" w:lineRule="atLeast"/>
+    </w:pPr>
+  </w:p>
+  <w:p>
+    <w:pPr>
+      <w:widowControl/>
+      <w:rPr>
+        <w:rFonts w:ascii="黑体" w:eastAsia="黑体" w:hAnsi="宋体"/>
+        <w:b/>
+        <w:color w:val="000000"/>
+        <w:sz w:val="52"/>
+        <w:szCs w:val="52"/>
+      </w:rPr>
+      <w:spacing w:after="0" w:line="360" w:lineRule="atLeast"/>
+    </w:pPr>
+    <w:r>
+      <w:rPr>
+        <w:rFonts w:ascii="黑体" w:eastAsia="黑体" w:hAnsi="宋体" w:hint="eastAsia"/>
+        <w:b/>
+        <w:color w:val="000000"/>
+        <w:sz w:val="52"/>
+        <w:szCs w:val="52"/>
+      </w:rPr>
+      <w:br w:type="page"/>
+    </w:r>
+  </w:p>
+  <w:p>
+    <w:pPr>
+      <w:widowControl/>
+      <w:ind w:firstLineChars="700" w:firstLine="3654"/>
+      <w:rPr>
+        <w:sz w:val="48"/>
+        <w:szCs w:val="48"/>
+      </w:rPr>
+      <w:spacing w:after="0" w:line="360" w:lineRule="atLeast"/>
+    </w:pPr>
+    <w:r>
+      <w:rPr>
+        <w:rFonts w:ascii="黑体" w:eastAsia="黑体" w:hAnsi="黑体" w:hint="eastAsia"/>
+        <w:b/>
+        <w:color w:val="000000"/>
+        <w:sz w:val="52"/>
+        <w:szCs w:val="52"/>
+      </w:rPr>
+      <w:t>成绩单</w:t>
+    </w:r>
+  </w:p>
+  <w:tbl>
+    <w:tblPr>
+      <w:tblW w:w="7654" w:type="dxa"/>
+      <w:jc w:val="center"/>
+      <w:tblBorders>
+        <w:top w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+        <w:left w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+        <w:bottom w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+        <w:right w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+        <w:insideH w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+        <w:insideV w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+      </w:tblBorders>
+      <w:tblLayout w:type="fixed"/>
+      <w:tblLook w:val="04A0" w:firstRow="1" w:lastRow="0" w:firstColumn="1" w:lastColumn="0" w:noHBand="0" w:noVBand="1"/>
+    </w:tblPr>
+    <w:tblGrid>
+      <w:gridCol w:w="1984"/>
+      <w:gridCol w:w="993"/>
+      <w:gridCol w:w="2693"/>
+      <w:gridCol w:w="1984"/>
+    </w:tblGrid>
+    <w:tr>
+      <w:trPr>
+        <w:jc w:val="center"/>
+      </w:trPr>
+      <w:tc>
+        <w:tcPr>
+          <w:tcW w:w="1984" w:type="dxa"/>
+          <w:tcBorders>
+            <w:top w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+            <w:left w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+            <w:bottom w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+            <w:right w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+          </w:tcBorders>
+          <w:hideMark/>
+        </w:tcPr>
+        <w:p>
+          <w:pPr>
+            <w:rPr>
+              <w:rFonts w:ascii="黑体" w:eastAsia="黑体" w:hAnsi="宋体"/>
+              <w:b/>
+              <w:color w:val="000000"/>
+              <w:szCs w:val="24"/>
+            </w:rPr>
+            <w:spacing w:after="0" w:line="360" w:lineRule="atLeast"/>
+          </w:pPr>
+          <w:r>
+            <w:rPr>
+              <w:rFonts w:ascii="黑体" w:eastAsia="黑体" w:hAnsi="黑体" w:hint="eastAsia"/>
+              <w:b/>
+              <w:color w:val="000000"/>
+              <w:sz w:val="24"/>
+            </w:rPr>
+            <w:t>小组成员</w:t>
+          </w:r>
+        </w:p>
+      </w:tc>
+      <w:tc>
+        <w:tcPr>
+          <w:tcW w:w="993" w:type="dxa"/>
+          <w:tcBorders>
+            <w:top w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+            <w:left w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+            <w:bottom w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+            <w:right w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+          </w:tcBorders>
+          <w:hideMark/>
+        </w:tcPr>
+        <w:p>
+          <w:pPr>
+            <w:rPr>
+              <w:rFonts w:ascii="黑体" w:eastAsia="黑体" w:hAnsi="宋体"/>
+              <w:b/>
+              <w:color w:val="000000"/>
+            </w:rPr>
+            <w:spacing w:after="0" w:line="360" w:lineRule="atLeast"/>
+          </w:pPr>
+          <w:r>
+            <w:rPr>
+              <w:rFonts w:ascii="黑体" w:eastAsia="黑体" w:hAnsi="黑体" w:hint="eastAsia"/>
+              <w:b/>
+              <w:color w:val="000000"/>
+              <w:sz w:val="24"/>
+            </w:rPr>
+            <w:t>小组设计分</w:t>
+          </w:r>
+        </w:p>
+      </w:tc>
+      <w:tc>
+        <w:tcPr>
+          <w:tcW w:w="2693" w:type="dxa"/>
+          <w:tcBorders>
+            <w:top w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+            <w:left w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+            <w:bottom w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+            <w:right w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+          </w:tcBorders>
+          <w:hideMark/>
+        </w:tcPr>
+        <w:p>
+          <w:pPr>
+            <w:rPr>
+              <w:rFonts w:ascii="黑体" w:eastAsia="黑体" w:hAnsi="宋体"/>
+              <w:b/>
+              <w:color w:val="000000"/>
+            </w:rPr>
+            <w:spacing w:after="0" w:line="360" w:lineRule="atLeast"/>
+          </w:pPr>
+          <w:r>
+            <w:rPr>
+              <w:rFonts w:ascii="黑体" w:eastAsia="黑体" w:hAnsi="黑体" w:hint="eastAsia"/>
+              <w:b/>
+              <w:color w:val="000000"/>
+              <w:sz w:val="24"/>
+            </w:rPr>
+            <w:t>设计贡献分</w:t>
+          </w:r>
+        </w:p>
+        <w:p>
+          <w:pPr>
+            <w:rPr>
+              <w:rFonts w:ascii="黑体" w:eastAsia="黑体" w:hAnsi="宋体"/>
+              <w:b/>
+              <w:color w:val="000000"/>
+            </w:rPr>
+            <w:spacing w:after="0" w:line="360" w:lineRule="atLeast"/>
+          </w:pPr>
+          <w:r>
+            <w:rPr>
+              <w:rFonts w:ascii="黑体" w:eastAsia="黑体" w:hAnsi="黑体" w:hint="eastAsia"/>
+              <w:b/>
+              <w:color w:val="000000"/>
+              <w:sz w:val="24"/>
+            </w:rPr>
+            <w:t>1、如小组</w:t>
+          </w:r>
+          <w:r>
+            <w:rPr>
+              <w:rFonts w:ascii="黑体" w:eastAsia="黑体" w:hAnsi="黑体" w:hint="eastAsia"/>
+              <w:b/>
+              <w:color w:val="000000"/>
+              <w:sz w:val="24"/>
+            </w:rPr>
+            <w:t>成员为1人，此项为10分。</w:t>
+          </w:r>
+        </w:p>
+        <w:p>
+          <w:pPr>
+            <w:rPr>
+              <w:rFonts w:ascii="黑体" w:eastAsia="黑体" w:hAnsi="宋体"/>
+              <w:b/>
+              <w:color w:val="000000"/>
+            </w:rPr>
+            <w:spacing w:after="0" w:line="360" w:lineRule="atLeast"/>
+          </w:pPr>
+          <w:r>
+            <w:rPr>
+              <w:rFonts w:ascii="黑体" w:eastAsia="黑体" w:hAnsi="黑体" w:hint="eastAsia"/>
+              <w:b/>
+              <w:color w:val="000000"/>
+              <w:sz w:val="24"/>
+            </w:rPr>
+            <w:t>2、如小组</w:t>
+          </w:r>
+          <w:r>
+            <w:rPr>
+              <w:rFonts w:ascii="黑体" w:eastAsia="黑体" w:hAnsi="黑体" w:hint="eastAsia"/>
+              <w:b/>
+              <w:color w:val="000000"/>
+              <w:sz w:val="24"/>
+            </w:rPr>
+            <w:t>成员为2人，此项总计30分，但一人不超过20分。</w:t>
+          </w:r>
+        </w:p>
+        <w:p>
+          <w:pPr>
+            <w:rPr>
+              <w:rFonts w:ascii="黑体" w:eastAsia="黑体" w:hAnsi="宋体"/>
+              <w:b/>
+              <w:color w:val="000000"/>
+            </w:rPr>
+            <w:spacing w:after="0" w:line="360" w:lineRule="atLeast"/>
+          </w:pPr>
+          <w:r>
+            <w:rPr>
+              <w:rFonts w:ascii="黑体" w:eastAsia="黑体" w:hAnsi="黑体" w:hint="eastAsia"/>
+              <w:b/>
+              <w:color w:val="000000"/>
+              <w:sz w:val="24"/>
+            </w:rPr>
+            <w:t>3、如小组</w:t>
+          </w:r>
+          <w:r>
+            <w:rPr>
+              <w:rFonts w:ascii="黑体" w:eastAsia="黑体" w:hAnsi="黑体" w:hint="eastAsia"/>
+              <w:b/>
+              <w:color w:val="000000"/>
+              <w:sz w:val="24"/>
+            </w:rPr>
+            <w:t>成员为</w:t>
+          </w:r>
+          <w:r>
+            <w:rPr>
+              <w:rFonts w:ascii="黑体" w:eastAsia="黑体" w:hAnsi="宋体" w:hint="eastAsia"/>
+              <w:b/>
+              <w:color w:val="000000"/>
+              <w:sz w:val="24"/>
+            </w:rPr>
+            <w:t>3</w:t>
+          </w:r>
+          <w:r>
+            <w:rPr>
+              <w:rFonts w:ascii="黑体" w:eastAsia="黑体" w:hAnsi="黑体" w:hint="eastAsia"/>
+              <w:b/>
+              <w:color w:val="000000"/>
+              <w:sz w:val="24"/>
+            </w:rPr>
+            <w:t>人，此项总计40分，但一人不超过20分。</w:t>
+          </w:r>
+        </w:p>
+        <w:p>
+          <w:pPr>
+            <w:rPr>
+              <w:rFonts w:ascii="黑体" w:eastAsia="黑体" w:hAnsi="宋体"/>
+              <w:b/>
+              <w:color w:val="000000"/>
+            </w:rPr>
+            <w:spacing w:after="0" w:line="360" w:lineRule="atLeast"/>
+          </w:pPr>
+          <w:r>
+            <w:rPr>
+              <w:rFonts w:ascii="黑体" w:eastAsia="黑体" w:hAnsi="黑体" w:hint="eastAsia"/>
+              <w:b/>
+              <w:color w:val="000000"/>
+              <w:sz w:val="24"/>
+            </w:rPr>
+            <w:t>4、如小组</w:t>
+          </w:r>
+          <w:r>
+            <w:rPr>
+              <w:rFonts w:ascii="黑体" w:eastAsia="黑体" w:hAnsi="黑体" w:hint="eastAsia"/>
+              <w:b/>
+              <w:color w:val="000000"/>
+              <w:sz w:val="24"/>
+            </w:rPr>
+            <w:t>成员为</w:t>
+          </w:r>
+          <w:r>
+            <w:rPr>
+              <w:rFonts w:ascii="黑体" w:eastAsia="黑体" w:hAnsi="宋体" w:hint="eastAsia"/>
+              <w:b/>
+              <w:color w:val="000000"/>
+              <w:sz w:val="24"/>
+            </w:rPr>
+            <w:t>4</w:t>
+          </w:r>
+          <w:r>
+            <w:rPr>
+              <w:rFonts w:ascii="黑体" w:eastAsia="黑体" w:hAnsi="黑体" w:hint="eastAsia"/>
+              <w:b/>
+              <w:color w:val="000000"/>
+              <w:sz w:val="24"/>
+            </w:rPr>
+            <w:t>人，此项总计40分，但一人不超过20分。</w:t>
+          </w:r>
+        </w:p>
+      </w:tc>
+      <w:tc>
+        <w:tcPr>
+          <w:tcW w:w="1984" w:type="dxa"/>
+          <w:tcBorders>
+            <w:top w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+            <w:left w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+            <w:bottom w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+            <w:right w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+          </w:tcBorders>
+          <w:hideMark/>
+        </w:tcPr>
+        <w:p>
+          <w:pPr>
+            <w:rPr>
+              <w:rFonts w:ascii="黑体" w:eastAsia="黑体" w:hAnsi="宋体"/>
+              <w:b/>
+              <w:color w:val="000000"/>
+            </w:rPr>
+            <w:spacing w:after="0" w:line="360" w:lineRule="atLeast"/>
+          </w:pPr>
+          <w:r>
+            <w:rPr>
+              <w:rFonts w:ascii="黑体" w:eastAsia="黑体" w:hAnsi="黑体" w:hint="eastAsia"/>
+              <w:b/>
+              <w:color w:val="000000"/>
+              <w:sz w:val="24"/>
+            </w:rPr>
+            <w:t>总分</w:t>
+          </w:r>
+        </w:p>
+        <w:p>
+          <w:pPr>
+            <w:rPr>
+              <w:rFonts w:ascii="黑体" w:eastAsia="黑体" w:hAnsi="宋体"/>
+              <w:b/>
+              <w:color w:val="000000"/>
+            </w:rPr>
+            <w:spacing w:after="0" w:line="360" w:lineRule="atLeast"/>
+          </w:pPr>
+          <w:r>
+            <w:rPr>
+              <w:rFonts w:ascii="黑体" w:eastAsia="黑体" w:hAnsi="黑体" w:hint="eastAsia"/>
+              <w:b/>
+              <w:color w:val="000000"/>
+              <w:sz w:val="24"/>
+            </w:rPr>
+            <w:t>（&lt;</w:t>
+          </w:r>
+          <w:r>
+            <w:rPr>
+              <w:rFonts w:ascii="黑体" w:eastAsia="黑体" w:hAnsi="宋体" w:hint="eastAsia"/>
+              <w:b/>
+              <w:color w:val="000000"/>
+              <w:sz w:val="24"/>
+            </w:rPr>
+            <w:t>=100分</w:t>
+          </w:r>
+          <w:r>
+            <w:rPr>
+              <w:rFonts w:ascii="黑体" w:eastAsia="黑体" w:hAnsi="黑体" w:hint="eastAsia"/>
+              <w:b/>
+              <w:color w:val="000000"/>
+              <w:sz w:val="24"/>
+            </w:rPr>
+            <w:t>）</w:t>
+          </w:r>
+        </w:p>
+      </w:tc>
+    </w:tr>
+    <w:tr>
+      <w:trPr>
+        <w:jc w:val="center"/>
+      </w:trPr>
+      <w:tc>
+        <w:tcPr>
+          <w:tcW w:w="1984" w:type="dxa"/>
+          <w:tcBorders>
+            <w:top w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+            <w:left w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+            <w:bottom w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+            <w:right w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+          </w:tcBorders>
+          <w:hideMark/>
+        </w:tcPr>
+        <w:p>
+          <w:pPr>
+            <w:spacing w:line="480" w:lineRule="auto" w:after="0"/>
+            <w:rPr>
+              <w:i/>
+              <w:color w:val="FF0000"/>
+              <w:sz w:val="28"/>
+              <w:szCs w:val="28"/>
+            </w:rPr>
+          </w:pPr>
+          <w:r>
+            <w:rPr>
+              <w:rFonts w:ascii="宋体" w:hAnsi="宋体" w:hint="eastAsia" w:eastAsia="宋体"/>
+              <w:i/>
+              <w:color w:val="FF0000"/>
+              <w:sz w:val="28"/>
+              <w:szCs w:val="28"/>
+            </w:rPr>
+            <w:t>（学生填写）</w:t>
+          </w:r>
+        </w:p>
+      </w:tc>
+      <w:tc>
+        <w:tcPr>
+          <w:tcW w:w="993" w:type="dxa"/>
+          <w:vMerge w:val="restart"/>
+          <w:tcBorders>
+            <w:top w:val="nil"/>
+            <w:left w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+            <w:bottom w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+            <w:right w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+          </w:tcBorders>
+        </w:tcPr>
+        <w:p>
+          <w:pPr>
+            <w:spacing w:line="480" w:lineRule="auto" w:after="0"/>
+            <w:rPr>
+              <w:b/>
+              <w:sz w:val="36"/>
+              <w:szCs w:val="36"/>
+            </w:rPr>
+          </w:pPr>
+        </w:p>
+      </w:tc>
+      <w:tc>
+        <w:tcPr>
+          <w:tcW w:w="2693" w:type="dxa"/>
+          <w:tcBorders>
+            <w:top w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+            <w:left w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+            <w:bottom w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+            <w:right w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+          </w:tcBorders>
+          <w:hideMark/>
+        </w:tcPr>
+        <w:p>
+          <w:pPr>
+            <w:spacing w:line="480" w:lineRule="auto" w:after="0"/>
+            <w:rPr>
+              <w:i/>
+              <w:color w:val="FF0000"/>
+              <w:sz w:val="28"/>
+              <w:szCs w:val="28"/>
+            </w:rPr>
+          </w:pPr>
+          <w:r>
+            <w:rPr>
+              <w:rFonts w:ascii="宋体" w:hAnsi="宋体" w:hint="eastAsia" w:eastAsia="宋体"/>
+              <w:i/>
+              <w:color w:val="FF0000"/>
+              <w:sz w:val="28"/>
+              <w:szCs w:val="28"/>
+            </w:rPr>
+            <w:t>（学生填写）</w:t>
+          </w:r>
+        </w:p>
+      </w:tc>
+      <w:tc>
+        <w:tcPr>
+          <w:tcW w:w="1984" w:type="dxa"/>
+          <w:tcBorders>
+            <w:top w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+            <w:left w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+            <w:bottom w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+            <w:right w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+          </w:tcBorders>
+        </w:tcPr>
+        <w:p>
+          <w:pPr>
+            <w:spacing w:line="480" w:lineRule="auto" w:after="0"/>
+            <w:ind w:firstLineChars="200" w:firstLine="723"/>
+            <w:rPr>
+              <w:b/>
+              <w:sz w:val="36"/>
+              <w:szCs w:val="36"/>
+            </w:rPr>
+          </w:pPr>
+        </w:p>
+      </w:tc>
+    </w:tr>
+    <w:tr>
+      <w:trPr>
+        <w:jc w:val="center"/>
+      </w:trPr>
+      <w:tc>
+        <w:tcPr>
+          <w:tcW w:w="1984" w:type="dxa"/>
+          <w:tcBorders>
+            <w:top w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+            <w:left w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+            <w:bottom w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+            <w:right w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+          </w:tcBorders>
+          <w:hideMark/>
+        </w:tcPr>
+        <w:p>
+          <w:pPr>
+            <w:spacing w:line="480" w:lineRule="auto" w:after="0"/>
+            <w:rPr>
+              <w:i/>
+              <w:color w:val="FF0000"/>
+              <w:sz w:val="28"/>
+              <w:szCs w:val="28"/>
+            </w:rPr>
+          </w:pPr>
+          <w:r>
+            <w:rPr>
+              <w:rFonts w:ascii="宋体" w:hAnsi="宋体" w:hint="eastAsia" w:eastAsia="宋体"/>
+              <w:i/>
+              <w:color w:val="FF0000"/>
+              <w:sz w:val="28"/>
+              <w:szCs w:val="28"/>
+            </w:rPr>
+            <w:t>（学生填写）</w:t>
+          </w:r>
+        </w:p>
+      </w:tc>
+      <w:tc>
+        <w:tcPr>
+          <w:tcW w:w="993" w:type="dxa"/>
+          <w:vMerge/>
+          <w:tcBorders>
+            <w:top w:val="nil"/>
+            <w:left w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+            <w:bottom w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+            <w:right w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+          </w:tcBorders>
+          <w:vAlign w:val="center"/>
+          <w:hideMark/>
+        </w:tcPr>
+        <w:p>
+          <w:pPr>
+            <w:widowControl/>
+            <w:adjustRightInd/>
+            <w:spacing w:line="240" w:lineRule="auto" w:after="0"/>
+            <w:textAlignment w:val="auto"/>
+            <w:rPr>
+              <w:b/>
+              <w:sz w:val="36"/>
+              <w:szCs w:val="36"/>
+            </w:rPr>
+          </w:pPr>
+        </w:p>
+      </w:tc>
+      <w:tc>
+        <w:tcPr>
+          <w:tcW w:w="2693" w:type="dxa"/>
+          <w:tcBorders>
+            <w:top w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+            <w:left w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+            <w:bottom w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+            <w:right w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+          </w:tcBorders>
+          <w:hideMark/>
+        </w:tcPr>
+        <w:p>
+          <w:pPr>
+            <w:spacing w:line="480" w:lineRule="auto" w:after="0"/>
+            <w:rPr>
+              <w:i/>
+              <w:color w:val="FF0000"/>
+              <w:sz w:val="28"/>
+              <w:szCs w:val="28"/>
+            </w:rPr>
+          </w:pPr>
+          <w:r>
+            <w:rPr>
+              <w:rFonts w:ascii="宋体" w:hAnsi="宋体" w:hint="eastAsia" w:eastAsia="宋体"/>
+              <w:i/>
+              <w:color w:val="FF0000"/>
+              <w:sz w:val="28"/>
+              <w:szCs w:val="28"/>
+            </w:rPr>
+            <w:t>（学生填写）</w:t>
+          </w:r>
+        </w:p>
+      </w:tc>
+      <w:tc>
+        <w:tcPr>
+          <w:tcW w:w="1984" w:type="dxa"/>
+          <w:tcBorders>
+            <w:top w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+            <w:left w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+            <w:bottom w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+            <w:right w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+          </w:tcBorders>
+        </w:tcPr>
+        <w:p>
+          <w:pPr>
+            <w:spacing w:line="480" w:lineRule="auto" w:after="0"/>
+            <w:ind w:firstLineChars="200" w:firstLine="723"/>
+            <w:rPr>
+              <w:b/>
+              <w:sz w:val="36"/>
+              <w:szCs w:val="36"/>
+            </w:rPr>
+          </w:pPr>
+        </w:p>
+      </w:tc>
+    </w:tr>
+    <w:tr>
+      <w:trPr>
+        <w:jc w:val="center"/>
+      </w:trPr>
+      <w:tc>
+        <w:tcPr>
+          <w:tcW w:w="1984" w:type="dxa"/>
+          <w:tcBorders>
+            <w:top w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+            <w:left w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+            <w:bottom w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+            <w:right w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+          </w:tcBorders>
+          <w:hideMark/>
+        </w:tcPr>
+        <w:p>
+          <w:pPr>
+            <w:spacing w:line="480" w:lineRule="auto" w:after="0"/>
+            <w:rPr>
+              <w:i/>
+              <w:color w:val="FF0000"/>
+              <w:sz w:val="28"/>
+              <w:szCs w:val="28"/>
+            </w:rPr>
+          </w:pPr>
+          <w:r>
+            <w:rPr>
+              <w:rFonts w:ascii="宋体" w:hAnsi="宋体" w:hint="eastAsia" w:eastAsia="宋体"/>
+              <w:i/>
+              <w:color w:val="FF0000"/>
+              <w:sz w:val="28"/>
+              <w:szCs w:val="28"/>
+            </w:rPr>
+            <w:t>（学生填写）</w:t>
+          </w:r>
+        </w:p>
+      </w:tc>
+      <w:tc>
+        <w:tcPr>
+          <w:tcW w:w="993" w:type="dxa"/>
+          <w:vMerge/>
+          <w:tcBorders>
+            <w:top w:val="nil"/>
+            <w:left w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+            <w:bottom w:val="nil"/>
+            <w:right w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+          </w:tcBorders>
+          <w:vAlign w:val="center"/>
+          <w:hideMark/>
+        </w:tcPr>
+        <w:p>
+          <w:pPr>
+            <w:widowControl/>
+            <w:adjustRightInd/>
+            <w:spacing w:line="240" w:lineRule="auto" w:after="0"/>
+            <w:textAlignment w:val="auto"/>
+            <w:rPr>
+              <w:b/>
+              <w:sz w:val="36"/>
+              <w:szCs w:val="36"/>
+            </w:rPr>
+          </w:pPr>
+        </w:p>
+      </w:tc>
+      <w:tc>
+        <w:tcPr>
+          <w:tcW w:w="2693" w:type="dxa"/>
+          <w:tcBorders>
+            <w:top w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+            <w:left w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+            <w:bottom w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+            <w:right w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+          </w:tcBorders>
+          <w:hideMark/>
+        </w:tcPr>
+        <w:p>
+          <w:pPr>
+            <w:spacing w:line="480" w:lineRule="auto" w:after="0"/>
+            <w:rPr>
+              <w:i/>
+              <w:color w:val="FF0000"/>
+              <w:sz w:val="28"/>
+              <w:szCs w:val="28"/>
+            </w:rPr>
+          </w:pPr>
+          <w:r>
+            <w:rPr>
+              <w:rFonts w:ascii="宋体" w:hAnsi="宋体" w:hint="eastAsia" w:eastAsia="宋体"/>
+              <w:i/>
+              <w:color w:val="FF0000"/>
+              <w:sz w:val="28"/>
+              <w:szCs w:val="28"/>
+            </w:rPr>
+            <w:t>（学生填写）</w:t>
+          </w:r>
+        </w:p>
+      </w:tc>
+      <w:tc>
+        <w:tcPr>
+          <w:tcW w:w="1984" w:type="dxa"/>
+          <w:tcBorders>
+            <w:top w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+            <w:left w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+            <w:bottom w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+            <w:right w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+          </w:tcBorders>
+        </w:tcPr>
+        <w:p>
+          <w:pPr>
+            <w:spacing w:line="480" w:lineRule="auto" w:after="0"/>
+            <w:ind w:firstLineChars="200" w:firstLine="723"/>
+            <w:rPr>
+              <w:b/>
+              <w:sz w:val="36"/>
+              <w:szCs w:val="36"/>
+            </w:rPr>
+          </w:pPr>
+        </w:p>
+      </w:tc>
+    </w:tr>
+    <w:tr>
+      <w:trPr>
+        <w:jc w:val="center"/>
+      </w:trPr>
+      <w:tc>
+        <w:tcPr>
+          <w:tcW w:w="1984" w:type="dxa"/>
+          <w:tcBorders>
+            <w:top w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+            <w:left w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+            <w:bottom w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+            <w:right w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+          </w:tcBorders>
+        </w:tcPr>
+        <w:p>
+          <w:pPr>
+            <w:spacing w:line="480" w:lineRule="auto" w:after="0"/>
+            <w:rPr>
+              <w:rFonts w:ascii="宋体" w:hAnsi="宋体"/>
+              <w:i/>
+              <w:color w:val="FF0000"/>
+              <w:sz w:val="28"/>
+              <w:szCs w:val="28"/>
+            </w:rPr>
+          </w:pPr>
+          <w:r>
+            <w:rPr>
+              <w:rFonts w:ascii="宋体" w:hAnsi="宋体" w:hint="eastAsia" w:eastAsia="宋体"/>
+              <w:i/>
+              <w:color w:val="FF0000"/>
+              <w:sz w:val="28"/>
+              <w:szCs w:val="28"/>
+            </w:rPr>
+            <w:t>（学生填写）</w:t>
+          </w:r>
+        </w:p>
+      </w:tc>
+      <w:tc>
+        <w:tcPr>
+          <w:tcW w:w="993" w:type="dxa"/>
+          <w:tcBorders>
+            <w:top w:val="nil"/>
+            <w:left w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+            <w:bottom w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+            <w:right w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+          </w:tcBorders>
+          <w:vAlign w:val="center"/>
+        </w:tcPr>
+        <w:p>
+          <w:pPr>
+            <w:widowControl/>
+            <w:adjustRightInd/>
+            <w:spacing w:line="240" w:lineRule="auto" w:after="0"/>
+            <w:textAlignment w:val="auto"/>
+            <w:rPr>
+              <w:b/>
+              <w:sz w:val="36"/>
+              <w:szCs w:val="36"/>
+            </w:rPr>
+          </w:pPr>
+        </w:p>
+      </w:tc>
+      <w:tc>
+        <w:tcPr>
+          <w:tcW w:w="2693" w:type="dxa"/>
+          <w:tcBorders>
+            <w:top w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+            <w:left w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+            <w:bottom w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+            <w:right w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+          </w:tcBorders>
+        </w:tcPr>
+        <w:p>
+          <w:pPr>
+            <w:spacing w:line="480" w:lineRule="auto" w:after="0"/>
+            <w:rPr>
+              <w:rFonts w:ascii="宋体" w:hAnsi="宋体"/>
+              <w:i/>
+              <w:color w:val="FF0000"/>
+              <w:sz w:val="28"/>
+              <w:szCs w:val="28"/>
+            </w:rPr>
+          </w:pPr>
+          <w:r>
+            <w:rPr>
+              <w:rFonts w:ascii="宋体" w:hAnsi="宋体" w:hint="eastAsia" w:eastAsia="宋体"/>
+              <w:i/>
+              <w:color w:val="FF0000"/>
+              <w:sz w:val="28"/>
+              <w:szCs w:val="28"/>
+            </w:rPr>
+            <w:t>（学生填写）</w:t>
+          </w:r>
+        </w:p>
+      </w:tc>
+      <w:tc>
+        <w:tcPr>
+          <w:tcW w:w="1984" w:type="dxa"/>
+          <w:tcBorders>
+            <w:top w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+            <w:left w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+            <w:bottom w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+            <w:right w:val="single" w:sz="4" w:space="0" w:color="auto"/>
+          </w:tcBorders>
+        </w:tcPr>
+        <w:p>
+          <w:pPr>
+            <w:spacing w:line="480" w:lineRule="auto" w:after="0"/>
+            <w:ind w:firstLineChars="200" w:firstLine="723"/>
+            <w:rPr>
+              <w:b/>
+              <w:sz w:val="36"/>
+              <w:szCs w:val="36"/>
+            </w:rPr>
+          </w:pPr>
+        </w:p>
+      </w:tc>
+    </w:tr>
+  </w:tbl>
+  <w:p>
+    <w:pPr>
+      <w:ind w:left="360"/>
+      <w:rPr>
+        <w:sz w:val="28"/>
+        <w:szCs w:val="28"/>
+      </w:rPr>
+      <w:spacing w:after="0" w:line="360" w:lineRule="atLeast"/>
+    </w:pPr>
+    <w:r>
+      <w:rPr>
+        <w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="宋体"/>
+        <w:sz w:val="28"/>
+        <w:szCs w:val="28"/>
+      </w:rPr>
+      <w:t xml:space="preserve"> </w:t>
+    </w:r>
+  </w:p>
+  <w:p>
+    <w:pPr>
+      <w:ind w:left="360"/>
+      <w:rPr>
+        <w:b/>
+        <w:color w:val="FF0000"/>
+        <w:sz w:val="28"/>
+        <w:szCs w:val="28"/>
+      </w:rPr>
+      <w:spacing w:after="0" w:line="360" w:lineRule="atLeast"/>
+    </w:pPr>
+    <w:r>
+      <w:rPr>
+        <w:rFonts w:hint="eastAsia" w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="宋体"/>
+        <w:b/>
+        <w:color w:val="FF0000"/>
+        <w:sz w:val="28"/>
+        <w:szCs w:val="28"/>
+      </w:rPr>
+      <w:t>注</w:t>
+    </w:r>
+    <w:r>
+      <w:rPr>
+        <w:rFonts w:hint="eastAsia" w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="宋体"/>
+        <w:b/>
+        <w:color w:val="FF0000"/>
+        <w:sz w:val="28"/>
+        <w:szCs w:val="28"/>
+      </w:rPr>
+      <w:t>:</w:t>
+    </w:r>
+    <w:r>
+      <w:rPr>
+        <w:rFonts w:hint="eastAsia" w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="宋体"/>
+        <w:b/>
+        <w:color w:val="FF0000"/>
+        <w:sz w:val="28"/>
+        <w:szCs w:val="28"/>
+      </w:rPr>
+      <w:t>此表</w:t>
+    </w:r>
+    <w:r>
+      <w:rPr>
+        <w:rFonts w:hint="eastAsia" w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="宋体"/>
+        <w:b/>
+        <w:color w:val="FF0000"/>
+        <w:sz w:val="28"/>
+        <w:szCs w:val="28"/>
+      </w:rPr>
+      <w:t>请项目</w:t>
+    </w:r>
+    <w:r>
+      <w:rPr>
+        <w:rFonts w:hint="eastAsia" w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="宋体"/>
+        <w:b/>
+        <w:color w:val="FF0000"/>
+        <w:sz w:val="28"/>
+        <w:szCs w:val="28"/>
+      </w:rPr>
+      <w:t>组学生填写好。</w:t>
+    </w:r>
+  </w:p>
+</forms>

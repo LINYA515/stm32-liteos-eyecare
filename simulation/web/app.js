@@ -58,7 +58,9 @@ document.getElementById('btnAudio').addEventListener('click', () => {
   }
   if (!audioEnabled) setBuzzerAudio(0);
   else if (latestTelemetry && liveTelemetryAvailable()) setBuzzerAudio(latestTelemetry.buzz || 0);
-  document.getElementById('btnAudio').textContent = audioEnabled ? '🔊 蜂鸣器音效已开' : '🔇 开启蜂鸣器音效';
+  const audioButton = document.getElementById('btnAudio');
+  audioButton.setAttribute('aria-pressed', String(audioEnabled));
+  audioButton.querySelector('span').textContent = audioEnabled ? '音效开' : '音效关';
 });
 
 async function postApi(url, payload) {
@@ -70,7 +72,7 @@ async function postApi(url, payload) {
       body: JSON.stringify(payload), signal: abort.signal
     });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    addEvent('request', `网关已接收：${payload.cmd || `演示 ${payload.action}`}（执行结果见回传）`);
+    addEvent('request', payload.cmd || '演示 ' + payload.action);
   } catch (error) {
     addEvent('error', `请求未完成：${payload.cmd || payload.action} · ${error.message}`);
     throw error;
@@ -101,7 +103,11 @@ function addEvent(kind, message, tick) {
   item.dataset.kind = kind;
   const meta = document.createElement('span');
   meta.className = 'event-meta';
-  meta.textContent = `${new Date().toLocaleTimeString('zh-CN', { hour12: false })} · ${eventNames[kind] || kind}${tick === undefined ? '' : ` · Tick ${tick} ms`}`;
+  meta.textContent = new Date().toLocaleTimeString('zh-CN', { hour12: false });
+  const kindLabel = document.createElement('b');
+  kindLabel.textContent = eventNames[kind] || kind;
+  meta.append(kindLabel);
+  if (tick !== undefined) item.title = 'Tick ' + tick + ' ms';
   item.append(meta, document.createTextNode(message));
   list.prepend(item);
   while (list.children.length > 100) list.lastElementChild.remove();
@@ -116,8 +122,8 @@ function updateConnection() {
   const pill = document.getElementById('connPill');
   pill.dataset.state = live ? 'live' : (streamConnected ? 'stale' : 'offline');
   document.getElementById('connText').textContent = snapshotFrozen ? '单帧截图模式 · 已停止接收' :
-    live ? 'RENODE · 正在接收遥测' : !streamConnected ? '网关未连接 · 自动重连中' :
-    lastLiveAt ? '遥测已暂停 · 画面保留末帧' : '网关已连接 · 等待实时帧';
+    live ? 'Renode 已连接' : !streamConnected ? '网关重连中' :
+    lastLiveAt ? '遥测暂停 · 末帧' : '网关已连接 · 等待实时帧';
   document.querySelectorAll('[data-scenario]').forEach(b => { b.disabled = !live || !!sceneRun || stoppingScene; });
   if (!live) setBuzzerAudio(0);
 }
@@ -140,8 +146,8 @@ function recordTelemetry(t) {
       addEvent('firmware', render(t[key]), t.tick);
     }
   };
-  if (!previousTelemetry) addEvent('firmware', '收到本数据段首帧；状态变化自此开始记录。', t.tick);
-  changed('distok', v => v === 1 ? '测距恢复有效（distok=1）。' : v === 0 ? '测距不可用（distok=0）；不能据此判断离座。' : `测距有效标记：${v}`);
+  if (!previousTelemetry) addEvent('firmware', '已收到本段首帧，开始记录。', t.tick);
+  changed('distok', v => v === 1 ? '测距恢复有效（distok=1）。' : v === 0 ? '无有效回波，在位计时暂停。' : `测距有效标记：${v}`);
   changed('near', v => v ? '距离过近提醒已触发。' : '距离过近提醒已解除。');
   changed('seat', v => t.distok !== 1 ? `座位标记变为 ${v}，测距有效性不足，不据此判定在座/离座。` : v ? '固件判定在座。' : '固件判定离座。');
   changed('stby', v => v ? '固件进入离座待机状态。' : '固件退出离座待机状态。');
@@ -194,9 +200,9 @@ function renderOledBase64(b64) {
     const isTop = y < 11;
     for (let x = 0; x < 128; x++) {
       const on = (bin.charCodeAt(page * 128 + x) & bit) !== 0;
-      const r = on ? (isTop ? 250 : 56)  : 4;
-      const g = on ? (isTop ? 204 : 232) : 8;
-      const b = on ? (isTop ? 21  : 255) : 16;
+      const r = on ? (isTop ? 255 : 130) : 5;
+      const g = on ? (isTop ? 196 : 234) : 15;
+      const b = on ? (isTop ? 100 : 233) : 20;
       for (let dy = 0; dy < 2; dy++) {
         for (let dx = 0; dx < 2; dx++) {
           const idx = (((y * 2 + dy) * 256) + (x * 2 + dx)) * 4;
@@ -225,16 +231,16 @@ function drawDigit7Seg(ctx, ox, oy, byteVal) {
   ctx.lineWidth = 3.0;
   for (let b = 0; b < 7; b++) {
     const on = (byteVal & (1 << b)) !== 0;
-    ctx.strokeStyle = on ? '#ff2a4b' : '#261017';
-    ctx.shadowBlur = on ? 6 : 0;
-    ctx.shadowColor = '#ff2a4b';
+    ctx.strokeStyle = on ? '#ff714f' : '#331d18';
+    ctx.shadowBlur = on ? 2 : 0;
+    ctx.shadowColor = '#ff714f';
     ctx.beginPath();
     ctx.moveTo(ox + segs[b][0][0], oy + segs[b][0][1]);
     ctx.lineTo(ox + segs[b][1][0], oy + segs[b][1][1]);
     ctx.stroke();
   }
   const dp = (byteVal & 0x80) !== 0;
-  ctx.fillStyle = dp ? '#ff2a4b' : '#261017';
+  ctx.fillStyle = dp ? '#ff714f' : '#331d18';
   ctx.shadowBlur = dp ? 5 : 0;
   ctx.beginPath();
   ctx.arc(ox + w + 4, oy + 2 * h, 2, 0, Math.PI * 2);
@@ -264,56 +270,93 @@ function pushScopeSample(t) {
   });
   if (historyPts.length > 140) historyPts.shift();
 
-  const W = 460, H = 145;
-  scopeCtx.clearRect(0, 0, W, H);
-  scopeCtx.strokeStyle = '#162033';
-  scopeCtx.lineWidth = 1;
-  for (let y = 25; y < H; y += 30) {
-    scopeCtx.beginPath(); scopeCtx.moveTo(0, y); scopeCtx.lineTo(W, y); scopeCtx.stroke();
-  }
-
-  const series = [
-    ['pwm', '#38bdf8'],
-    ['lux10', '#facc15'],
-    ['dist', '#34d399'],
-    ['temp', '#fb923c']
-  ];
-  series.forEach(([key, color]) => {
-    scopeCtx.strokeStyle = color;
-    scopeCtx.lineWidth = 1.8;
-    scopeCtx.beginPath();
-    let gap = true;
-    historyPts.forEach((pt, idx) => {
-      if (pt[key] === null) { gap = true; return; }
-      const x = (idx / 139) * W;
-      const y = H - 10 - (pt[key] / 100) * (H - 22);
-      if (gap) scopeCtx.moveTo(x, y); else scopeCtx.lineTo(x, y);
-      gap = false;
-    });
-    scopeCtx.stroke();
-  });
+  drawScope();
 }
 
-let sliderLockUntil = 0;
+const palette = getComputedStyle(document.documentElement);
+const channels = ['pwm', 'lux10', 'dist', 'temp'].map(key =>
+  [key, palette.getPropertyValue('--' + (key === 'lux10' ? 'lux' : key)).trim()]);
+
+function drawScope() {
+  const ctx = scopeCtx, canvas = ctx.canvas;
+  const W = canvas.clientWidth, H = canvas.clientHeight;
+  const density = window.devicePixelRatio || 1;
+  if (canvas.width !== Math.round(W * density) || canvas.height !== Math.round(H * density)) {
+    canvas.width = Math.round(W * density);
+    canvas.height = Math.round(H * density);
+  }
+  ctx.setTransform(density, 0, 0, density, 0, 0);
+  ctx.clearRect(0, 0, W, H);
+  const x = i => 39 + i / 139 * (W - 45);
+  const y = pct => H - 12 - pct / 100 * (H - 24);
+  ctx.lineWidth = 1;
+  ctx.strokeStyle = '#e1e8e6';
+  ctx.fillStyle = '#577175';
+  ctx.font = '12px Consolas, monospace';
+  ctx.textAlign = 'right';
+  ctx.beginPath();
+  for (let p = 0; p <= 100; p += 25) {
+    ctx.fillText(p + '%', 32, y(p) + 4);
+    ctx.moveTo(x(0), y(p)); ctx.lineTo(x(139), y(p));
+  }
+  for (let i = 0; i <= 8; i++) {
+    ctx.moveTo(x(139 * i / 8), y(0)); ctx.lineTo(x(139 * i / 8), y(100));
+  }
+  ctx.stroke();
+  for (const [key, color] of channels) {
+    ctx.strokeStyle = ctx.fillStyle = color;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    let gap = true;
+    historyPts.forEach((pt, i) => {
+      if (pt[key] === null) { gap = true; return; }
+      if (gap) ctx.moveTo(x(i), y(pt[key])); else ctx.lineTo(x(i), y(pt[key]));
+      gap = false;
+    });
+    ctx.stroke();
+    const last = historyPts.at(-1)?.[key];
+    if (last != null) {
+      ctx.beginPath(); ctx.arc(x(historyPts.length - 1), y(last), 3, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+}
+new ResizeObserver(drawScope).observe(scopeCtx.canvas);
+
+const sliders = document.querySelectorAll('input[type=range]');
+function paintSlider(input) {
+  const ratio = (input.value - input.min) / (input.max - input.min);
+  input.style.setProperty('--pos', (ratio * 100) + '%');
+}
+sliders.forEach(paintSlider);
+
+// A drag must not delay feedback on the other three channels.
+const sliderLocks = new Map();
+function syncSlider(id, value) {
+  if (Date.now() < (sliderLocks.get(id) || 0)) return;
+  const input = document.getElementById(id);
+  input.value = value;
+  paintSlider(input);
+}
+
 function updateTelemetry(t, live = false) {
   if (!t || t.tick === undefined) return;
-  document.getElementById('tickBadge').textContent = `Tick: ${t.tick} ms`;
+  document.getElementById('tickBadge').textContent = `Tick ${t.tick} ms`;
   document.getElementById('rtcDisplay').textContent = `RTC ${t.rtc || '--:--:--'}`;
 
-  const ctNames = ['名义5500K 专注光', '名义4000K 暖白光', '名义2700K 休息光'];
-  const modeStr = t.stby ? '离座待机' : (t.mode === 0 ? '前馈补光' : '手动调光');
+  const ctNames = ['专注 5500 K', '暖光 4000 K', '休息 2700 K'];
+  const modeStr = t.stby ? '离座待机' : (t.mode === 0 ? '自动补光' : '手动调光');
   document.getElementById('modeBadge').textContent = `${modeStr} · ${ctNames[t.ct || 0]}`;
 
   // RGB Lamp Glow
   const r = Math.round(45 + (t.r || 0) * 2.1);
   const g = Math.round(45 + (t.g || 0) * 2.1);
   const b = Math.round(50 + (t.b || 0) * 2.05);
-  const alpha = 0.12 + ((t.bright || 0) / 100) * 0.75;
+  const alpha = 0.04 + ((t.bright || 0) / 100) * 0.44;
   const tube = document.getElementById('lampTube');
   tube.style.background = `rgb(${r}, ${g}, ${b})`;
-  tube.style.boxShadow = `0 0 ${14 + (t.bright || 0) * 0.4}px rgba(${r}, ${g}, ${b}, ${alpha})`;
+  tube.style.boxShadow = `0 0 ${4 + (t.bright || 0) * 0.16}px rgba(${r}, ${g}, ${b}, ${alpha})`;
   document.getElementById('valBright').textContent = `${t.bright}% (目标 ${t.tlux} lx)`;
-  document.getElementById('valRgb').textContent = `R:${t.r}% G:${t.g}% B:${t.b}%`;
+  document.getElementById('valRgb').textContent = `R ${t.r}% · G ${t.g}% · B ${t.b}%`;
 
   // 7-Segment & LEDs
   renderSegHex(t.seg);
@@ -328,56 +371,58 @@ function updateTelemetry(t, live = false) {
   const fanSvg = document.getElementById('fanSvg');
   if (t.fan) {
     fanSvg.parentElement.classList.add('fan-spinning');
-    document.getElementById('valFan').textContent = '散热运行中';
+    document.getElementById('valFan').textContent = '运行';
   } else {
     fanSvg.parentElement.classList.remove('fan-spinning');
-    document.getElementById('valFan').textContent = t.tfault ? '故障保护停机' : '待机停转';
+    document.getElementById('valFan').textContent = t.tfault ? '保护停机' : '停转';
   }
 
   const buzzCard = document.getElementById('buzzCard');
   if (t.buzz > 0) {
     buzzCard.classList.add('buzz-active');
-    document.getElementById('valBuzz').textContent = `${t.buzz} Hz 鸣响`;
+    document.getElementById('valBuzz').textContent = `${t.buzz} Hz`;
   } else {
     buzzCard.classList.remove('buzz-active');
-    document.getElementById('valBuzz').textContent = t.mute ? '已手动消音' : '静音 (0 Hz)';
+    document.getElementById('valBuzz').textContent = t.mute ? '已静音' : '关闭';
   }
   if (live) setBuzzerAudio(t.buzz || 0);
 
   // Sensor Labels & Sliders
-  document.getElementById('lblLux').textContent = `${t.lux} lux`;
+  document.getElementById('lblLux').textContent = `${t.lux} lx`;
   document.getElementById('lblPot').textContent = `${t.pot}%`;
-  document.getElementById('lblDist').textContent = t.distok === 0 ? '不可用 · 无有效回波' :
+  document.getElementById('lblDist').textContent = t.distok === 0 ? '无回波' :
     t.distok === 1 ? `${t.dist} cm${t.seat ? '' : '（离座）'}` : '有效性未知';
   const validity = document.getElementById('distanceValidity');
   validity.dataset.valid = t.distok === 0 || t.distok === 1 ? String(t.distok) : 'unknown';
-  validity.textContent = t.distok === 0 ? 'distok = 0 · 距离无效，不将保留距离作为当前读数' :
-    t.distok === 1 ? 'distok = 1 · 固件报告距离有效' : 'distok：固件未提供；请使用包含有效性字段的固件';
-  document.getElementById('lblTemp').textContent = t.tfault ? '传感器故障 (ERR!)' : `${(t.temp / 10).toFixed(1)} ℃`;
+  validity.textContent = t.distok === 0 ? 'distok = 0' :
+    t.distok === 1 ? 'distok = 1' : '未收到 distok';
+  document.getElementById('lblTemp').textContent = t.tfault ? '故障' : `${(t.temp / 10).toFixed(1)} °C`;
 
-  if (Date.now() > sliderLockUntil) {
-    document.getElementById('sldLux').value = t.lux;
-    document.getElementById('sldPot').value = Math.round(t.pot / 100 * 4095);
-    if (t.distok === 1) document.getElementById('sldDist').value = Math.min(160, t.dist);
-    else if (t.distok === 0) document.getElementById('sldDist').value = 0;
-    if (!t.tfault) document.getElementById('sldTemp').value = t.temp;
-  }
+  syncSlider('sldLux', t.lux);
+  syncSlider('sldPot', Math.round(t.pot / 100 * 4095));
+  if (t.distok === 0 || t.distok === 1) syncSlider('sldDist', t.distok ? Math.min(160, t.dist) : 0);
+  if (!t.tfault) syncSlider('sldTemp', t.temp);
 
   // Posture & Pomodoro Badges
   const pBadge = document.getElementById('postureBadge');
-  if (t.distok !== 1) {
-    pBadge.textContent = t.distok === 0 ? '测距不可用 · 座位状态待确认' : '测距有效性未知';
-    pBadge.style.color = '#fcd34d';
-  } else if (t.near) {
-    pBadge.textContent = `⚠️ 低头过近 (${t.dist}cm < 30cm)`;
-    pBadge.style.color = '#fca5a5';
-  } else if (!t.seat) {
-    pBadge.textContent = `固件判定离座 · 历史距离合规 ${t.comp}%`;
-    pBadge.style.color = '#fcd34d';
-  } else {
-    pBadge.textContent = `当前距离未告警 · 距离合规 ${t.comp}%`;
-    pBadge.style.color = '#6ee7b7';
-  }
+  pBadge.dataset.warn = String(t.distok !== 1 || !!t.near || !!t.tfault);
+  pBadge.textContent = t.distok === 0 ? '测距无效 · 在位计时暂停' :
+    t.distok !== 1 ? '测距状态未知' : t.near ? '距离过近' :
+    t.tfault ? '温度探头故障' : !t.seat ? '已离座' : '在座 · 距离合规 ' + t.comp + '%';
+  document.getElementById('lblDist').dataset.error = String(t.distok !== 1);
+  document.getElementById('lblTemp').dataset.error = String(!!t.tfault);
+
+  // Use confirmed device state for the preset highlights.
+  const active = new Set([
+    'SIM LUX ' + t.lux, 'SIM DIST ' + (t.distok === 0 ? 0 : t.distok === 1 ? t.dist : ''),
+    t.tfault ? null : 'SIM TFAULT 0;SIM TEMP ' + t.temp,
+    t.mode === 0 ? 'MODE AUTO' : 'MODE MANUAL',
+    'COLOR ' + ['FOCUS','WARM','REST'][t.ct], 'SPEED ' + t.spd
+  ]);
+  document.querySelectorAll('[data-sim], [data-bt]').forEach(btn => {
+    const on = String(active.has(btn.dataset.sim || btn.dataset.bt));
+    if (btn.getAttribute('aria-pressed') !== on) btn.setAttribute('aria-pressed', on);
+  });
 
   const mm = String(Math.floor((t.rem || 0) / 60)).padStart(2, '0');
   const ss = String((t.rem || 0) % 60).padStart(2, '0');
@@ -470,6 +515,8 @@ async function sceneStep(run, title, commands, predicate, timeoutMs = 12000) {
 async function runScenario(name) {
   if (sceneRun || stoppingScene || !liveTelemetryAvailable()) return;
   const run = { label: SCENE_LABELS[name], cancelled: false };
+  const trigger = document.querySelector('[data-scenario="' + name + '"]');
+  trigger.setAttribute('aria-pressed', 'true');
   sceneRun = run;
   lockSceneControls(true);
   try {
@@ -493,19 +540,20 @@ async function runScenario(name) {
       await sceneStep(run, '注入 CRC 故障，等待故障标记与风扇停机', [['sim', 'SIM TFAULT 2']], t => t.tfault !== 0 && t.fan === 0);
       await sceneStep(run, '恢复 25.4℃ 正常温度', [['sim', 'SIM TFAULT 0'], ['sim', 'SIM TEMP 254']], t => t.tfault === 0 && t.fan === 0 && t.temp >= 250 && t.temp <= 258);
     }
-    setSceneStatus(`${run.label} · 已收到各步骤匹配遥测；可下载本次 CSV 查看原始记录。`);
+    setSceneStatus(`${run.label} · 已收到各步骤匹配遥测。`);
     addEvent('scene', `${run.label}完成：以上各步骤已收到匹配遥测。`, latestTelemetry.tick);
   } catch (error) {
     setSceneStatus(`${run.label} · ${error.message}。可用“恢复测距 55 cm”或正常温度按钮恢复输入。`);
     addEvent(run.cancelled ? 'scene' : 'error', `${run.label}：${error.message}`);
   } finally {
+    trigger.removeAttribute('aria-pressed');
     sceneRun = null;
     lockSceneControls(false);
   }
 }
 
 function runUi(action) {
-  Promise.resolve().then(action).catch(error => setSceneStatus(`操作未完成：${error.message}；详情见事件时间线。`));
+  Promise.resolve().then(action).catch(error => setSceneStatus(`操作未完成，${error.message}，详情见事件记录。`));
 }
 
 // Original controls remain available outside a running scene.
@@ -514,7 +562,7 @@ document.querySelectorAll('.hw-key').forEach(btn => {
 });
 document.querySelectorAll('[data-sim]').forEach(btn => {
   btn.addEventListener('click', () => runUi(async () => {
-    sliderLockUntil = Date.now() + 1200;
+    sliderLocks.delete(btn.closest('.sensor').querySelector('input').id);
     for (const c of btn.dataset.sim.split(';')) await postApi('/api/sim', { cmd: c.trim() });
   }));
 });
@@ -525,7 +573,8 @@ function bindSlider(id, fmtCmd) {
   const el = document.getElementById(id);
   let timer;
   el.addEventListener('input', () => {
-    sliderLockUntil = Date.now() + 1500;
+    paintSlider(el);
+    sliderLocks.set(id, Date.now() + 500);
     clearTimeout(timer);
     timer = setTimeout(() => {
       if (!sceneRun) runUi(() => postApi('/api/sim', { cmd: fmtCmd(el.value) }));
@@ -550,7 +599,7 @@ document.getElementById('btnStopScene').addEventListener('click', () => runUi(as
     await postApi('/api/demo', { action: 'stop' });
     await postApi('/api/sim', { cmd: 'SIM DIST 55' });
     await postApi('/api/bt', { cmd: 'SPEED 1' });
-    setSceneStatus('停止请求与恢复 55 cm / 1× 命令已交给网关；实际恢复结果见遥测与时间线。');
+    setSceneStatus('停止请求与恢复 55 cm / 1× 命令已交给网关，恢复结果见事件记录。');
   } finally {
     stoppingScene = false;
     lockSceneControls(!!sceneRun);
@@ -589,7 +638,7 @@ let oneshotTelCount = 0;
 const es = new EventSource('/api/events');
 es.onopen = () => {
   streamConnected = true;
-  addEvent('connection', '网关事件流已连接；等待实时固件遥测。');
+  addEvent('connection', '网关已连接，等待固件数据。');
   updateConnection();
 };
 es.onmessage = ev => {
@@ -608,8 +657,8 @@ es.onmessage = ev => {
       streamConnected = true;
       latestTelemetry = pkt.data;
       if (!wasLive) {
-        addEvent('connection', '已收到实时遥测，画面恢复更新。', pkt.data.tick);
-        if (!sceneRun) setSceneStatus('实时遥测已接入，可运行场景；每一步都等待固件回传。');
+        addEvent('connection', '已连接固件遥测流。', pkt.data.tick);
+        if (!sceneRun) setSceneStatus('运行场景时会重置专注计时，并恢复 1× 倍速。');
       }
       recordTelemetry(pkt.data);
       updateTelemetry(pkt.data, true);

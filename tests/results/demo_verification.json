@@ -19,7 +19,7 @@
   "finished": true,
   "history": true,
   "end": {
-    "tick": 81305,
+    "tick": 81103,
     "lux": 450,
     "pot": 50,
     "dist": 55,
@@ -47,7 +47,7 @@
     "tot": 1500,
     "done": 1,
     "comp": 82,
-    "seat_s": 365,
+    "seat_s": 364,
     "spd": 1,
     "page": 0,
     "rtc": "09:01:21",
