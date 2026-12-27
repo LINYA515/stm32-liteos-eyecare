@@ -89,17 +89,22 @@ The browser injects simulated inputs. Renode runs the firmware and returns the O
 
 ## Project defense
 
-[![Opening frame and proximity alert from the project presentation. Download the full MP4](docs/media/defense.png)](https://github.com/LINYA515/stm32-liteos-eyecare/raw/refs/heads/main/交付物/9分钟答辩/智能护眼学习桌面伴侣_工程定稿版_9分钟答辩.mp4)
+[![EyeCare on the dark 3D simulator. Download the nine-minute presentation](docs/media/defense.png)](https://github.com/LINYA515/stm32-liteos-eyecare/raw/refs/heads/main/交付物/9分钟答辩/智能护眼学习桌面伴侣_工程定稿版_9分钟答辩.mp4)
 
 **[Download video · 09:00 · 1080p · MP4](https://github.com/LINYA515/stm32-liteos-eyecare/raw/refs/heads/main/交付物/9分钟答辩/智能护眼学习桌面伴侣_工程定稿版_9分钟答辩.mp4)**　·　[English subtitles](交付物/9分钟答辩/EyeCare.en.srt)　·　[Chinese subtitles](交付物/9分钟答辩/答辩字幕.srt)　·　[Chinese transcript](交付物/9分钟答辩/答辩讲稿_按时间分段.md)
 
-The video has synthesized Mandarin narration and burned-in Chinese captions. Load `EyeCare.en.srt` in your player for English subtitles. Five clips labeled **前版交互实录** show an earlier dashboard build. The GIF above uses the current firmware.
+At **05:15**, the fan test asks a question that a single reading can’t answer. At 27.5 °C, should the fan be running? Watch what happens when the probe reaches that temperature first from above, then from below.
 
-| Time | Topic | Time | Topic |
+This recording follows a live Renode session on the dark 3D dashboard. The firmware drives both displays, the LEDs and the fan state. The demonstration switches to 60× for the long timers. The video includes 11 chapters, synthesized Mandarin narration, Chinese captions and the dashboard’s proximity alert. Load `EyeCare.en.srt` for English subtitles.
+
+| Time | Demonstration | Time | Demonstration |
 | --- | --- | --- | --- |
-| 00:45 | How the six tasks work together | 05:29 | Fan hysteresis |
-| 02:48 | Proximity, mute and lost echoes | 07:40 | Tracing plots to test records |
-| 03:48 | Comparing the two builds | 08:22 | Layout and board calibration |
+| 00:00 | Block the ultrasonic sensor and rotate the board | 05:15 | Compare fan states at 27.5 °C |
+| 00:40 | Change ambient light with R1 | 06:03 | Inject a CRC error and disconnect U4 |
+| 01:16 | Turn RV1 and compare RGB duty cycles | 06:33 | Run a focus session and a break at 60× |
+| 02:01 | Pause the clock and page through the OLED | 07:35 | Inspect tasks, send `PAGE 3` and export CSV |
+| 02:50 | Trigger and mute the proximity alert | 08:35 | Recheck the blocked sensor with an active sitting alert |
+| 03:46 | Compare missing echoes with a vacant seat | | |
 
 ## Tests and reproduction
 
