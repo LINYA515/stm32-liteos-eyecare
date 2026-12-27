@@ -4,8 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>EyeCare · 学习桌面伴侣仿真实验台</title>
+  <meta name="color-scheme" content="dark">
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="board.css">
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="symbols">
@@ -21,7 +23,7 @@
 
   <header class="topbar">
     <div class="wrap bar">
-      <h1><svg viewBox="0 0 66 26" aria-hidden="true"><path stroke="#087574" d="M1 22h9V4h9v18h12V4h13v18h10"/><path stroke="#d26936" d="M54 22h4V4h8"/></svg>EyeCare <span>学习桌面伴侣仿真实验台</span></h1>
+      <h1><svg viewBox="0 0 66 26" aria-hidden="true"><path stroke="#58d7c1" d="M1 22h9V4h9v18h12V4h13v18h10"/><path stroke="#efb866" d="M54 22h4V4h8"/></svg>EyeCare <span>学习桌面伴侣仿真实验台</span></h1>
       <div id="connPill" data-state="waiting"><span id="connText">连接中</span></div>
       <div class="actions">
         <button id="btnAudio" title="切换本机蜂鸣器音效" aria-pressed="false"><svg><use href="#sound"/></svg><span>音效关</span></button>
@@ -50,33 +52,53 @@
 
     <main class="cockpit-grid">
       <section class="board-panel" aria-label="固件回传的虚拟外设">
-        <div class="engraving"><h2>STM32F103ZCT6</h2><span>OpenHarmony LiteOS-M</span></div>
-        <div class="lamp">
-          <div class="lamp-readout"><span id="modeBadge">等待调光状态</span><strong id="valBright">--</strong></div>
-          <div id="lampBox"><div id="lampTube"></div></div>
-          <div class="legend"><span>TIM1 · RGB PWM</span><span id="valRgb">R --　G --　B --</span></div>
-        </div>
-        <div class="displays">
-          <div class="oled">
-            <div class="engraved">OLED <span>SSD1306 · I²C1</span></div>
-            <div class="glass"><canvas id="oledCanvas" width="256" height="128" aria-label="128 × 64 OLED 固件显存"></canvas></div>
+        <div class="board-heading">
+          <h2>STM32F103ZCT6 <small>OpenHarmony LiteOS-M</small></h2>
+          <div class="view-buttons" role="group" aria-label="实验板视图">
+            <button data-view="angle" title="恢复默认斜视" disabled>斜视</button>
+            <button data-view="top" title="正上方观察" disabled>俯视</button>
+            <button data-view="meters" aria-pressed="true">仪表</button>
           </div>
-          <div class="instruments">
-            <div class="engraved">数码管 <span>74HC595 · SPI1</span></div>
-            <div class="glass segment"><canvas id="segCanvas" width="236" height="52" aria-label="八位数码管"></canvas></div>
-            <div class="actuators">
-              <div title="L9110S · PD12 / PD13">
-                <svg id="fanSvg" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18"/><g id="fanBlades">
-                  <path id="blade" fill="currentColor" stroke="none" d="M18 19C11 8 17 4 24 6Q30 8 24 12L21 19Z"/>
-                  <use href="#blade" transform="rotate(90 20 20)"/><use href="#blade" transform="rotate(180 20 20)"/><use href="#blade" transform="rotate(270 20 20)"/>
-                  <circle cx="20" cy="20" r="3" fill="currentColor"/></g></svg>
-                <span>风扇<strong id="valFan">--</strong></span>
+        </div>
+        <div id="boardStage" hidden>
+          <canvas id="pcb" aria-label="三维实验板。可点击独立按键，拖动传感器或旋钮。下方与右侧提供同等操作。"></canvas>
+          <svg id="wires" aria-hidden="true"></svg>
+          <div id="pins"></div>
+          <div class="view-tools">
+            <button id="labels" aria-pressed="true" title="显示或隐藏器件标注">标注</button>
+            <button id="resetView" aria-label="复位视角" title="复位视角"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></svg></button>
+          </div>
+          <span id="freeze" hidden>末帧</span>
+        </div>
+        <div id="partInfo" hidden><b></b><span></span><button id="partAction" hidden></button></div>
+        <div id="instrumentView">
+          <div class="lamp">
+            <div class="lamp-readout"><span id="modeBadge">等待调光状态</span><strong id="valBright">--</strong></div>
+            <div id="lampBox"><div id="lampTube"></div></div>
+            <div class="legend"><span>TIM1 · RGB PWM</span><span id="valRgb">R --　G --　B --</span></div>
+          </div>
+          <div class="displays">
+            <div class="oled">
+              <div class="engraved">OLED <span>SSD1306 · I²C1</span></div>
+              <div class="glass"><canvas id="oledCanvas" width="256" height="128" aria-label="128 × 64 OLED 固件显存"></canvas></div>
+            </div>
+            <div class="instruments">
+              <div class="engraved">数码管 <span>74HC595 · SPI1</span></div>
+              <div class="glass segment"><canvas id="segCanvas" width="236" height="52" aria-label="八位数码管"></canvas></div>
+              <div class="actuators">
+                <div title="L9110S · PD12 / PD13">
+                  <svg id="fanSvg" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18"/><g id="fanBlades">
+                    <path id="blade" fill="currentColor" stroke="none" d="M18 19C11 8 17 4 24 6Q30 8 24 12L21 19Z"/>
+                    <use href="#blade" transform="rotate(90 20 20)"/><use href="#blade" transform="rotate(180 20 20)"/><use href="#blade" transform="rotate(270 20 20)"/>
+                    <circle cx="20" cy="20" r="3" fill="currentColor"/></g></svg>
+                  <span>风扇<strong id="valFan">--</strong></span>
+                </div>
+                <div id="buzzCard" title="TIM4 · PB8"><svg><use href="#sound"/></svg><span>蜂鸣器<strong id="valBuzz">--</strong></span></div>
               </div>
-              <div id="buzzCard" title="TIM4 · PB8"><svg><use href="#sound"/></svg><span>蜂鸣器<strong id="valBuzz">--</strong></span></div>
             </div>
           </div>
+          <div class="led-row"><span>专注进度</span><div id="ledsWrap"></div><small>PF0 – PF7</small></div>
         </div>
-        <div class="led-row"><span>专注进度</span><div id="ledsWrap"></div><small>PF0 – PF7</small></div>
         <div class="keys">
           <button class="hw-key" data-key="1" title="PE0 / EXTI0"><b>KB1</b>调光模式</button>
           <button class="hw-key" data-key="2" title="PE1 / EXTI1"><b>KB2</b>计时启停</button>
@@ -151,8 +173,9 @@
         <button id="btnCsv"><svg><use href="#download"/></svg>读取固件历史 CSV</button>
       </section>
     </main>
-    <footer>Renode 软件在环仿真　·　输入由网页注入，输出由固件回传。光照与色温为模拟值。</footer>
+    <footer>Renode 软件在环仿真　·　网页注入传感器输入，固件回传输出状态。板形为设计参考，灯色与风扇转速仅作示意。</footer>
   </div>
+  <script src="board.min.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

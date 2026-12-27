@@ -14,7 +14,7 @@
 
 ![Renode 实录。回波丢失后灯光保持稳定，目标靠近至 21 cm 后触发告警，恢复到 55 cm 后解除](docs/media/renode-demo.gif)
 
-*16 秒实录，使用仓库内的 ARM 固件。左侧显示固件输出，右侧设置模拟输入。*
+*18 秒实录，使用仓库内的 ARM 固件。左侧显示固件输出，右侧设置模拟输入。*
 
 留意左侧 OLED 的距离读数。环境光设为 **80 lx** 时，测距从 55 cm 变为无回波，亮度指令保持在 70%。恢复测距后，将目标移到 21 cm，持续约 5 秒触发提醒。回到 55 cm 后提醒解除。
 
@@ -41,8 +41,21 @@ python simulation\gateway.py
 ```
 
 1. 打开 [本地控制台](http://127.0.0.1:8765/)，等页面开始更新。也可直接双击 [启动脚本](启动虚拟硬件实验平台.bat)。
-2. 点击 **测距无回波 → 恢复**，观察 `distok` 从 1 变为 0，再回到 1。该预设使用 450 lx、正常计时。要重现上方动图，可手动将光照设为 80 lx。
+2. 点击 **测距无回波 → 恢复**，观察 `distok` 从 1 变为 0，再回到 1。该预设使用 450 lx、正常计时。要重现上方动图，设为 80 lx 后选中 US1，按“切换回波”模拟遮挡和恢复。
 3. 点击 **自动答辩演示** 连续运行八个阶段。页面可导出本次遥测和固件历史。结束后在终端按 `Ctrl+C`。
+
+### 直接操作实验板
+
+在 **斜视** 和 **俯视** 中，拖动空白处旋转，滚轮缩放。点击器件或位号查看引脚和回传值，复位视角可恢复标注。小屏上可用下方四键和传感器滑块。选择 **仪表** 放大 OLED 与数码管。浏览器没有 WebGL 2 时，页面自动切到仪表。
+
+| 操作 | 可以观察到的反馈 |
+| --- | --- |
+| 按 KB1 切到手动，左右拖动 RV1 | 旋钮指针随电位器回读值变化，D9 显示调光结果。再按 KB1 回到自动模式，拖动 R1 改变环境光照。 |
+| 按 KB2 开始计时，按 KB3 翻页 | 数码管显示倒计时，OLED 切换页面，D1–D8 显示固件输出的进度灯位。 |
+| 拖动 US1 至 21 cm，持续约 5 秒 | 过近提醒触发时可看到 BZ1 频率，开启音效可以试听。告警期间按 KB4 可切换静音。 |
+| 拖动 U4 至 29.5 °C，随后注入 CRC 故障 | M1 启动，连续三次错误后停转。选择正常温度可恢复探头。 |
+
+网页发送的是模拟输入，显示结果取自 Renode 运行的固件。OLED 读取显存，数码管按段码点亮。风扇仅回传开关，动画转速与灯光颜色仅作示意。遥测中断时保留最后一帧，停止转动和音效。
 
 <details>
 <summary>端口、计时和 CSV 字段</summary>
@@ -113,6 +126,8 @@ python tests\compare_echo.py after firmware\MDK-ARM\Objects\EyeCare_LiteOSM.axf
 
 要复测网页，先安装 Node.js、Playwright 和 Microsoft Edge，重新运行网关，在另一终端依次运行 `node tests/check_scenarios.cjs` 与 `node tests/check_demo.cjs`。
 
+用新启动的网关单独运行 `node tests/check_board.cjs`，可复测模型按键、四路拖动、故障反馈、断流和无 WebGL 运行。测试会改变仿真状态，之后请重启网关。
+
 重新绘图和生成报告需要 NumPy、Pillow、Matplotlib、python-docx、宋体和 Times New Roman。PDF 导出依赖 Microsoft Word。更新数据后要复核报告正文的数值与图表。
 
 ```powershell
@@ -124,7 +139,7 @@ python tests\build_course_report.py
 .\tests\export_pdf.ps1
 ```
 
-调整器件布局时，编辑 [board.js](tests/layout/board.js)，在 `tests/layout` 内运行 `npm install` 和 `node bundle.cjs`。回到根目录运行 `node tests/layout/capture.cjs`，再复核 [顶视图引线](tests/report/placement.py)。坐标文件中的 `x`、`z` 对应顶视图的 X、Y，单位为毫米。
+调整器件布局时，编辑 [geometry.js](tests/layout/geometry.js)，核对 [三维交互](tests/layout/live-board.js) 中的拾取范围和标注位置。在 `tests/layout` 内运行 `npm install`、`node bundle.cjs` 和 `node bundle.cjs --live`，分别准备依赖、生成离线装配图和网页脚本。回到根目录运行 `node tests/layout/capture.cjs`，再复核 [顶视图引线](tests/report/placement.py)。坐标文件中的 `x`、`z` 对应顶视图的 X、Y，单位为毫米。
 
 </details>
 

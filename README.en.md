@@ -14,7 +14,7 @@ A hand turning a page can briefly block the ultrasonic sensor. When the echo dis
 
 ![Renode recording showing a missing echo, recovery, a proximity alert at 21 cm, and a return to 55 cm](docs/media/renode-demo.gif)
 
-*16 seconds of the published ARM firmware running in Renode. The left pane shows firmware output. The right pane controls the simulated inputs.*
+*18 seconds of the published ARM firmware running in Renode. The left pane shows firmware output. The right pane controls the simulated inputs.*
 
 Watch the distance on the OLED. With ambient light set to **80 lx**, the echo disappears at 55 cm and the brightness command holds at 70%. Once the echo returns, the target moves to 21 cm. The alert appears after about five seconds and clears when the target returns to 55 cm.
 
@@ -41,8 +41,21 @@ python simulation\gateway.py
 ```
 
 1. Open the [local dashboard](http://127.0.0.1:8765/) and wait for live updates. You can also start the gateway with the [Windows launcher](启动虚拟硬件实验平台.bat).
-2. Choose **测距无回波 → 恢复** (lose and restore the echo). Watch `distok` change from 1 to 0 and back to 1. This preset runs at 450 lx and normal speed. Set the light input to 80 lx manually to match the recording.
+2. Choose **测距无回波 → 恢复** (lose and restore the echo). Watch `distok` change from 1 to 0 and back to 1. This preset runs at 450 lx and normal speed. To match the recording, set ambient light to 80 lx, select US1 and use **切换回波** to interrupt and restore the echo.
 3. Choose **自动答辩演示** (automatic demo) to run all eight stages. Export the session telemetry and firmware history from the dashboard. Press `Ctrl+C` in the terminal to stop.
+
+### Operate the board
+
+Choose **斜视** (angled) or **俯视** (top). Drag an empty area to orbit, scroll to zoom, and select a component or label to see its pins and current reading. Reset the view to restore labels. The keys and sliders also work on small screens. **仪表** enlarges both displays and opens automatically if WebGL 2 is unavailable.
+
+| Action | Firmware feedback |
+| --- | --- |
+| Press KB1 for manual mode and drag RV1 horizontally | The pointer follows the reported potentiometer percentage and D9 shows the dimming response. Press KB1 again for automatic mode and drag R1 to change ambient light. |
+| Start the timer with KB2 and turn the page with KB3 | Watch the countdown, OLED page and D1–D8 progress bits. |
+| Drag US1 to 21 cm for about five seconds | BZ1 shows the alert frequency. Enable audio to hear it and use KB4 to toggle mute during an alert. |
+| Drag U4 to 29.5 °C, then inject a CRC fault | M1 starts, then stops after three consecutive errors. Select the normal temperature preset to restore the probe. |
+
+The browser injects simulated inputs. Renode runs the firmware and returns the OLED framebuffer, segment masks and actuator states. The fan reports on/off only. Animation speed and lamp color are illustrative. When telemetry stops, the last readings remain visible and motion and audio stop.
 
 <details>
 <summary>Ports, timing and CSV fields</summary>
@@ -113,6 +126,8 @@ python tests\compare_echo.py after firmware\MDK-ARM\Objects\EyeCare_LiteOSM.axf
 
 For the browser tests, install Node.js, Playwright and Microsoft Edge. Restart the gateway, then run `node tests/check_scenarios.cjs` and `node tests/check_demo.cjs` in a second terminal.
 
+Run `node tests/check_board.cjs` against a fresh gateway to test the four keys, sensor drags, fault responses, telemetry loss and fallback without WebGL. Restart the gateway afterwards to clear the test state.
+
 To rebuild the figures and report, install NumPy, Pillow, Matplotlib, python-docx, SimSun and Times New Roman. PDF export requires Microsoft Word. Recheck numerical statements against the figures after refreshing the data.
 
 ```powershell
@@ -124,7 +139,7 @@ python tests\build_course_report.py
 .\tests\export_pdf.ps1
 ```
 
-Edit [board.js](tests/layout/board.js) to change placement. Run `npm install` and `node bundle.cjs` inside `tests/layout`, then `node tests/layout/capture.cjs` at the repository root. Check the [leader lines](tests/report/placement.py) after moving parts. The `x` and `z` coordinates correspond to X and Y in the top view, in millimeters.
+Edit [geometry.js](tests/layout/geometry.js) to change placement. Check the pick boxes and callouts in [live-board.js](tests/layout/live-board.js). Run `npm install`, `node bundle.cjs` and `node bundle.cjs --live` inside `tests/layout` to build the standalone viewer and dashboard, then `node tests/layout/capture.cjs` at the repository root. Check the [leader lines](tests/report/placement.py) after moving parts. The `x` and `z` coordinates correspond to X and Y in the top view, in millimeters.
 
 </details>
 

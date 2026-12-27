@@ -1,11 +1,12 @@
 const {chromium}=require("playwright");
 const path=require("path"),fs=require("fs");
 (async()=>{
- const browser=await chromium.launch({channel:'msedge',headless:true,args:['--disable-gpu']});
+ const browser=await chromium.launch({channel:'msedge',headless:true,args:['--enable-unsafe-swiftshader','--use-gl=angle','--use-angle=swiftshader']});
  try{
   const p=await browser.newPage({viewport:{width:1600,height:1000}});
   await p.goto('http://127.0.0.1:8765/',{waitUntil:'domcontentloaded'});
   await p.waitForSelector('#connPill[data-state="live"]');
+  await p.waitForSelector('#boardStage.annotated');
   await p.locator('#btnDemo').click();
   await p.waitForSelector('#demoBanner:not(.hidden)');
   const start=Date.now(), phases=new Set(),seen={};

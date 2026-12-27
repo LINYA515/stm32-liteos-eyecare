@@ -1,3 +1,4 @@
+const boardView = window.mountStudyBoard?.();
 const TASK_NAMES = [
   'Task_Light (1.5K)',
   'Task_Temp  (1.5K)',
@@ -124,8 +125,18 @@ function updateConnection() {
   document.getElementById('connText').textContent = snapshotFrozen ? '单帧截图模式 · 已停止接收' :
     live ? 'Renode 已连接' : !streamConnected ? '网关重连中' :
     lastLiveAt ? '遥测暂停 · 末帧' : '网关已连接 · 等待实时帧';
-  document.querySelectorAll('[data-scenario]').forEach(b => { b.disabled = !live || !!sceneRun || stoppingScene; });
-  if (!live) setBuzzerAudio(0);
+  const locked = !live || !!sceneRun || stoppingScene || serverDemoActive;
+  if (controlsLocked !== locked) {
+    controlsLocked = locked;
+    document.querySelectorAll(CONTROL_SELECTOR + ', [data-scenario]').forEach(el => { el.disabled = locked; });
+    boardView?.refresh();
+  }
+  document.getElementById('btnStopScene').disabled = stoppingScene || !(sceneRun || serverDemoActive);
+  boardView?.connected(live);
+  if (!live) {
+    setBuzzerAudio(0);
+    document.getElementById('fanSvg').parentElement.classList.remove('fan-spinning');
+  }
 }
 
 function recordTelemetry(t) {
@@ -212,6 +223,7 @@ function renderOledBase64(b64) {
     }
   }
   oledCtx.putImageData(img, 0, 0);
+  boardView?.oled(b64);
 }
 
 // Render 8-Digit 74HC595 7-Segment Display
@@ -290,8 +302,8 @@ function drawScope() {
   const x = i => 39 + i / 139 * (W - 45);
   const y = pct => H - 12 - pct / 100 * (H - 24);
   ctx.lineWidth = 1;
-  ctx.strokeStyle = '#e1e8e6';
-  ctx.fillStyle = '#577175';
+  ctx.strokeStyle = palette.getPropertyValue('--line');
+  ctx.fillStyle = palette.getPropertyValue('--mute');
   ctx.font = '12px Consolas, monospace';
   ctx.textAlign = 'right';
   ctx.beginPath();
@@ -351,10 +363,11 @@ function updateTelemetry(t, live = false) {
   const r = Math.round(45 + (t.r || 0) * 2.1);
   const g = Math.round(45 + (t.g || 0) * 2.1);
   const b = Math.round(50 + (t.b || 0) * 2.05);
-  const alpha = 0.04 + ((t.bright || 0) / 100) * 0.44;
+  const peak = Math.max(t.r,t.g,t.b);
+  const alpha = peak / 100 * 0.48;
   const tube = document.getElementById('lampTube');
   tube.style.background = `rgb(${r}, ${g}, ${b})`;
-  tube.style.boxShadow = `0 0 ${4 + (t.bright || 0) * 0.16}px rgba(${r}, ${g}, ${b}, ${alpha})`;
+  tube.style.boxShadow = `0 0 ${4 + peak * 0.16}px rgba(${r}, ${g}, ${b}, ${alpha})`;
   document.getElementById('valBright').textContent = `${t.bright}% (目标 ${t.tlux} lx)`;
   document.getElementById('valRgb').textContent = `R ${t.r}% · G ${t.g}% · B ${t.b}%`;
 
@@ -441,6 +454,7 @@ function updateTelemetry(t, live = false) {
     });
   }
 
+  boardView?.update(t);
   if (live) pushScopeSample(t);
 }
 
@@ -454,7 +468,6 @@ function appendConsole(line) {
 function updateBanner(b) {
   const box = document.getElementById('demoBanner');
   serverDemoActive = !!b?.active;
-  document.getElementById('btnStopScene').disabled = stoppingScene || (!sceneRun && !serverDemoActive);
   if (b && b.active) {
     box.classList.remove('hidden');
     document.getElementById('demoChapter').textContent = b.chapter || '答辩演示';
@@ -468,16 +481,10 @@ function updateBanner(b) {
 const SCENE_LABELS = { study: '开始专注学习', near: '过近提醒 → 恢复', noecho: '测距无回波 → 恢复', thermal: '温升 / 故障 → 恢复' };
 const CONTROL_SELECTOR = '.hw-key, [data-sim], [data-bt], input[type="range"], #btnDemo, #btnStatus, #btnCsv, #btnSendCmd, #txtCmd';
 let serverDemoActive = false;
+let controlsLocked;
 
 function setSceneStatus(message) {
   document.getElementById('scenarioStatus').textContent = message;
-}
-
-function lockSceneControls(locked) {
-  locked = locked || stoppingScene;
-  document.querySelectorAll(CONTROL_SELECTOR).forEach(el => { el.disabled = locked; });
-  document.getElementById('btnStopScene').disabled = stoppingScene || (!locked && !serverDemoActive);
-  updateConnection();
 }
 
 function checkScene(run) {
@@ -518,7 +525,7 @@ async function runScenario(name) {
   const trigger = document.querySelector('[data-scenario="' + name + '"]');
   trigger.setAttribute('aria-pressed', 'true');
   sceneRun = run;
-  lockSceneControls(true);
+  updateConnection();
   try {
     await postApi('/api/demo', { action: 'stop' });
     await sceneStep(run, '恢复演示基线', [
@@ -548,7 +555,7 @@ async function runScenario(name) {
   } finally {
     trigger.removeAttribute('aria-pressed');
     sceneRun = null;
-    lockSceneControls(false);
+    updateConnection();
   }
 }
 
@@ -558,7 +565,10 @@ function runUi(action) {
 
 // Original controls remain available outside a running scene.
 document.querySelectorAll('.hw-key').forEach(btn => {
-  btn.addEventListener('click', () => runUi(() => postApi('/api/sim', { cmd: `SIM KEY ${btn.dataset.key}` })));
+  btn.addEventListener('click', () => {
+    boardView?.press(Number(btn.dataset.key));
+    runUi(() => postApi('/api/sim', { cmd: `SIM KEY ${btn.dataset.key}` }));
+  });
 });
 document.querySelectorAll('[data-sim]').forEach(btn => {
   btn.addEventListener('click', () => runUi(async () => {
@@ -571,14 +581,16 @@ document.querySelectorAll('[data-bt]').forEach(btn => {
 });
 function bindSlider(id, fmtCmd) {
   const el = document.getElementById(id);
-  let timer;
+  let timer, lastSent = 0;
   el.addEventListener('input', () => {
     paintSlider(el);
     sliderLocks.set(id, Date.now() + 500);
     clearTimeout(timer);
     timer = setTimeout(() => {
-      if (!sceneRun) runUi(() => postApi('/api/sim', { cmd: fmtCmd(el.value) }));
-    }, 160);
+      if (el.disabled || !liveTelemetryAvailable()) return;
+      lastSent = Date.now();
+      runUi(() => postApi('/api/sim', { cmd: fmtCmd(el.value) }));
+    }, Math.max(0, 130 - (Date.now() - lastSent)));
   });
 }
 bindSlider('sldLux', v => `SIM LUX ${v}`);
@@ -594,7 +606,7 @@ document.getElementById('btnStopScene').addEventListener('click', () => runUi(as
   if (stoppingScene) return;
   stoppingScene = true;
   if (sceneRun) sceneRun.cancelled = true;
-  lockSceneControls(true);
+  updateConnection();
   try {
     await postApi('/api/demo', { action: 'stop' });
     await postApi('/api/sim', { cmd: 'SIM DIST 55' });
@@ -602,7 +614,7 @@ document.getElementById('btnStopScene').addEventListener('click', () => runUi(as
     setSceneStatus('停止请求与恢复 55 cm / 1× 命令已交给网关，恢复结果见事件记录。');
   } finally {
     stoppingScene = false;
-    lockSceneControls(!!sceneRun);
+    updateConnection();
   }
 }));
 document.getElementById('btnDemo').addEventListener('click', () => runUi(() => postApi('/api/demo', { action: 'start' })));
@@ -635,6 +647,12 @@ document.getElementById('txtCmd').addEventListener('keydown', event => { if (eve
 // Init is an undated gateway snapshot, never a newly collected sample.
 const oneshotMode = new URLSearchParams(window.location.search).get('oneshot') === '1';
 let oneshotTelCount = 0;
+function completeFrame(t) {
+  return t && Number.isFinite(t.tick) && /^[0-9A-F]{16}$/i.test(t.seg) &&
+    TELEMETRY_FIELDS.every(key => key in t);
+}
+
+updateConnection();
 const es = new EventSource('/api/events');
 es.onopen = () => {
   streamConnected = true;
@@ -647,11 +665,14 @@ es.onmessage = ev => {
     if (pkt.type === 'init') {
       streamConnected = true;
       if (pkt.oled_b64) renderOledBase64(pkt.oled_b64);
-      if (pkt.tel) updateTelemetry(pkt.tel, false);
+      if (completeFrame(pkt.tel)) updateTelemetry(pkt.tel, false);
       if (pkt.console?.length) document.getElementById('consolePre').textContent = pkt.console.join('\n');
       updateBanner(pkt.banner);
     } else if (pkt.type === 'tel') {
-      if (!pkt.data || !Number.isFinite(pkt.data.tick)) return;
+      if (!completeFrame(pkt.data)) {
+        addEvent('error', '遥测帧缺失字段或段码无效，保留上一帧。');
+        return;
+      }
       const wasLive = liveTelemetryAvailable();
       lastLiveAt = Date.now();
       streamConnected = true;

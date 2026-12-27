@@ -3,13 +3,14 @@ const {chromium} = require('playwright');
 const fs=require('node:fs'), path=require('node:path');
 const root=path.join(__dirname,'..'), out=path.join(root,'docs','figures'), evidence=path.join(__dirname,'results');
 (async () => {
- const browser=await chromium.launch({channel:'msedge',headless:true,args:['--disable-gpu']});
+ const browser=await chromium.launch({channel:'msedge',headless:true,args:['--enable-unsafe-swiftshader','--use-gl=angle','--use-angle=swiftshader']});
  try {
  const p=await browser.newPage({viewport:{width:1600,height:1000},deviceScaleFactor:1.5,acceptDownloads:true});
  const checks={errors:[],scenes:[],layout:[]};
  p.on('pageerror',e=>checks.errors.push(e.message));
  await p.goto('http://127.0.0.1:8765',{waitUntil:'domcontentloaded'});
  await p.waitForFunction(()=>document.getElementById('connPill').dataset.state==='live');
+ await p.waitForSelector('#boardStage.annotated');
  const status=p.locator('#scenarioStatus');
  async function layout(width,height){
     await p.setViewportSize({width,height});await p.waitForTimeout(350);
