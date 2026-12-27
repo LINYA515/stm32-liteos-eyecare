@@ -9,9 +9,22 @@ gcc -B C:/mingw64/bin/ -std=c99 -Wall -Wextra -Werror -Itests/stubs -IApp App/ap
 ./tests/posture_regression.exe
 ```
 
-本次实际输出：`PASS: 12 scenarios (5s/180s/600s, 60x, unknown, recovery, jitter, tick wrap, mute)`。
+原有 12 项在座、距离与按键场景均已通过。
 
 覆盖正常近距持续 5 秒、近距不随 SPEED 60 加速、离座 180 秒、60 倍演示离座 3 秒/休息 10 秒、长期无回波、近距/离座失效后重新开始连续计时、内核 tick 回绕、调度延时抖动、近距不自动解除静音、KB4 静音不清久坐记录。
+
+### 专注计时专项
+
+另用同一组桩函数推进 1 kHz 时基，按指定的毫秒数进入实际计时任务。此项检查内核节拍与倒计时的换算，不能量出晶振误差。原有 12 项之外另核对以下 6 个场景。
+
+| 场景 | 本次断言 |
+|---|---|
+| 首秒与回绕 | 在 32 位计数回绕前启动，999 ms 时剩余 1500 s，1000 ms 时剩余 1499 s。 |
+| 暂停与继续 | 保留当前秒内的 733 ms，暂停 3534 ms 后继续，再经过 267 ms 才扣减一秒。 |
+| 退出后重新启动 | 暂停时用 KB4 退出，再按 KB2 开始。上一轮的零头不带入新计时。 |
+| 常速完整周期 | 主机按不规则时间点调用任务，核对 25 分钟专注、5 分钟休息和返回空闲的边界。 |
+| 60 倍跨阶段 | 模拟 2 分钟专注和 1 分钟休息。第 2041 ms 才处理换段时，休息已剩 58 s，到第 3000 ms 回到空闲。 |
+| 切换倍率 | 60 倍运行 10 ms，再以常速运行 400 ms，恰好扣减一秒。 |
 
 ## 数据语义
 
@@ -32,13 +45,13 @@ gcc -B C:/mingw64/bin/ -std=c99 -Wall -Wextra -Werror -Itests/stubs -IApp App/ap
 
 在固件根目录执行 `python tests/check_board_registers.py`。脚本使用 GCC、工程内的 ST 器件头文件和实际驱动代码，给时钟就绪位与总线状态位预置测试条件。寄存器存放在本机内存中，运行时不连接开发板。测试用临时文件自动清理。
 
-[本次主机测试输出](host_checks.txt) 含 12 个应用场景和另一组 12 个底层用例。二者与 Renode 整机测试分开统计。
+[本次主机测试输出](host_checks.txt) 含原有 12 个应用场景、6 个计时专项场景和 12 个底层用例。三组主机结果与 Renode 整机测试分开统计。
 
 - 4 种启动条件覆盖外部晶振与 PLL 正常、内部时钟经 PLL 倍频、PLL 未就绪、PLL 就绪但时钟没有切换。程序按当前时钟更新内核、定时器、USART1、USART3、UART4 和 I²C1 的配置。Keil 工程晶振项为 8 MHz。正常情况下 AHB 为 72 MHz，APB1 为 36 MHz，APB2 为 72 MHz。时钟树依据 [ST RM0008 的 RCC 章节](https://www.st.com/resource/en/reference_manual/rm0008-stm32f101xx-stm32f102xx-stm32f103xx-stm32f105xx-and-stm32f107xx-advanced-arm-based-32-bit-mcus-stmicroelectronics.pdf#page=93)。
 - 3 个 I²C 条件覆盖末字节超时、写入完成、读取超时恢复 ACK。SSD1306 改为页寻址，对应现有的逐页刷新。启动读取 EEPROM 在调度前完成。运行时，界面刷新和参数跨页写入共用独立的 I²C1 互斥锁。写入前在状态锁内取得快照，释放状态锁后再操作总线。实际并发传输仍需上板观察。
 - 5 个温度用例覆盖全零帧、CRC 正确但温度越界、CRC 错误、−55 ℃ 和 +125 ℃ 两端有效读数。新增的越界检查使用 [DS18B20 数据手册规定的温度范围](https://www.analog.com/media/en/technical-documentation/data-sheets/ds18b20.pdf)。出错时不写入新温度。连续三次失败才进入既有的故障停止逻辑。
 
-Keil MDK5 使用 Arm Compiler 6.16 [全量重编译](../MDK-ARM/build.log)，结果为 0 个错误和 0 个警告。[链接映射](../MDK-ARM/Listings/EyeCare_LiteOSM.map) 对应 Code 27,456 B、RO-data 2,316 B、RW-data 104 B、ZI-data 36,040 B。包含 RW 初值的 ROM 为 29,876 B，运行内存为 36,144 B。已生成 AXF 和 HEX，摘要见测试输出。
+Keil MDK5 使用 Arm Compiler 6.16 [全量重编译](../MDK-ARM/build.log)，结果为 0 个错误和 0 个警告。[链接映射](../MDK-ARM/Listings/EyeCare_LiteOSM.map) 对应 Code 28,872 B、RO-data 2,452 B、RW-data 112 B、ZI-data 36,064 B。包含 RW 初值的 ROM 为 31,436 B，运行内存为 36,176 B。已生成 AXF 和 HEX，AXF 摘要见[应用回归记录](../../tests/results/sil_verification_summary.json)。
 
 ## 实物核对项
 

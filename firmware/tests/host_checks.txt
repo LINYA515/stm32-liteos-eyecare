@@ -1,4 +1,5 @@
 PASS: 12 scenarios (5s/180s/600s, 60x, unknown, recovery, jitter, tick wrap, mute)
+PASS Pomodoro: first second across tick wrap, pause/resume, reset, 25+5 min jitter, 2+1 min at 60x, speed switch
 clock=72000000 PSC=71 BRR=625/313 CCR=32798 TRISE=11 OK
 clock=64000000 PSC=63 BRR=556/278 CCR=32795 TRISE=10 OK
 clock=8000000 PSC=7 BRR=69/35 CCR=20 TRISE=5 OK

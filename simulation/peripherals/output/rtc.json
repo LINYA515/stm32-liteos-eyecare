@@ -1,0 +1,287 @@
+{
+  "axf_sha256": "fea0bfec27ed2303839938bf828365c431633f010fb30051bfd60388371159c2",
+  "platform": "Renode F1 RTC virtual counter, not oscillator measurements",
+  "usart3_command": "TIME 23:59:58",
+  "virtual_seconds_after_command": 4.2,
+  "cases": [
+    {
+      "mode": "lse",
+      "input_hz": 32768,
+      "prescaler": 32767,
+      "cnt_before": 32403,
+      "cnt_after": 86402,
+      "cnt_writes": 2,
+      "rtcsrc": 1,
+      "response": "OK RTC_SET",
+      "time_sequence": [
+        "23:59:58",
+        "23:59:59",
+        "00:00:00",
+        "00:00:01"
+      ],
+      "telemetry": [
+        {
+          "tick": 471,
+          "rtcsrc": 0,
+          "rtc": "09:00:00"
+        },
+        {
+          "tick": 973,
+          "rtcsrc": 0,
+          "rtc": "09:00:00"
+        },
+        {
+          "tick": 1474,
+          "rtcsrc": 1,
+          "rtc": "09:00:01"
+        },
+        {
+          "tick": 1976,
+          "rtcsrc": 1,
+          "rtc": "09:00:01"
+        },
+        {
+          "tick": 2478,
+          "rtcsrc": 1,
+          "rtc": "09:00:02"
+        },
+        {
+          "tick": 2980,
+          "rtcsrc": 1,
+          "rtc": "09:00:02"
+        },
+        {
+          "tick": 3481,
+          "rtcsrc": 1,
+          "rtc": "09:00:03"
+        },
+        {
+          "tick": 3983,
+          "rtcsrc": 1,
+          "rtc": "23:59:58"
+        },
+        {
+          "tick": 4485,
+          "rtcsrc": 1,
+          "rtc": "23:59:58"
+        },
+        {
+          "tick": 4986,
+          "rtcsrc": 1,
+          "rtc": "23:59:59"
+        },
+        {
+          "tick": 5488,
+          "rtcsrc": 1,
+          "rtc": "23:59:59"
+        },
+        {
+          "tick": 5989,
+          "rtcsrc": 1,
+          "rtc": "00:00:00"
+        },
+        {
+          "tick": 6491,
+          "rtcsrc": 1,
+          "rtc": "00:00:00"
+        },
+        {
+          "tick": 6992,
+          "rtcsrc": 1,
+          "rtc": "00:00:01"
+        },
+        {
+          "tick": 7493,
+          "rtcsrc": 1,
+          "rtc": "00:00:01"
+        }
+      ]
+    },
+    {
+      "mode": "lsi",
+      "input_hz": 40000,
+      "prescaler": 39999,
+      "cnt_before": 32403,
+      "cnt_after": 86402,
+      "cnt_writes": 2,
+      "rtcsrc": 2,
+      "response": "OK RTC_SET",
+      "time_sequence": [
+        "23:59:58",
+        "23:59:59",
+        "00:00:00",
+        "00:00:01"
+      ],
+      "telemetry": [
+        {
+          "tick": 2971,
+          "rtcsrc": 0,
+          "rtc": "09:00:00"
+        },
+        {
+          "tick": 3473,
+          "rtcsrc": 0,
+          "rtc": "09:00:00"
+        },
+        {
+          "tick": 3974,
+          "rtcsrc": 2,
+          "rtc": "09:00:01"
+        },
+        {
+          "tick": 4476,
+          "rtcsrc": 2,
+          "rtc": "09:00:01"
+        },
+        {
+          "tick": 4978,
+          "rtcsrc": 2,
+          "rtc": "09:00:02"
+        },
+        {
+          "tick": 5480,
+          "rtcsrc": 2,
+          "rtc": "09:00:02"
+        },
+        {
+          "tick": 5981,
+          "rtcsrc": 2,
+          "rtc": "09:00:03"
+        },
+        {
+          "tick": 6483,
+          "rtcsrc": 2,
+          "rtc": "23:59:58"
+        },
+        {
+          "tick": 6985,
+          "rtcsrc": 2,
+          "rtc": "23:59:58"
+        },
+        {
+          "tick": 7486,
+          "rtcsrc": 2,
+          "rtc": "23:59:59"
+        },
+        {
+          "tick": 7988,
+          "rtcsrc": 2,
+          "rtc": "23:59:59"
+        },
+        {
+          "tick": 8489,
+          "rtcsrc": 2,
+          "rtc": "00:00:00"
+        },
+        {
+          "tick": 8991,
+          "rtcsrc": 2,
+          "rtc": "00:00:00"
+        },
+        {
+          "tick": 9492,
+          "rtcsrc": 2,
+          "rtc": "00:00:01"
+        },
+        {
+          "tick": 9993,
+          "rtcsrc": 2,
+          "rtc": "00:00:01"
+        }
+      ]
+    },
+    {
+      "mode": "frozen",
+      "input_hz": 0,
+      "prescaler": 32767,
+      "cnt_before": 32400,
+      "cnt_after": 86398,
+      "cnt_writes": 2,
+      "rtcsrc": 0,
+      "response": "OK RTC_SET",
+      "time_sequence": [
+        "23:59:58",
+        "23:59:59",
+        "00:00:00",
+        "00:00:01"
+      ],
+      "telemetry": [
+        {
+          "tick": 471,
+          "rtcsrc": 0,
+          "rtc": "09:00:00"
+        },
+        {
+          "tick": 973,
+          "rtcsrc": 0,
+          "rtc": "09:00:00"
+        },
+        {
+          "tick": 1474,
+          "rtcsrc": 0,
+          "rtc": "09:00:01"
+        },
+        {
+          "tick": 1976,
+          "rtcsrc": 0,
+          "rtc": "09:00:01"
+        },
+        {
+          "tick": 2478,
+          "rtcsrc": 0,
+          "rtc": "09:00:02"
+        },
+        {
+          "tick": 2980,
+          "rtcsrc": 0,
+          "rtc": "09:00:02"
+        },
+        {
+          "tick": 3481,
+          "rtcsrc": 0,
+          "rtc": "09:00:03"
+        },
+        {
+          "tick": 3983,
+          "rtcsrc": 0,
+          "rtc": "23:59:58"
+        },
+        {
+          "tick": 4485,
+          "rtcsrc": 0,
+          "rtc": "23:59:58"
+        },
+        {
+          "tick": 4987,
+          "rtcsrc": 0,
+          "rtc": "23:59:59"
+        },
+        {
+          "tick": 5488,
+          "rtcsrc": 0,
+          "rtc": "23:59:59"
+        },
+        {
+          "tick": 5990,
+          "rtcsrc": 0,
+          "rtc": "00:00:00"
+        },
+        {
+          "tick": 6492,
+          "rtcsrc": 0,
+          "rtc": "00:00:00"
+        },
+        {
+          "tick": 6994,
+          "rtcsrc": 0,
+          "rtc": "00:00:01"
+        },
+        {
+          "tick": 7495,
+          "rtcsrc": 0,
+          "rtc": "00:00:01"
+        }
+      ]
+    }
+  ]
+}

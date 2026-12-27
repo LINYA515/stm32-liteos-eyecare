@@ -2,15 +2,68 @@
 #include "app_state.h"
 #include "bsp_gpio_exti.h"
 
+/* Both the key task and the serial command handler hold the state mutex.
+ * The kernel tick is 1 ms. Unsigned subtraction also works over tick rollover. */
+static uint32_t last_tick;
+static uint32_t fraction_ms;
+
+void AppPomo_ResetLocked(uint8_t start)
+{
+    last_tick = osKernelGetTickCount();
+    fraction_ms = 0U;
+    g_state.pomo_state = start ? POMO_FOCUS : POMO_IDLE;
+    g_state.pomo_prev_active_state = POMO_FOCUS;
+    g_state.pomo_total_sec = (uint16_t)(g_state.focus_cfg_min * 60U);
+    g_state.pomo_rem_sec = g_state.pomo_total_sec;
+    if (start) { g_state.color_temp = CT_FOCUS_5500K; }
+}
+
+uint8_t AppPomo_AdvanceLocked(void)
+{
+    uint32_t now = osKernelGetTickCount();
+    uint32_t elapsed = now - last_tick;
+    uint32_t seconds;
+    uint8_t changed = 0U;
+    last_tick = now;
+
+    /* Pausing freezes the fractional second. Resume rebases the tick above. */
+    if (g_state.pomo_state != POMO_FOCUS && g_state.pomo_state != POMO_BREAK) {
+        return 0U;
+    }
+    fraction_ms += elapsed * g_state.demo_speed;
+    seconds = fraction_ms / 1000U;
+    fraction_ms %= 1000U;
+
+    /* Delayed service at 60x can cross a phase boundary by several seconds. */
+    while (seconds >= g_state.pomo_rem_sec) {
+        seconds -= g_state.pomo_rem_sec;
+        if (g_state.pomo_state == POMO_BREAK) {
+            AppPomo_ResetLocked(0U);
+            g_state.color_temp = CT_FOCUS_5500K;
+            AppUI_RequestSound(SOUND_CLICK);
+            return 1U;
+        }
+        g_state.pomodoros_done++;
+        g_state.pomo_state = POMO_BREAK;
+        g_state.pomo_prev_active_state = POMO_BREAK;
+        g_state.pomo_total_sec = (uint16_t)(g_state.break_cfg_min * 60U);
+        g_state.pomo_rem_sec = g_state.pomo_total_sec;
+        g_state.color_temp = CT_REST_2700K;
+        AppUI_RequestSound(SOUND_VICTORY);
+        changed = 1U;
+    }
+    g_state.pomo_rem_sec = (uint16_t)(g_state.pomo_rem_sec - seconds);
+    return changed;
+}
+
 /*
  * Member C: Task_Pomodoro
- * 4-Button EXTI event dispatcher, kernel-delay Pomodoro (1x / 60x) & history logger.
+ * 4-Button EXTI event dispatcher, elapsed-tick Pomodoro (1x / 60x) & history logger.
  * RTC supplies wall-clock labels; it does not drive this countdown.
  */
 void Task_Pomodoro(void *arg)
 {
-    uint16_t tick_ms = 0U;
-    uint16_t log_ms  = 0U;
+    uint32_t logged_at = osKernelGetTickCount();
     (void)arg;
 
     AppState_LogHistory(); /* Initial boot snapshot */
@@ -23,17 +76,14 @@ void Task_Pomodoro(void *arg)
 
         while ((key = BSP_Key_PopEvent()) != 0U) {
             AppState_Lock();
+            need_log |= AppPomo_AdvanceLocked();
             if (key == KEY_ID_MODE) {
                 g_state.light_mode = (g_state.light_mode == LIGHT_MODE_AUTO) ? LIGHT_MODE_MANUAL : LIGHT_MODE_AUTO;
                 need_save = 1U;
                 AppUI_RequestSound(SOUND_CLICK);
             } else if (key == KEY_ID_POMO) {
                 if (g_state.pomo_state == POMO_IDLE) {
-                    g_state.pomo_state = POMO_FOCUS;
-                    g_state.pomo_prev_active_state = POMO_FOCUS;
-                    g_state.pomo_total_sec = (uint16_t)(g_state.focus_cfg_min * 60U);
-                    g_state.pomo_rem_sec   = g_state.pomo_total_sec;
-                    g_state.color_temp     = CT_FOCUS_5500K;
+                    AppPomo_ResetLocked(1U);
                     need_log = 1U;
                 } else if ((g_state.pomo_state == POMO_FOCUS) || (g_state.pomo_state == POMO_BREAK)) {
                     g_state.pomo_prev_active_state = g_state.pomo_state;
@@ -49,9 +99,7 @@ void Task_Pomodoro(void *arg)
                 if (g_state.near_eye_alarm || g_state.sedentary_alarm || g_state.temp_fault) {
                     g_state.alarm_muted = (uint8_t)!g_state.alarm_muted;
                 } else if (g_state.pomo_state == POMO_PAUSED) {
-                    g_state.pomo_state = POMO_IDLE;
-                    g_state.pomo_total_sec = (uint16_t)(g_state.focus_cfg_min * 60U);
-                    g_state.pomo_rem_sec   = g_state.pomo_total_sec;
+                    AppPomo_ResetLocked(0U);
                 } else {
                     g_state.color_temp = (uint8_t)((g_state.color_temp + 1U) % 3U);
                     need_save = 1U;
@@ -65,52 +113,12 @@ void Task_Pomodoro(void *arg)
             AppState_SaveConfigEEPROM();
         }
 
-        /* Advance Pomodoro countdown smoothly */
-        tick_ms = (uint16_t)(tick_ms + 50U);
-        log_ms  = (uint16_t)(log_ms + 50U);
-
         AppState_Lock();
-        if ((g_state.pomo_state == POMO_FOCUS) || (g_state.pomo_state == POMO_BREAK)) {
-            uint16_t dec_sec = 0U;
-            if (g_state.demo_speed >= 60U) {
-                dec_sec = 3U; /* 3s per 50ms = 60s per real second */
-                tick_ms = 0U;
-            } else if (tick_ms >= 1000U) {
-                dec_sec = 1U;
-                tick_ms = 0U;
-            }
-
-            if (dec_sec > 0U) {
-                if (g_state.pomo_rem_sec > dec_sec) {
-                    g_state.pomo_rem_sec = (uint16_t)(g_state.pomo_rem_sec - dec_sec);
-                } else {
-                    /* Phase completed */
-                    if (g_state.pomo_state == POMO_FOCUS) {
-                        g_state.pomodoros_done++;
-                        g_state.pomo_state = POMO_BREAK;
-                        g_state.pomo_prev_active_state = POMO_BREAK;
-                        g_state.pomo_total_sec = (uint16_t)(g_state.break_cfg_min * 60U);
-                        g_state.pomo_rem_sec   = g_state.pomo_total_sec;
-                        g_state.color_temp     = CT_REST_2700K;
-                        AppUI_RequestSound(SOUND_VICTORY);
-                        need_log = 1U;
-                    } else {
-                        g_state.pomo_state = POMO_IDLE;
-                        g_state.pomo_total_sec = (uint16_t)(g_state.focus_cfg_min * 60U);
-                        g_state.pomo_rem_sec   = g_state.pomo_total_sec;
-                        g_state.color_temp     = CT_FOCUS_5500K;
-                        AppUI_RequestSound(SOUND_CLICK);
-                        need_log = 1U;
-                    }
-                }
-            }
-        } else if (tick_ms >= 1000U) {
-            tick_ms = 0U;
-        }
+        need_log |= AppPomo_AdvanceLocked();
         AppState_Unlock();
 
-        if (log_ms >= 10000U) {
-            log_ms = 0U;
+        if (osKernelGetTickCount() - logged_at >= 10000U) {
+            logged_at += 10000U;
             need_log = 1U;
         }
         if (need_log) {

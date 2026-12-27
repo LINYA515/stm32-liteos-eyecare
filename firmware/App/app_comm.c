@@ -123,12 +123,10 @@ static void HandleControlCommand(uint8_t reply_port, const char *cmd)
     } else if (StrStartsWith(cmd, "POMO START")) {
         AppState_Lock();
         if (g_state.pomo_state == POMO_PAUSED) {
+            (void)AppPomo_AdvanceLocked();
             g_state.pomo_state = g_state.pomo_prev_active_state;
         } else {
-            g_state.pomo_state = POMO_FOCUS;
-            g_state.pomo_prev_active_state = POMO_FOCUS;
-            g_state.pomo_total_sec = (uint16_t)(g_state.focus_cfg_min * 60U);
-            g_state.pomo_rem_sec   = g_state.pomo_total_sec;
+            AppPomo_ResetLocked(1U);
         }
         AppState_Unlock();
         AppUI_RequestSound(SOUND_CLICK);
@@ -136,17 +134,17 @@ static void HandleControlCommand(uint8_t reply_port, const char *cmd)
         BSP_UART_SendStr(reply_port, "OK POMO=START\r\n");
     } else if (StrStartsWith(cmd, "POMO PAUSE")) {
         AppState_Lock();
+        uint8_t changed = AppPomo_AdvanceLocked();
         if ((g_state.pomo_state == POMO_FOCUS) || (g_state.pomo_state == POMO_BREAK)) {
             g_state.pomo_prev_active_state = g_state.pomo_state;
             g_state.pomo_state = POMO_PAUSED;
         }
         AppState_Unlock();
+        if (changed) { AppState_LogHistory(); }
         BSP_UART_SendStr(reply_port, "OK POMO=PAUSE\r\n");
     } else if (StrStartsWith(cmd, "POMO RESET")) {
         AppState_Lock();
-        g_state.pomo_state = POMO_IDLE;
-        g_state.pomo_total_sec = (uint16_t)(g_state.focus_cfg_min * 60U);
-        g_state.pomo_rem_sec   = g_state.pomo_total_sec;
+        AppPomo_ResetLocked(0U);
         AppState_Unlock();
         BSP_UART_SendStr(reply_port, "OK POMO=RESET\r\n");
     } else if (StrStartsWith(cmd, "POMO SET ")) {
@@ -170,8 +168,10 @@ static void HandleControlCommand(uint8_t reply_port, const char *cmd)
     } else if (StrStartsWith(cmd, "SPEED ")) {
         int32_t sp = ParseInt(cmd + 6, 0);
         AppState_Lock();
+        uint8_t changed = AppPomo_AdvanceLocked();
         g_state.demo_speed = (sp >= 60) ? 60U : 1U;
         AppState_Unlock();
+        if (changed) { AppState_LogHistory(); }
         BSP_UART_SendStr(reply_port, (sp >= 60) ? "OK SPEED=60X\r\n" : "OK SPEED=1X\r\n");
     } else if (StrStartsWith(cmd, "PAGE ")) {
         int32_t pg = ParseInt(cmd + 5, 0);

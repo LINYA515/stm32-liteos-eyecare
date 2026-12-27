@@ -194,7 +194,7 @@ static void UpdateSegAndLEDs(const AppState_t *s, const char hms[9], uint8_t fla
     uint8_t led_mask = 0U;
 
     if (s->temp_fault) {
-        BSP_Seg_SetText("Err-tEMP");
+        BSP_Seg_SetText("Err-t   ");
     } else if (s->near_eye_alarm) {
         uint16_t d = (s->dist_cm > 99U) ? 99U : s->dist_cm;
         seg_txt[0] = 'n'; seg_txt[1] = 'E'; seg_txt[2] = 'A'; seg_txt[3] = 'r';

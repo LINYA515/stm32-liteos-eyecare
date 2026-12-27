@@ -111,6 +111,10 @@ void AppState_LogHistory(void);
 uint16_t AppState_GetHistoryCount(void);
 uint8_t  AppState_GetHistoryItem(uint16_t idx, HistoryRecord_t *out_rec);
 
+/* Caller must hold the state mutex. */
+void AppPomo_ResetLocked(uint8_t start);
+uint8_t AppPomo_AdvanceLocked(void);
+
 void AppUI_RequestSound(uint8_t sound_id);
 const char *AppState_PomoName(uint8_t st);
 const char *AppState_ColorName(uint8_t ct);

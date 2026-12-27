@@ -20,7 +20,7 @@
 
 ### 同一次遮挡，两版固件的反应
 
-为了复现误判，另一次对照试验把环境光设为 **180 lx**，将长计时加速到 **60 倍**，原版和当前版的无回波时长分别为 **5.331 秒** 和 **5.380 秒**。
+另一次对照试验将环境光设为 **180 lx**，长计时设为 **60 倍**。两版固件各注入一次无回波，按失效与恢复的节拍差计算，两次均持续 **5.331 秒**。
 
 | 观察项 | [原版固件](tests/results/echo_before.json) | [当前固件](tests/results/echo_after.json) |
 | --- | --- | --- |
@@ -90,36 +90,39 @@ python simulation\gateway.py
 
 ## 答辩视频
 
-[![智能护眼学习桌面伴侣的暗色三维仿真答辩，点击下载可视化答辩 MP4](docs/media/defense.png)](https://github.com/LINYA515/stm32-liteos-eyecare/raw/refs/heads/main/交付物/可视化答辩/智能护眼学习桌面伴侣_可视化答辩_9分10秒.mp4)
+[![智能护眼学习桌面伴侣的暗色三维仿真答辩，点击下载可视化答辩 MP4](docs/media/defense.png)](https://github.com/LINYA515/stm32-liteos-eyecare/raw/refs/heads/main/交付物/可视化答辩/智能护眼学习桌面伴侣_可视化答辩_9分54秒.mp4)
 
-**[下载完整视频 · 09:10 · 1080p · MP4](https://github.com/LINYA515/stm32-liteos-eyecare/raw/refs/heads/main/交付物/可视化答辩/智能护眼学习桌面伴侣_可视化答辩_9分10秒.mp4)**　·　[中文字幕](交付物/可视化答辩/答辩字幕.srt)　·　[English subtitles](交付物/可视化答辩/EyeCare.en.srt)　·　[分段讲稿](交付物/可视化答辩/答辩讲稿_按时间分段.md)
+**[下载完整视频 · 09:54 · 1080p · MP4](https://github.com/LINYA515/stm32-liteos-eyecare/raw/refs/heads/main/交付物/可视化答辩/智能护眼学习桌面伴侣_可视化答辩_9分54秒.mp4)**　·　[中文字幕](交付物/可视化答辩/答辩字幕.srt)　·　[English subtitles](交付物/可视化答辩/EyeCare.en.srt)　·　[分段讲稿](交付物/可视化答辩/答辩讲稿_按时间分段.md)
 
-在 **07:16**，距离保持在 21 cm，按 KB4 后蜂鸣器停止，过近标志仍为 1。进入离座演示后，先让探头失去回波，再提供有效的 155 cm 远距信号。两种情况下，灯光和在座累计有不同的变化。
+在 **07:20**，距离保持在 21 cm，按 KB4 后蜂鸣器停止，过近标志仍为 1。进入离座演示后，先让探头失去回波，再提供有效的 155 cm 远距信号。两种情况下，灯光和在座累计有不同的变化。
 
 | 时间 | 章节 | 操作与反馈 |
 | --- | --- | --- |
 | 00:00 | 系统与场景 | 切换俯视和斜视，定位按键、显示器与传感器 |
-| 00:41 | 自动与手动调光 | KB1 切换模式，拖动 RV1，观察 50% → 80% → 34% |
-| 01:39 | 专注计时 | KB2 暂停和续计，KB3 翻页，暂停时按 KB4 退出 |
-| 02:35 | 温控 | 从两个方向回到 27.5 ℃，对照风扇状态，再注入 CRC 故障 |
-| 03:31 | 热敏限亮 | 原码两次回到 1350，占空比分别为 70% 和 40% |
-| 04:29 | DAC 监测 | 分别在 40% 和 70% 时读取 1638、2867 |
-| 05:16 | CAN 回环 | 比较 `0x321` 的四字节载荷和 `can=1` |
-| 06:15 | 故障与近距提醒 | 核对 10% 故障上限，保持 21 cm 测试红通道限幅和 KB4 静音 |
-| 07:26 | 离座待机 | 比较无回波与 155 cm。离座满 3 分钟待机，满 10 分钟清零 |
-| 08:27 | 结果复核 | 恢复 55 cm，核对三档输出和本次串口记录 |
+| 00:37 | 自动与手动调光 | KB1 切换模式，拖动 RV1，观察 50% → 80% → 34% |
+| 01:42 | 专注计时 | KB2 暂停、续计，KB3 翻页。演示完整的专注与休息周期 |
+| 03:11 | 温控 | 从两个方向回到 27.5 ℃，风扇转动时注入校验错误，再恢复 |
+| 04:04 | 热敏限亮 | 原码两次回到 1350，占空比分别为 70% 和 40% |
+| 04:56 | DAC 监测 | 分别在 40% 和 70% 时读取 1638、2867 |
+| 05:31 | CAN 回环 | 比较 `0x321` 的四字节载荷和 `can=1` |
+| 06:09 | 距离与保护 | 比较短时俯身、30 cm 和 29 cm。观察红光限幅及静音 |
+| 07:31 | 久坐与离座 | 无回波时冻结累计，久坐触发提醒，离座 3 分钟待机、10 分钟清零，导出历史 |
+| 08:55 | 独立复核 | 三档 DAC、RTC 跨午夜和停钟回退、ADC 与 DMA 循环搬运、560 lx 参数读回 |
 
-视频含 10 个章节、普通话合成旁白与中文字幕。录制界面将固件显存、段码和遥测放大显示。离座演示对长计时使用 60 倍速，近距提醒按原时基运行。片中 [7 次串口回读](docs/答辩演讲稿与演示脚本.md) 与独立的 [6 步网页测试](tests/results/ntc_web.json)、[10 步固件试验](tests/results/guard.json) 分别记录。DAC 为寄存器读数，CAN 为静默片内回环。PA4 电压和外部总线仍待实测。
+视频含 10 个章节、普通话合成旁白与中文字幕。录制界面将固件显存、段码和遥测放大显示。专注、久坐与离座演示对长计时使用 60 倍速，近距提醒按原时基运行。片中 [7 次串口回读](docs/答辩演讲稿与演示脚本.md) 与独立的 [6 步网页测试](tests/results/ntc_web.json)、[10 步固件试验](tests/results/guard.json) 分别记录。DAC 为寄存器读数，CAN 为静默片内回环。PA4 电压和外部总线仍待实测。
 
 ## 测试与复现
 
 | 验证方式 | 已记录的结果 | 证据 |
 | --- | --- | --- |
 | Keil MDK5 构建 | 0 错误、0 警告 | [构建日志](firmware/MDK-ARM/build.log) · [内存映射](firmware/MDK-ARM/Listings/EyeCare_LiteOSM.map) |
-| UART4 注入 | 14 项通过，共 3,946 帧遥测 | [回归摘要](tests/results/sil_verification_summary.json) · [时序数据](tests/results/telemetry_trace.json) |
+| UART4 注入 | 14 项通过，共 3,964 帧遥测 | [回归摘要](tests/results/sil_verification_summary.json) · [时序数据](tests/results/telemetry_trace.json) |
 | 灯板保护与诊断 | 10 组串口测试和 6 步网页操作，核对热敏限亮、DAC 码及 CAN 回环 | [串口诊断](tests/results/guard.json) · [网页记录](tests/results/ntc_web.json) |
 | 独立引脚模型 | 10 项通过，69 次触发中捕获 63 对边沿，另有 6 次预设无回波 | [模型说明](simulation/model/README.md) · [结果](simulation/model/output/summary.json) · [回波](simulation/model/output/echo.csv) |
 | 网页联调 | 4 个单场景、8 个自动演示阶段 | [场景记录](tests/results/web_verification.json) · [自动演示](tests/results/demo_verification.json) |
+| 时钟与总线 | RTC 三组试验和总线十项检查通过 | [复现方法](simulation/peripherals/README.md) · [时钟](simulation/peripherals/output/rtc.json) · [总线](simulation/peripherals/output/bus.json) |
+
+**课程自评**　GPIO、基本定时、PWM、输入捕捉、外部中断、UART、SPI、IIC、RTC、DMA、ADC、DAC 各计一次。按本课程口径，STM32 上运行的 OpenHarmony LiteOS-M 计华为基座 5 分，合计 **17/20**。CAN 等诊断功能不另计分。板上资源按 A 类 4 项、B 类 5 项、C 类 2 项自评 **20/20**。其中 PA2 光敏电阻调节补光，PG11 的 [DS18B20 温度传感器](firmware/BSP/bsp_ds18b20.c)控制风扇，PC1 的 NTC 热敏电阻负责灯板限亮。三项各计 2 分，实际装配和信号仍需上板核对。
 
 <details>
 <summary>编译固件、复跑测试和更新报告</summary>
@@ -130,6 +133,8 @@ python simulation\gateway.py
 
 ```powershell
 python simulation\model\check_model.py
+python simulation\peripherals\check_rtc.py
+python simulation\peripherals\check_bus.py
 python tests\verify_all.py
 python tests\check_guard.py
 python tests\compare_echo.py before tests\baseline\original.axf

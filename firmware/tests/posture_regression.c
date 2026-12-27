@@ -59,8 +59,9 @@ void AppState_SaveConfigEEPROM(void) {}
 void AppUI_RequestSound(uint8_t sound) { (void)sound; sounds++; }
 uint8_t BSP_Key_PopEvent(void)
 {
-    if (key_pending) { key_pending = 0U; return KEY_ID_MUTE; }
-    return 0U;
+    uint8_t key = key_pending;
+    key_pending = 0U;
+    return key;
 }
 static void run(uint8_t sc, uint8_t speed, uint32_t ms, uint32_t initial_tick, uint8_t lag)
 {
@@ -77,6 +78,84 @@ static void run(uint8_t sc, uint8_t speed, uint32_t ms, uint32_t initial_tick, u
     saved_seat = UINT32_MAX;
     if (!setjmp(stop_task)) { Task_Posture(NULL); }
 }
+/* Run exactly one scan of the real key task at an imposed kernel tick. */
+static void scan(uint32_t at, uint8_t key)
+{
+    tick = at;
+    key_pending = key;
+    if (!setjmp(stop_task)) { Task_Pomodoro(NULL); }
+}
+
+static void timer_regression(void)
+{
+    const uint32_t base = UINT32_MAX - 800U;
+    memset(&g_state, 0, sizeof(g_state));
+    pomo_test = 1U;
+    jitter = 0U;
+    g_state.demo_speed = 1U;
+    g_state.focus_cfg_min = 25U;
+    g_state.break_cfg_min = 5U;
+    scan(base - 985U, 0U);
+    scan(base, KEY_ID_POMO);
+    assert(g_state.pomo_state == POMO_FOCUS && g_state.pomo_rem_sec == 1500U);
+    scan(base + 999U, 0U);
+    assert(g_state.pomo_rem_sec == 1500U);
+    scan(base + 1000U, 0U);
+    assert(g_state.pomo_rem_sec == 1499U);
+
+    scan(base + 1733U, KEY_ID_POMO);
+    assert(g_state.pomo_state == POMO_PAUSED);
+    scan(base + 5267U, KEY_ID_POMO);
+    assert(g_state.pomo_rem_sec == 1499U);
+    scan(base + 5533U, 0U);
+    assert(g_state.pomo_rem_sec == 1499U);
+    scan(base + 5534U, 0U);
+    assert(g_state.pomo_rem_sec == 1498U);
+
+    scan(base + 5900U, KEY_ID_POMO);
+    scan(base + 6000U, KEY_ID_MUTE);
+    assert(g_state.pomo_state == POMO_IDLE && g_state.pomo_rem_sec == 1500U);
+    scan(base + 7000U, KEY_ID_POMO);
+    scan(base + 7999U, 0U);
+    assert(g_state.pomo_rem_sec == 1500U);
+    scan(base + 8000U, 0U);
+    assert(g_state.pomo_rem_sec == 1499U);
+
+    /* Jitter and late wakeups during an entire normal-speed 25+5 min cycle. */
+    for (uint32_t t = 1051U; t < 1500000U; t += 247U) {
+        scan(base + 7000U + t, 0U);
+        assert(g_state.pomo_rem_sec == 1500U - t / 1000U);
+    }
+    scan(base + 7000U + 1500043U, 0U);
+    assert(g_state.pomo_state == POMO_BREAK && g_state.pomo_rem_sec == 300U);
+    scan(base + 7000U + 1799999U, 0U);
+    assert(g_state.pomo_rem_sec == 1U);
+    scan(base + 7000U + 1800000U, 0U);
+    assert(g_state.pomo_state == POMO_IDLE && g_state.pomodoros_done == 1U);
+
+    g_state.demo_speed = 60U;
+    g_state.focus_cfg_min = 2U;
+    g_state.break_cfg_min = 1U;
+    scan(2000000U, KEY_ID_POMO);
+    scan(2001999U, 0U);
+    assert(g_state.pomo_state == POMO_FOCUS && g_state.pomo_rem_sec == 1U);
+    scan(2002041U, 0U);
+    assert(g_state.pomo_state == POMO_BREAK && g_state.pomo_rem_sec == 58U);
+    scan(2002999U, 0U);
+    assert(g_state.pomo_rem_sec == 1U && g_state.color_temp == CT_REST_2700K);
+    scan(2003000U, 0U);
+    assert(g_state.pomo_state == POMO_IDLE && g_state.pomodoros_done == 2U);
+
+    scan(3000000U, KEY_ID_POMO);
+    scan(3000010U, 0U);
+    g_state.demo_speed = 1U;
+    scan(3000409U, 0U);
+    assert(g_state.pomo_rem_sec == 120U);
+    scan(3000410U, 0U);
+    assert(g_state.pomo_rem_sec == 119U);
+    puts("PASS Pomodoro: first second across tick wrap, pause/resume, reset, 25+5 min jitter, 2+1 min at 60x, speed switch");
+}
+
 int main(void)
 {
     run(0U, 1U, 6000U, 0U, 0U);
@@ -110,7 +189,8 @@ int main(void)
     duration = 6000U;
     if (!setjmp(stop_task)) { Task_Posture(NULL); }
     assert(g_state.near_eye_alarm && g_state.alarm_muted && sounds == 0U);
-    pomo_test = key_pending = 1U;
+    pomo_test = 1U;
+    key_pending = KEY_ID_MUTE;
     g_state.sedentary_alarm = 1U;
     g_state.seated_sec = SEDENTARY_LIMIT_SEC;
     g_state.alarm_muted = 0U;
@@ -118,5 +198,6 @@ int main(void)
     assert(g_state.alarm_muted && g_state.sedentary_alarm);
     assert(g_state.seated_sec == SEDENTARY_LIMIT_SEC);
     puts("PASS: 12 scenarios (5s/180s/600s, 60x, unknown, recovery, jitter, tick wrap, mute)");
+    timer_regression();
     return 0;
 }

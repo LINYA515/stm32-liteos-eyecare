@@ -99,6 +99,14 @@ def check(z):
     evidence = json.loads(read('simulation/model/output/summary.json'))
     assert matches(evidence)
     assert len(evidence['checks']) == 10 and all(evidence['checks'].values())
+    rtc = json.loads(read('simulation/peripherals/output/rtc.json'))
+    bus = json.loads(read('simulation/peripherals/output/bus.json'))
+    assert matches(rtc) and matches(bus)
+    assert [c['rtcsrc'] for c in rtc['cases']] == [1, 2, 0]
+    assert [c['cnt_after'] for c in rtc['cases']] == [86402, 86402, 86398]
+    assert all(c['time_sequence'] == ['23:59:58', '23:59:59', '00:00:00', '00:00:01']
+               for c in rtc['cases'])
+    assert len(bus['checks']) == 10 and all(bus['checks'].values())
     guard = load('guard')
     assert matches(guard) and len(guard['cases']) == 10
     assert all(c['can'] and c['valid'] and c['dac'] == (4095 * c['bright'] + 50) // 100

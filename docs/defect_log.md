@@ -39,5 +39,8 @@
 | D-21 | 复位后需判断已有启动记录是否有效 | BKP 保存计数与硬件 CRC。正常供电下，记录有效则计数递增，无效则从 1 开始，低压时跳过更新 | [启动记录与校验](../firmware/BSP/bsp_guard.c)、[主机计数序列](../firmware/tests/host_checks.txt)、[仿真 valid 字段](../tests/results/guard.json) |
 | D-22 | 单个通信任务运行时，其他任务可能已停止 | 收齐六个不同任务的心跳后才刷新 IWDG，随即清除本轮标志 | [六种缺席检查](../firmware/tests/check_guard_registers.py)、[仿真 feeds 计数](../tests/results/guard.json)。硬件复位时延待测 |
 | D-23 | 现场需核对告警、上限、亮度和风扇状态是否按约定打包 | `GUARD` 触发 CAN1 静默环回，比对标准 ID、帧类型、长度与四字节数据 | [CAN1 实现](../firmware/BSP/bsp_can_test.c)、[十组诊断帧](../tests/results/guard.json)。验证范围为片内环回 |
+| D-24 | 从空闲进入专注时可能沿用空闲时间 | 进入计时阶段时重置基准，按前后两次内核节拍差计时，暂停保留余量 | [计时实现](../firmware/App/app_pomodoro.c)、[计时专项](../firmware/tests/README.md) |
+| D-25 | 七段数码管无法完整显示原温度故障文本 | 故障短码改为 `Err-t`，其余三位留空，OLED 提供详细原因 | [显存与段码](../firmware/App/app_ui.c)、[字符编码](../firmware/BSP/bsp_spi_seg.c) |
+| D-26 | 网页回退到备用时基，无法分辨两个 RTC 源的驱动路径 | 另建计数器模型，检查两种输入和启动停钟对照的时间序列 | [三组跨日读数](../simulation/peripherals/output/rtc.json) |
 
-本轮 Keil 编译 0 错误、0 警告。[主回归](../tests/results/sil_verification_summary.json)通过 14 项，共记录 3,946 帧，[数字引脚试验](../simulation/model/output/summary.json)通过 10 项。主机桩仅模拟寄存器条件，实板标定使用[独立记录表](实板接线与标定记录.md)。
+本轮 Keil 编译 0 错误、0 警告。[主回归](../tests/results/sil_verification_summary.json)通过 14 项，共记录 3,964 帧，[数字引脚试验](../simulation/model/output/summary.json)通过 10 项。主机桩仅模拟寄存器条件，实板标定使用[独立记录表](实板接线与标定记录.md)。

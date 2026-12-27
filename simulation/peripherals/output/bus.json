@@ -1,0 +1,186 @@
+{
+  "axf_sha256": "fea0bfec27ed2303839938bf828365c431633f010fb30051bfd60388371159c2",
+  "platform": "Renode transaction fixtures, no physical measurements",
+  "adc_inputs": [
+    [
+      3822,
+      3276,
+      1100
+    ],
+    [
+      3822,
+      819,
+      1500
+    ]
+  ],
+  "adc_rank_order": [
+    2,
+    3,
+    11
+  ],
+  "usart3_command": "LUX 560",
+  "checks": {
+    "adc_rank_order": true,
+    "dma_circular": true,
+    "hot_input": true,
+    "release_input": true,
+    "usart1_descriptor_bytes": true,
+    "spi_scan": true,
+    "spi_fault_text": true,
+    "oled_page_transactions": true,
+    "config_page_write": true,
+    "config_reset_readback": true
+  },
+  "snapshots": {
+    "initial": {
+      "dma_usart1_bytes": 300,
+      "dma_scans": 0,
+      "adc_sqr3": 11362,
+      "adc_dr_reads": 0,
+      "spi_bytes": 800,
+      "spi_ring": "3F6F403F3F403F3F3F6F403F3F403F3F3F6F403F3F403F3F3F6F403F3F403F3F3F6F403F3F403F3F",
+      "oled_commands": 148,
+      "oled_pages": 40,
+      "oled_other": 0,
+      "eeprom_layout": "",
+      "eeprom_writes": 0,
+      "eeprom_first_ten": "00000000000000000000",
+      "eeprom_read_bytes": 10,
+      "dma_ccr1": 9633,
+      "dma_cndtr1": 3,
+      "dma_cpar1": 1073816652,
+      "dma_cmar1": 536870916
+    },
+    "hot": {
+      "dma_usart1_bytes": 300,
+      "dma_scans": 1,
+      "adc_sqr3": 11362,
+      "adc_dr_reads": 3,
+      "spi_bytes": 2009,
+      "spi_ring": "79505040780000007950504078000000795050407800000079505040780000007950504078000000",
+      "oled_commands": 292,
+      "oled_pages": 88,
+      "oled_other": 0,
+      "eeprom_layout": "0+8,8+2,",
+      "eeprom_writes": 2,
+      "eeprom_first_ten": "A500003002190005000B",
+      "eeprom_read_bytes": 10,
+      "dma_ccr1": 9633,
+      "dma_cndtr1": 3,
+      "dma_cpar1": 1073816652,
+      "dma_cmar1": 536870916
+    },
+    "cool": {
+      "dma_usart1_bytes": 300,
+      "dma_scans": 2,
+      "adc_sqr3": 11362,
+      "adc_dr_reads": 6,
+      "spi_bytes": 2660,
+      "spi_ring": "79505040780000007950504078000000795050407800000079505040780000007950504078000000",
+      "oled_commands": 364,
+      "oled_pages": 112,
+      "oled_other": 0,
+      "eeprom_layout": "0+8,8+2,",
+      "eeprom_writes": 2,
+      "eeprom_first_ten": "A500003002190005000B",
+      "eeprom_read_bytes": 10,
+      "dma_ccr1": 9633,
+      "dma_cndtr1": 3,
+      "dma_cpar1": 1073816652,
+      "dma_cmar1": 536870916
+    },
+    "reboot": {
+      "dma_usart1_bytes": 300,
+      "dma_scans": 0,
+      "adc_sqr3": 11362,
+      "adc_dr_reads": 0,
+      "spi_bytes": 900,
+      "spi_ring": "79505040780000007950504078000000795050407800000079505040780000007950504078000000",
+      "oled_commands": 148,
+      "oled_pages": 40,
+      "oled_other": 0,
+      "eeprom_layout": "",
+      "eeprom_writes": 0,
+      "eeprom_first_ten": "A500003002190005000B",
+      "eeprom_read_bytes": 10,
+      "dma_ccr1": 9633,
+      "dma_cndtr1": 3,
+      "dma_cpar1": 1073816652,
+      "dma_cmar1": 536870916
+    }
+  },
+  "telemetry": [
+    {
+      "tick": 455,
+      "lux": 450,
+      "pot": 50,
+      "ntc": 2048,
+      "cap": 100,
+      "bright": 8,
+      "tlux": 500,
+      "cfg": 0,
+      "tfault": 0,
+      "seg": "3F6F403F3F403F3F"
+    },
+    {
+      "tick": 957,
+      "lux": 80,
+      "pot": 80,
+      "ntc": 1100,
+      "cap": 40,
+      "bright": 24,
+      "tlux": 500,
+      "cfg": 0,
+      "tfault": 1,
+      "seg": "7950504078000000"
+    },
+    {
+      "tick": 1468,
+      "lux": 80,
+      "pot": 80,
+      "ntc": 1100,
+      "cap": 40,
+      "bright": 40,
+      "tlux": 560,
+      "cfg": 0,
+      "tfault": 1,
+      "seg": "7950504078000000"
+    },
+    {
+      "tick": 1970,
+      "lux": 80,
+      "pot": 80,
+      "ntc": 1100,
+      "cap": 40,
+      "bright": 40,
+      "tlux": 560,
+      "cfg": 0,
+      "tfault": 1,
+      "seg": "7950504078000000"
+    },
+    {
+      "tick": 2471,
+      "lux": 80,
+      "pot": 20,
+      "ntc": 1500,
+      "cap": 100,
+      "bright": 80,
+      "tlux": 560,
+      "cfg": 0,
+      "tfault": 1,
+      "seg": "7950504078000000"
+    },
+    {
+      "tick": 455,
+      "lux": 450,
+      "pot": 50,
+      "ntc": 2048,
+      "cap": 100,
+      "bright": 18,
+      "tlux": 560,
+      "cfg": 1,
+      "tfault": 0,
+      "seg": "3F6F403F3F403F3F"
+    }
+  ]
+}

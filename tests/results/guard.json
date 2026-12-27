@@ -1,8 +1,8 @@
 {
-  "axf_sha256": "dca52894da5e3112b13fd68f67a5a42eb268a3ef529f40e34738b752ecb77b6c",
+  "axf_sha256": "fea0bfec27ed2303839938bf828365c431633f010fb30051bfd60388371159c2",
   "cases": [
     {
-      "tick": 2552,
+      "tick": 2805,
       "lux": 80,
       "ntc": 2048,
       "cap": 100,
@@ -13,13 +13,13 @@
       "boots": 1,
       "valid": 1,
       "low": 0,
-      "feeds": 7,
+      "feeds": 8,
       "dac": 2867,
       "can": 1,
       "event": 4613120
     },
     {
-      "tick": 3262,
+      "tick": 3668,
       "lux": 80,
       "ntc": 1200,
       "cap": 40,
@@ -30,13 +30,13 @@
       "boots": 1,
       "valid": 1,
       "low": 0,
-      "feeds": 9,
+      "feeds": 10,
       "dac": 1638,
       "can": 1,
       "event": 2631680
     },
     {
-      "tick": 4023,
+      "tick": 4379,
       "lux": 80,
       "ntc": 1350,
       "cap": 40,
@@ -47,13 +47,13 @@
       "boots": 1,
       "valid": 1,
       "low": 0,
-      "feeds": 11,
+      "feeds": 12,
       "dac": 1638,
       "can": 1,
       "event": 2631680
     },
     {
-      "tick": 5090,
+      "tick": 5445,
       "lux": 80,
       "ntc": 1500,
       "cap": 100,
@@ -64,13 +64,13 @@
       "boots": 1,
       "valid": 1,
       "low": 0,
-      "feeds": 13,
+      "feeds": 14,
       "dac": 2867,
       "can": 1,
       "event": 4613120
     },
     {
-      "tick": 5953,
+      "tick": 6308,
       "lux": 80,
       "ntc": 1350,
       "cap": 100,
@@ -81,13 +81,13 @@
       "boots": 1,
       "valid": 1,
       "low": 0,
-      "feeds": 15,
+      "feeds": 16,
       "dac": 2867,
       "can": 1,
       "event": 4613120
     },
     {
-      "tick": 6664,
+      "tick": 7019,
       "lux": 80,
       "ntc": 1100,
       "cap": 40,
@@ -98,13 +98,13 @@
       "boots": 1,
       "valid": 1,
       "low": 0,
-      "feeds": 17,
+      "feeds": 18,
       "dac": 1638,
       "can": 1,
       "event": 2631680
     },
     {
-      "tick": 7425,
+      "tick": 7882,
       "lux": 80,
       "ntc": 4095,
       "cap": 10,
@@ -115,13 +115,13 @@
       "boots": 1,
       "valid": 1,
       "low": 0,
-      "feeds": 19,
+      "feeds": 20,
       "dac": 410,
       "can": 1,
       "event": 657920
     },
     {
-      "tick": 8492,
+      "tick": 9050,
       "lux": 80,
       "ntc": 1350,
       "cap": 40,
@@ -132,13 +132,13 @@
       "boots": 1,
       "valid": 1,
       "low": 0,
-      "feeds": 22,
+      "feeds": 23,
       "dac": 1638,
       "can": 1,
       "event": 2631680
     },
     {
-      "tick": 9304,
+      "tick": 9862,
       "lux": 80,
       "ntc": 0,
       "cap": 10,
@@ -149,13 +149,13 @@
       "boots": 1,
       "valid": 1,
       "low": 0,
-      "feeds": 24,
+      "feeds": 25,
       "dac": 410,
       "can": 1,
       "event": 657920
     },
     {
-      "tick": 10674,
+      "tick": 11232,
       "lux": 80,
       "ntc": 2048,
       "cap": 100,
@@ -166,7 +166,7 @@
       "boots": 1,
       "valid": 1,
       "low": 0,
-      "feeds": 27,
+      "feeds": 29,
       "dac": 2867,
       "can": 1,
       "event": 4613120

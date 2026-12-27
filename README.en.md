@@ -20,7 +20,7 @@ Watch the distance on the OLED. With ambient light set to **80 lx**, the echo di
 
 ### Two builds under the same signal loss
 
-A separate experiment ran both builds at **180 lx** with long timers accelerated **60×**. The no-echo intervals lasted **5.331 s** on the original build and **5.380 s** on the current build.
+In a separate test at **180 lx** with long timers set to **60×**, the elapsed time between echo loss and recovery was **5.331 s** on each build.
 
 | Observation | [Original build](tests/results/echo_before.json) | [Current build](tests/results/echo_after.json) |
 | --- | --- | --- |
@@ -90,24 +90,24 @@ The browser injects simulated inputs. Renode runs the firmware and returns the O
 
 ## Project defense
 
-[![EyeCare on the dark 3D simulator. Download the visual walkthrough](docs/media/defense.png)](https://github.com/LINYA515/stm32-liteos-eyecare/raw/refs/heads/main/交付物/可视化答辩/智能护眼学习桌面伴侣_可视化答辩_9分10秒.mp4)
+[![EyeCare on the dark 3D simulator. Download the visual walkthrough](docs/media/defense.png)](https://github.com/LINYA515/stm32-liteos-eyecare/raw/refs/heads/main/交付物/可视化答辩/智能护眼学习桌面伴侣_可视化答辩_9分54秒.mp4)
 
-**[Download video · 09:10 · 1080p · MP4](https://github.com/LINYA515/stm32-liteos-eyecare/raw/refs/heads/main/交付物/可视化答辩/智能护眼学习桌面伴侣_可视化答辩_9分10秒.mp4)**　·　[English subtitles](交付物/可视化答辩/EyeCare.en.srt)　·　[Chinese subtitles](交付物/可视化答辩/答辩字幕.srt)　·　[Chinese transcript](交付物/可视化答辩/答辩讲稿_按时间分段.md)
+**[Download video · 09:54 · 1080p · MP4](https://github.com/LINYA515/stm32-liteos-eyecare/raw/refs/heads/main/交付物/可视化答辩/智能护眼学习桌面伴侣_可视化答辩_9分54秒.mp4)**　·　[English subtitles](交付物/可视化答辩/EyeCare.en.srt)　·　[Chinese subtitles](交付物/可视化答辩/答辩字幕.srt)　·　[Chinese transcript](交付物/可视化答辩/答辩讲稿_按时间分段.md)
 
-At **07:16**, pressing KB4 silences the buzzer while the distance stays at 21 cm and the alert flag stays set. The next chapter compares a missing echo with a valid 155 cm return.
+At **07:20**, pressing KB4 silences the buzzer while the distance stays at 21 cm and the alert flag stays set. The next chapter compares a missing echo with a valid 155 cm return.
 
 | Time | Chapter | Action and feedback |
 | --- | --- | --- |
 | 00:00 | Board overview | Locate the keys, displays and sensors in both views |
-| 00:41 | Lighting | Press KB1 and turn RV1. Duty follows 50% → 80% → 34% |
-| 01:39 | Focus timer | Pause and resume with KB2, page through the OLED with KB3, exit with KB4 while paused |
-| 02:35 | Fan control | Approach 27.5 °C from both sides and inject a CRC fault |
-| 03:31 | NTC limit | Return to 1350 from each side and compare 70% with 40% duty |
-| 04:29 | DAC readback | Check codes 1638 and 2867 at 40% and 70% duty |
-| 05:16 | CAN loopback | Compare the four bytes of frame `0x321` and check `can=1` |
-| 06:15 | Faults and alerts | Verify the 10% fault cap. Hold 21 cm to test red-channel limiting and mute with KB4 |
-| 07:26 | Standby | Compare echo loss with 155 cm. Standby begins at 3 minutes and seated time clears at 10 |
-| 08:27 | Review | Return to 55 cm and compare three output levels with the serial log |
+| 00:37 | Lighting | Press KB1 and turn RV1. Duty follows 50% → 80% → 34% |
+| 01:42 | Focus timer | Pause, resume and turn the OLED pages. Follow one full work and break cycle |
+| 03:11 | Fan control | Approach 27.5 °C from both sides. Inject a sensor error while the fan runs, then recover |
+| 04:04 | NTC limit | Return to 1350 from each side and compare 70% with 40% duty |
+| 04:56 | DAC readback | Check codes 1638 and 2867 at 40% and 70% duty |
+| 05:31 | CAN loopback | Compare the four bytes of frame `0x321` and check `can=1` |
+| 06:09 | Distance and alerts | Compare a short lean with sustained 30 cm and 29 cm. Check the red limit and mute |
+| 07:31 | Seated time | Lose the echo, trigger and mute the seated alert, then leave for 3 and 10 minutes. Export history |
+| 08:55 | Cross-checks | Review DAC codes, RTC rollover and fallback, ADC with circular DMA and the 560 lx readback |
 
 The video has ten chapters, synthesized Mandarin narration and Chinese captions. The recording enlarges the framebuffer, segment data and telemetry. The 60× setting accelerates long timers only. The [seven recorded queries](docs/答辩演讲稿与演示脚本.md) are separate from the [six browser steps](tests/results/ntc_web.json) and [ten firmware checks](tests/results/guard.json). The DAC value comes from a register. CAN uses silent internal loopback. PA4 voltage and external bus operation still need bench tests.
 
@@ -116,10 +116,13 @@ The video has ten chapters, synthesized Mandarin narration and Chinese captions.
 | Method | Recorded result | Evidence |
 | --- | --- | --- |
 | Keil MDK5 build | 0 errors, 0 warnings | [Build log](firmware/MDK-ARM/build.log) · [Memory map](firmware/MDK-ARM/Listings/EyeCare_LiteOSM.map) |
-| UART4 injection | 14 tests passed across 3,946 telemetry frames | [Summary](tests/results/sil_verification_summary.json) · [Trace](tests/results/telemetry_trace.json) |
+| UART4 injection | 14 tests passed across 3,964 telemetry frames | [Summary](tests/results/sil_verification_summary.json) · [Trace](tests/results/telemetry_trace.json) |
 | Lamp protection | 10 serial checks and 6 browser steps covering NTC limits, DAC codes and CAN loopback | [Diagnostics](tests/results/guard.json) · [Browser](tests/results/ntc_web.json) |
 | Independent pin model | 10 checks passed. 69 triggers produced 63 echo pairs and 6 intentional timeouts | [Model](simulation/model/README.md) · [Results](simulation/model/output/summary.json) · [Echo log](simulation/model/output/echo.csv) |
 | Browser tests | 4 scenarios and 8 automatic demo stages | [Scenarios](tests/results/web_verification.json) · [Automatic demo](tests/results/demo_verification.json) |
+| Clock and buses | Three RTC cases and ten bus checks passed | [Reproduction](simulation/peripherals/README.md) · [RTC](simulation/peripherals/output/rtc.json) · [Buses](simulation/peripherals/output/bus.json) |
+
+**Course self-assessment**　The rubric counts GPIO, basic timing, PWM, input capture, external interrupts, UART, SPI, IIC, RTC, DMA, ADC and DAC once each. Under this course’s Huawei platform criterion, OpenHarmony LiteOS-M on STM32 adds five points for **17/20**. CAN diagnostics carry no extra points. The design covers four A, five B and two C resources for **20/20**, pending physical checks. Three separate B resources carry two points each. The photoresistor on PA2 sets fill light, the [DS18B20 temperature sensor](firmware/BSP/bsp_ds18b20.c) on PG11 controls the fan, and the NTC thermistor on PC1 limits lamp output.
 
 <details>
 <summary>Build the firmware, rerun tests and regenerate the report</summary>
@@ -130,6 +133,8 @@ Stop the gateway and work in a copy of the repository. These commands overwrite 
 
 ```powershell
 python simulation\model\check_model.py
+python simulation\peripherals\check_rtc.py
+python simulation\peripherals\check_bus.py
 python tests\verify_all.py
 python tests\check_guard.py
 python tests\compare_echo.py before tests\baseline\original.axf
