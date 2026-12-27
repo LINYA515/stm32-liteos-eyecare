@@ -1,3 +1,4 @@
+#include "bsp_guard.h"
 #include "app_state.h"
 #include "bsp_pwm_capture.h"
 
@@ -36,6 +37,7 @@ void Task_Posture(void *arg)
     (void)arg;
 
     for (;;) {
+        BSP_Guard_Beat(2U);
         uint8_t valid = 0U, log_evt = 0U;
         uint32_t cycle_start = osKernelGetTickCount();
         uint32_t echo_us, now, elapsed_ms;

@@ -111,6 +111,22 @@ dma2: DMA.STM32G0DMA @ sysbus 0x40020400
     numberOfChannels: 5
     [0-4] -> nvic@[56-60]
 
+// Digital storage only: no analog waveform, retained battery or voltage source.
+dacRegs: Memory.ArrayMemory @ sysbus 0x40007400
+    size: 0x400
+backupRegs: Memory.ArrayMemory @ sysbus 0x40006C00
+    size: 0x400
+pwrRegs: Memory.ArrayMemory @ sysbus 0x40007000
+    size: 0x400
+crc: CRC.STM32_CRC @ sysbus 0x40023000
+    series: STM32Series.F4
+can1: CAN.STMCAN @ sysbus <0x40006400, +0x400>
+    [0-3] -> nvic@[19-22]
+iwdg: Timers.STM32_IndependentWatchdog @ sysbus 0x40003000
+    frequency: 40000
+    windowOption: false
+    defaultPrescaler: 0x4
+
 sysbus:
     init:
         Tag <0x40021000, 0x40021003> "RCC_CR" 0x03030083

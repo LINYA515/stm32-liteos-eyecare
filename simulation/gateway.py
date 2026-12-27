@@ -114,7 +114,7 @@ class TwinGateway:
         print('[Gateway] Connected to STM32 USART1(3451), UART4(3452), USART3(3453).')
 
     async def _send_baseline(self):
-        for cmd in ('SIM LUX 450', 'SIM POT 2048', 'SIM DIST 55', 'SIM TEMP 254'):
+        for cmd in ('SIM LUX 450', 'SIM POT 2048', 'SIM NTC 2048', 'SIM DIST 55', 'SIM TEMP 254'):
             await self.send_uart('sim', cmd)
             await asyncio.sleep(0.04)
         await asyncio.sleep(0.4)
@@ -191,6 +191,7 @@ class TwinGateway:
             await self.send_uart('sim', 'SIM TFAULT 0')
             await self.send_uart('sim', 'SIM TEMP 254')
             await self.send_uart('sim', 'SIM DIST 55')
+            await self.send_uart('sim', 'SIM NTC 2048')
             await self.send_uart('sim', 'SIM LUX 460')
 
             await self.set_banner(True, '01   内核与任务',
@@ -257,7 +258,7 @@ class TwinGateway:
         finally:
             for port, command in [('bt','SPEED 1'), ('bt','POMO RESET'), ('bt','POMO SET 25 5'),
                                   ('sim','SIM TFAULT 0'), ('sim','SIM TEMP 254'), ('sim','SIM DIST 55'),
-                                  ('sim','SIM LUX 450'), ('bt','PAGE 1')]:
+                                  ('sim','SIM NTC 2048'), ('sim','SIM LUX 450'), ('bt','PAGE 1')]:
                 await self.send_uart(port, command)
             await self.set_banner(False, '', '')
 

@@ -30,9 +30,12 @@
  *    PC0  -> GPIO Out  (Trig, requested 12 us pulse)
  *    PC6  -> TIM8_CH1  (Echo through an external 5 V to 3.3 V divider/level shifter, 1 MHz)
  *
- * 6. Ambient Light & Manual Dimmer Knob (ADC1 + DMA1_Channel1):
+ * 6. Ambient Light, Manual Dimmer & Lamp Thermal Sensor (ADC1 + DMA1_Channel1):
  *    PA2  -> ADC1_IN2  (Photoresistor LDR)
  *    PA3  -> ADC1_IN3  (Potentiometer)
+ *    PC1  -> ADC1_IN11 (10k top resistor, NTC to ground; check jumper before use)
+ *    PA4  -> DAC_OUT1  (post-limit duty monitor, high impedance)
+ *    CAN1 -> silent loopback, no external pin assignment
  *
  * 7. DS18B20 Digital Temperature Sensor (1-Wire):
  *    PG11 -> Open-Drain / Input 1-Wire Bus

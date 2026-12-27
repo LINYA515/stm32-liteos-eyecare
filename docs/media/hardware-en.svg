@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 625" width="1200" height="625" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 732" width="1200" height="732" role="img">
 <title>Hardware interfaces and serial links</title>
-<rect x="0" y="0" width="1200" height="625" rx="0" fill="#f4f6f2" stroke="none" stroke-width="1.5"/>
+<rect x="0" y="0" width="1200" height="732" rx="0" fill="#f4f6f2" stroke="none" stroke-width="1.5"/>
 <rect x="40" y="36" width="8" height="8" rx="0" fill="#086d6a" stroke="none" stroke-width="1.5"/>
 <text x="58" y="47" font-family="'Segoe UI','Noto Sans SC','PingFang SC','Microsoft Yahei',Arial,sans-serif" font-size="17" font-weight="700" fill="#086d6a" text-anchor="start" letter-spacing="1.35">SENSORS &amp; CONTROLS</text>
 <rect x="440" y="36" width="8" height="8" rx="0" fill="#133840" stroke="none" stroke-width="1.5"/>
@@ -50,8 +50,18 @@
 <path d="M436 439 l-10 -6 v12Z" fill="#086d6a"/>
 <path fill="none" d="M764 439 H831" stroke="#b95226" stroke-width="2.3"/>
 <path d="M831 439 l-10 -6 v12Z" fill="#b95226"/>
-<rect x="440" y="72" width="320" height="412" rx="7" fill="#133840" stroke="none" stroke-width="1.5"/>
-<path fill="none" d="M468 222 H732 M468 373 H732" stroke="#456067" stroke-width="1.6"/>
+<rect x="40" y="500" width="326" height="91" rx="6" fill="#ffffff" stroke="#cedbd7" stroke-width="1.5"/>
+<text x="60" y="536" font-family="'Segoe UI','Noto Sans SC','PingFang SC','Microsoft Yahei',Arial,sans-serif" font-size="23" font-weight="650" fill="#133840" text-anchor="start" letter-spacing="0">Lamp NTC thermistor</text>
+<text x="60" y="568" font-family="Consolas,Menlo,monospace" font-size="18" font-weight="400" fill="#425e62" text-anchor="start" letter-spacing="0">PC1   ·   ADC1_IN11 + DMA</text>
+<rect x="834" y="500" width="326" height="91" rx="6" fill="#ffffff" stroke="#cedbd7" stroke-width="1.5"/>
+<text x="854" y="536" font-family="'Segoe UI','Noto Sans SC','PingFang SC','Microsoft Yahei',Arial,sans-serif" font-size="23" font-weight="650" fill="#133840" text-anchor="start" letter-spacing="0">Brightness monitor</text>
+<text x="854" y="568" font-family="Consolas,Menlo,monospace" font-size="18" font-weight="400" fill="#425e62" text-anchor="start" letter-spacing="0">PA4   ·   DAC_OUT1   ·   12 bit</text>
+<path fill="none" d="M369 546 H436" stroke="#086d6a" stroke-width="2.3"/>
+<path d="M436 546 l-10 -6 v12Z" fill="#086d6a"/>
+<path fill="none" d="M764 546 H831" stroke="#b95226" stroke-width="2.3"/>
+<path d="M831 546 l-10 -6 v12Z" fill="#b95226"/>
+<rect x="440" y="72" width="320" height="519" rx="7" fill="#133840" stroke="none" stroke-width="1.5"/>
+<path fill="none" d="M468 222 H732 M468 373 H732 M468 480 H732" stroke="#456067" stroke-width="1.6"/>
 <rect x="440" y="106" width="8" height="24" rx="0" fill="#7bd1c7" stroke="none" stroke-width="1.5"/>
 <rect x="752" y="106" width="8" height="24" rx="0" fill="#f3ae7b" stroke="none" stroke-width="1.5"/>
 <rect x="440" y="213" width="8" height="24" rx="0" fill="#7bd1c7" stroke="none" stroke-width="1.5"/>
@@ -60,6 +70,8 @@
 <rect x="752" y="320" width="8" height="24" rx="0" fill="#f3ae7b" stroke="none" stroke-width="1.5"/>
 <rect x="440" y="427" width="8" height="24" rx="0" fill="#7bd1c7" stroke="none" stroke-width="1.5"/>
 <rect x="752" y="427" width="8" height="24" rx="0" fill="#f3ae7b" stroke="none" stroke-width="1.5"/>
+<rect x="440" y="534" width="8" height="24" rx="0" fill="#7bd1c7" stroke="none" stroke-width="1.5"/>
+<rect x="752" y="534" width="8" height="24" rx="0" fill="#f3ae7b" stroke="none" stroke-width="1.5"/>
 <text x="600" y="130" font-family="Consolas,Menlo,monospace" font-size="31" font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="0">STM32F103ZCT6</text>
 <text x="600" y="166" font-family="'Segoe UI','Noto Sans SC','PingFang SC','Microsoft Yahei',Arial,sans-serif" font-size="21" font-weight="400" fill="#d1e5e5" text-anchor="middle" letter-spacing="0">ARM Cortex-M3</text>
 <text x="600" y="195" font-family="'Segoe UI','Noto Sans SC','PingFang SC','Microsoft Yahei',Arial,sans-serif" font-size="18" font-weight="500" fill="#d1e5e5" text-anchor="middle" letter-spacing="0">72 MHz nominal</text>
@@ -68,14 +80,16 @@
 <text x="600" y="341" font-family="'Segoe UI','Noto Sans SC','PingFang SC','Microsoft Yahei',Arial,sans-serif" font-size="20" font-weight="500" fill="#9adcd1" text-anchor="middle" letter-spacing="0">6 application tasks</text>
 <text x="600" y="419" font-family="Consolas,Menlo,monospace" font-size="21" font-weight="500" fill="#d1e5e5" text-anchor="middle" letter-spacing="0">256 KiB Flash</text>
 <text x="600" y="449" font-family="Consolas,Menlo,monospace" font-size="21" font-weight="500" fill="#d1e5e5" text-anchor="middle" letter-spacing="0"> 48 KiB SRAM </text>
-<path fill="none" d="M600 484 V525" stroke="#133840" stroke-width="2"/>
-<rect x="40" y="525" width="1120" height="72" rx="5" fill="#e3ebe7" stroke="none" stroke-width="1.5"/>
-<path fill="none" d="M406 539 v44" stroke="#b7c9c3" stroke-width="1.5"/>
-<path fill="none" d="M796 539 v44" stroke="#b7c9c3" stroke-width="1.5"/>
-<text x="64" y="568" font-family="Consolas,Menlo,monospace" font-size="21" font-weight="700" fill="#086d6a" text-anchor="start" letter-spacing="0">USART1</text>
-<text x="157" y="568" font-family="'Segoe UI','Noto Sans SC','PingFang SC','Microsoft Yahei',Arial,sans-serif" font-size="19" font-weight="500" fill="#133840" text-anchor="start" letter-spacing="0">Logs &amp; CSV export</text>
-<text x="431" y="568" font-family="Consolas,Menlo,monospace" font-size="21" font-weight="700" fill="#086d6a" text-anchor="start" letter-spacing="0">UART4</text>
-<text x="524" y="568" font-family="'Segoe UI','Noto Sans SC','PingFang SC','Microsoft Yahei',Arial,sans-serif" font-size="19" font-weight="500" fill="#133840" text-anchor="start" letter-spacing="0">Simulation &amp; telemetry</text>
-<text x="820" y="568" font-family="Consolas,Menlo,monospace" font-size="21" font-weight="700" fill="#086d6a" text-anchor="start" letter-spacing="0">USART3</text>
-<text x="913" y="568" font-family="'Segoe UI','Noto Sans SC','PingFang SC','Microsoft Yahei',Arial,sans-serif" font-size="19" font-weight="500" fill="#133840" text-anchor="start" letter-spacing="0">Control commands</text>
+<text x="600" y="526" font-family="'Segoe UI','Noto Sans SC','PingFang SC','Microsoft Yahei',Arial,sans-serif" font-size="21" font-weight="600" fill="#ffffff" text-anchor="middle" letter-spacing="0">CAN1 internal loopback</text>
+<text x="600" y="561" font-family="Consolas,Menlo,monospace" font-size="19" font-weight="500" fill="#9adcd1" text-anchor="middle" letter-spacing="0">GUARD   ·   ID 0x321</text>
+<path fill="none" d="M600 591 V632" stroke="#133840" stroke-width="2"/>
+<rect x="40" y="632" width="1120" height="72" rx="5" fill="#e3ebe7" stroke="none" stroke-width="1.5"/>
+<path fill="none" d="M406 646 v44" stroke="#b7c9c3" stroke-width="1.5"/>
+<path fill="none" d="M796 646 v44" stroke="#b7c9c3" stroke-width="1.5"/>
+<text x="64" y="675" font-family="Consolas,Menlo,monospace" font-size="21" font-weight="700" fill="#086d6a" text-anchor="start" letter-spacing="0">USART1</text>
+<text x="157" y="675" font-family="'Segoe UI','Noto Sans SC','PingFang SC','Microsoft Yahei',Arial,sans-serif" font-size="19" font-weight="500" fill="#133840" text-anchor="start" letter-spacing="0">GUARD, logs &amp; CSV</text>
+<text x="431" y="675" font-family="Consolas,Menlo,monospace" font-size="21" font-weight="700" fill="#086d6a" text-anchor="start" letter-spacing="0">UART4</text>
+<text x="524" y="675" font-family="'Segoe UI','Noto Sans SC','PingFang SC','Microsoft Yahei',Arial,sans-serif" font-size="19" font-weight="500" fill="#133840" text-anchor="start" letter-spacing="0">Simulation &amp; telemetry</text>
+<text x="820" y="675" font-family="Consolas,Menlo,monospace" font-size="21" font-weight="700" fill="#086d6a" text-anchor="start" letter-spacing="0">USART3</text>
+<text x="913" y="675" font-family="'Segoe UI','Noto Sans SC','PingFang SC','Microsoft Yahei',Arial,sans-serif" font-size="19" font-weight="500" fill="#133840" text-anchor="start" letter-spacing="0">Control commands</text>
 </svg>

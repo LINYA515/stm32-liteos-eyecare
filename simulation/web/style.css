@@ -93,8 +93,8 @@ canvas { display: block; width: 100% }
 .control-panel .section-head { margin-bottom: 0; padding-bottom: 13px }
 #postureBadge { font-size: 13px; color: var(--teal); font-weight: 550 }
 #postureBadge::before { margin-right: 7px; vertical-align: 2px }
-#postureBadge[data-warn=true],#distanceValidity[data-valid="0"],#lblTemp[data-error=true],#lblDist[data-error=true] { color: var(--rust) }
-.sensor { border-top: 1px solid var(--hair); padding: 16px 0; flex: 1 0 auto; display: flex; flex-direction: column; justify-content: center }
+#postureBadge[data-warn=true],#distanceValidity[data-valid="0"],#ntcOutput[data-limited=true],#lblTemp[data-error=true],#lblDist[data-error=true] { color: var(--rust) }
+.sensor { border-top: 1px solid var(--hair); padding: 9px 0; flex: 1 0 auto; display: flex; flex-direction: column; justify-content: center }
 .sensor:last-child { padding-bottom: 5px }
 .sensor label { font-size: 15px; font-weight: 600; gap: 9px }
 .sensor label small { font-weight: 400; font-size: 12px; margin-left: 4px }

@@ -19,9 +19,11 @@
   "finished": true,
   "history": true,
   "end": {
-    "tick": 94548,
+    "tick": 51983,
     "lux": 450,
     "pot": 50,
+    "ntc": 2048,
+    "cap": 100,
     "dist": 55,
     "distok": 1,
     "seat": 1,
@@ -41,20 +43,20 @@
     "buzz": 0,
     "mute": 0,
     "leds": 1,
-    "seg": "3F6F403F06404F66",
+    "seg": "3F6F403F3F406D06",
     "pomo": "IDLE",
     "rem": 1500,
     "tot": 1500,
     "done": 1,
-    "comp": 84,
-    "seat_s": 377,
+    "comp": 86,
+    "seat_s": 337,
     "spd": 1,
     "page": 0,
-    "rtc": "09:01:34",
+    "rtc": "09:00:51",
     "rtcsrc": 0,
     "cfg": 0,
     "heap": 6652,
     "hpeak": 17924,
-    "stk": "7/12/13/8/22/54"
+    "stk": "7/12/13/7/20/54"
   }
 }

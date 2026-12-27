@@ -55,6 +55,8 @@ typedef struct {
     uint16_t target_lux;
     uint16_t ambient_lux;
     uint8_t  pot_pct;
+    uint8_t  thermal_limit;
+    uint16_t ntc_raw;
     uint8_t  manual_override_active;
     uint8_t  manual_override_pct;
     uint8_t  brightness_pct;

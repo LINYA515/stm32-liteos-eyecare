@@ -1,3 +1,4 @@
+#include "bsp_guard.h"
 #include "app_state.h"
 #include "bsp_ds18b20.h"
 #include "bsp_gpio_exti.h"
@@ -12,6 +13,7 @@ void Task_EnvTemp(void *arg)
     (void)arg;
 
     for (;;) {
+        BSP_Guard_Beat(1U);
         int16_t tenths = 0;
         uint8_t rc = BSP_DS18B20_ReadTempTenths(&tenths);
         uint8_t log_event = 0U;

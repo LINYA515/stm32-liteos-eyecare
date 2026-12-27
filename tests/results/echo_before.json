@@ -1,7 +1,7 @@
 {
   "axf_sha256": "047bf85eb91b52c0f641121bdadc348d5bd29675e2e4d8c71d357c9355a86137",
-  "fault_tick": 3064,
-  "restore_tick": 8394,
+  "fault_tick": 2962,
+  "restore_tick": 8293,
   "trace": [
     {
       "tick": 18,
@@ -122,7 +122,7 @@
       "seat_s": 0,
       "near": 0,
       "bright": 53,
-      "spd": 60
+      "spd": 1
     },
     {
       "tick": 577,
@@ -1412,7 +1412,7 @@
       "spd": 60
     },
     {
-      "tick": 6514,
+      "tick": 6515,
       "dist": 180,
       "distok": null,
       "seat": 0,
@@ -2271,28 +2271,6 @@
     },
     {
       "tick": 10475,
-      "dist": 55,
-      "distok": null,
-      "seat": 1,
-      "stby": 0,
-      "seat_s": 300,
-      "near": 0,
-      "bright": 50,
-      "spd": 60
-    },
-    {
-      "tick": 10526,
-      "dist": 55,
-      "distok": null,
-      "seat": 1,
-      "stby": 0,
-      "seat_s": 300,
-      "near": 0,
-      "bright": 50,
-      "spd": 60
-    },
-    {
-      "tick": 10576,
       "dist": 55,
       "distok": null,
       "seat": 1,

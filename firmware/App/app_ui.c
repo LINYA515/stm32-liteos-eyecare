@@ -1,3 +1,4 @@
+#include "bsp_guard.h"
 #include "app_state.h"
 #include "bsp_sys.h"
 #include "bsp_gpio_exti.h"
@@ -83,6 +84,10 @@ static void RenderPage0_Dashboard(const AppState_t *s, const char hms[9])
     if (s->temp_fault) {
         BSP_OLED_FillRect(0U, 53U, 128U, 11U, 1U);
         BSP_OLED_DrawStr(4U, 55U, "! DS18B20 FAULT STOP", 1U);
+    } else if (s->thermal_limit < 100U) {
+        BSP_OLED_FillRect(0U, 53U, 128U, 11U, 1U);
+        BSP_OLED_DrawStr(4U, 55U, s->thermal_limit == 10U ?
+                         "! NTC FAULT CAP 10%" : "! NTC HOT   CAP 40%", 1U);
     } else if (s->near_eye_alarm) {
         BSP_OLED_FillRect(0U, 53U, 128U, 11U, 1U);
         BSP_OLED_DrawStr(4U, 55U, "! POSTURE TOO CLOSE!", 1U);
@@ -253,6 +258,7 @@ void Task_UI(void *arg)
     (void)arg;
 
     for (;;) {
+        BSP_Guard_Beat(4U);
         AppState_t snap;
         char hms[9];
 

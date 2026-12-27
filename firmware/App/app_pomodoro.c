@@ -1,3 +1,4 @@
+#include "bsp_guard.h"
 #include "app_state.h"
 #include "bsp_gpio_exti.h"
 
@@ -15,6 +16,7 @@ void Task_Pomodoro(void *arg)
     AppState_LogHistory(); /* Initial boot snapshot */
 
     for (;;) {
+        BSP_Guard_Beat(3U);
         uint8_t key;
         uint8_t need_save = 0U;
         uint8_t need_log  = 0U;

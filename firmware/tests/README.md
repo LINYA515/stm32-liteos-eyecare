@@ -43,3 +43,11 @@ Keil MDK5 使用 Arm Compiler 6.16 [全量重编译](../MDK-ARM/build.log)，结
 ## 实物核对项
 
 按实板晶振和跳线检查上电时钟，在 PC6 前将超声波回波转换到 3.3 V 逻辑电平。核实 DS18B20 的上拉与供电方式，再检查 I²C1 总线波形、同时刷新显示和保存参数、实际重启恢复、光敏标定及计时误差。寄存器检查无法证明这些实物项目已经通过。
+
+## 灯板保护和自检
+
+在 firmware 目录下执行 `python tests/check_guard_registers.py`，用 GCC 编译板级驱动与寄存器桩，核对低压前后 EEPROM 写页数、六任务心跳缺失、DAC 数字码和启动记录分支。主机桩不产生真实电压或复位，其输出与硬件校验路径的仿真记录分别保存。
+
+- [主机回归结果](host_checks.txt)
+- [十步热敏回归及串口自检读数](../../tests/results/guard.json)
+- [网页热敏操作记录](../../tests/results/ntc_web.json)

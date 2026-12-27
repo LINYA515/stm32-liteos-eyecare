@@ -1,5 +1,6 @@
 #include "app_state.h"
 #include "bsp_adc_dma.h"
+#include "bsp_guard.h"
 #include "bsp_pwm_capture.h"
 
 /*
@@ -23,8 +24,11 @@ void Task_LightCtrl(void *arg)
     (void)arg;
 
     for (;;) {
+        BSP_Guard_Beat(0U);
         uint16_t amb_lux = BSP_ADC_GetAmbientLux();
         uint8_t  pot_pct = BSP_ADC_GetPotPercent();
+        uint16_t ntc = BSP_ADC_GetRawNTC();
+        uint8_t  thermal_limit = BSP_NTC_GetLimit(ntc);
         uint8_t  mode, ct, away_stby, near_alm, muted;
         uint16_t target_lux;
         uint8_t  desired_bright;
@@ -85,6 +89,9 @@ void Task_LightCtrl(void *arg)
             current_bright = (uint8_t)(current_bright - ((step > DIM_SLEW_PCT_PER_STEP) ? DIM_SLEW_PCT_PER_STEP : step));
         }
 
+        /* Limit immediately. Recovery then starts at this level through the same slew limiter. */
+        if (current_bright > thermal_limit) { current_bright = thermal_limit; }
+
         /* Apply color temperature spectral weights */
         if (ct == CT_WARM_4000K) {
             r_mul = 100U; g_mul = 78U; b_mul = 42U;
@@ -106,9 +113,16 @@ void Task_LightCtrl(void *arg)
             b_out = 8U;
         }
 
+        /* A posture warning must not bypass the lamp protection. */
+        if (r_out > thermal_limit) { r_out = thermal_limit; }
+        if (g_out > thermal_limit) { g_out = thermal_limit; }
+        if (b_out > thermal_limit) { b_out = thermal_limit; }
         BSP_RGB_SetDuty(r_out, g_out, b_out);
+        BSP_Guard_DAC(current_bright);
 
         AppState_Lock();
+        g_state.ntc_raw = ntc;
+        g_state.thermal_limit = thermal_limit;
         g_state.brightness_pct = current_bright;
         g_state.rgb_r = r_out;
         g_state.rgb_g = g_out;

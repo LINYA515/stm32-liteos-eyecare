@@ -1,9 +1,10 @@
-gcc (x86_64-win32-seh-rev2, Built by MinGW-Builds project) 14.2.0
 PASS: 12 scenarios (5s/180s/600s, 60x, unknown, recovery, jitter, tick wrap, mute)
 clock=72000000 PSC=71 BRR=625/313 CCR=32798 TRISE=11 OK
 clock=64000000 PSC=63 BRR=556/278 CCR=32795 TRISE=10 OK
 clock=8000000 PSC=7 BRR=69/35 CCR=20 TRISE=5 OK
 clock=8000000 PSC=7 BRR=69/35 CCR=20 TRISE=5 OK
 PASS: 4 clock paths, 3 I2C conditions, 5 temperature cases
-MDK-ARM/Objects/EyeCare_LiteOSM.axf SHA256 678df14443fb21dc440410253da256bb770d4e458120e04502f2e9183b94e71b
-MDK-ARM/Objects/EyeCare_LiteOSM.hex SHA256 b968f808de88421947f14145253cbbd33cedb119236d92cfd3e4c8453edef6b9
+PASS BKP: 1 -> 2 -> 2 (PVDO) -> 1 (invalid record)
+PASS DAC: 0/25/70/100 percent -> 0/1024/2867/4095 register codes
+PASS EEPROM: 0/1/2 pages for PVDO before first/before second/never
+PASS IWDG: all six missing-task cases blocked, six full sets reloaded once each

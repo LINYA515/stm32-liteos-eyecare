@@ -1,6 +1,7 @@
 #include "cmsis_os2.h"
 #include "los_task.h"
 #include "bsp_sys.h"
+#include "bsp_guard.h"
 #include "bsp_gpio_exti.h"
 #include "bsp_pwm_capture.h"
 #include "bsp_adc_dma.h"
@@ -28,7 +29,7 @@ int main(void)
     static const osThreadAttr_t attr_ui    = { "Task_UI",       0U, NULL, 0U, NULL, 2048U, osPriorityBelowNormal, 0U, 0U };
     static const osThreadAttr_t attr_comm  = { "Task_Comm",     0U, NULL, 0U, NULL, 2560U, osPriorityNormal,      0U, 0U };
 
-    /* 1. Initialize STM32F103ZCT6 System Clock (nominal 72 MHz) & All 11 On-Chip Peripheral Classes */
+    /* 1. Initialize STM32F103ZCT6 System Clock (nominal 72 MHz) & Board Peripherals */
     BSP_SystemInit();
     BSP_UART_DMA_Init();
     BSP_GPIO_EXTI_Init();
@@ -38,6 +39,7 @@ int main(void)
     BSP_I2C_OLED_Init();
     BSP_DS18B20_Init();
     BSP_RTC_Init();
+    BSP_Guard_Init();
 
     BSP_UART_SendStr(UART_PORT_CONSOLE, "\r\n========================================================\r\n");
     BSP_UART_SendStr(UART_PORT_CONSOLE, " Smart Eye-Care Study Companion | STM32F103ZCT6 @ ");

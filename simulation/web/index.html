@@ -128,6 +128,14 @@
             <button data-sim="SIM DIST 155">离座 155 cm</button><button data-sim="SIM DIST 0" id="btnNoEcho" class="alert">无回波</button>
           </div>
         </div>
+        <div class="sensor" title="NTC · PC1 / ADC1_IN11 · 先选暗光 80 lx，观察热保护限亮">
+          <label for="sldNtc"><svg><use href="#heat"/></svg>NTC 热敏分压<small id="ntcOutput">上限 --% · 输出 --%</small><strong id="lblNtc">--</strong></label>
+          <input type="range" id="sldNtc" aria-label="NTC 热敏电阻 ADC 原码" min="0" max="4095" value="2048">
+          <div class="presets">
+            <button data-sim="SIM NTC 2048">正常 2048</button><button data-sim="SIM NTC 1100">发热 1100</button>
+            <button data-sim="SIM NTC 1350">回差 1350</button><button class="alert" data-sim="SIM NTC 4095">故障 4095</button>
+          </div>
+        </div>
         <div class="sensor" title="DS18B20 · PG11 / 1-Wire">
           <label for="sldTemp"><svg><use href="#heat"/></svg>探头温度<strong id="lblTemp">-- °C</strong></label>
           <input type="range" id="sldTemp" aria-label="注入温度，单位 0.1 摄氏度" min="180" max="350" value="254">
@@ -169,7 +177,7 @@
       <section class="panel session">
         <div class="section-head"><h2>数据采集</h2><button id="btnNewSession" title="清空本页的旧记录并重新采集">清空并新建</button></div>
         <p id="captureSummary">等待实时帧</p><p id="captureRange" class="note">本页最多保存 72,000 帧。</p>
-        <p class="note">页首导出本次遥测。刷新或新建采集会清空记录。温度单位为 0.1 °C，distok = 0 时距离无效。</p>
+        <p class="note">页首导出本次遥测。刷新或新建采集会清空记录。温度单位为 0.1 °C，distok = 0 时距离无效。ntc 为热敏分压原码，cap 为热保护亮度上限（%）。</p>
         <button id="btnCsv"><svg><use href="#download"/></svg>读取固件历史 CSV</button>
       </section>
     </main>

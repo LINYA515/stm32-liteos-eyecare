@@ -1,12 +1,12 @@
 {
   "firmware/MDK-ARM/Objects/EyeCare_LiteOSM.axf": {
-    "tested_sha256": "678df14443fb21dc440410253da256bb770d4e458120e04502f2e9183b94e71b",
-    "published_sha256": "67a33fb2b7e07d81dae8a79be99033f302b585a3432b9a16a405872c0ed049aa",
-    "load_segment_sha256": "73e119592183c1594a4a4727fdd5e0dd536a016a2e208048a1f817043fa215c0",
-    "load_bytes": 29880,
+    "tested_sha256": "dca52894da5e3112b13fd68f67a5a42eb268a3ef529f40e34738b752ecb77b6c",
+    "published_sha256": "4e1dfa3175fb1f6732771ed726a017fe4364c31e4bbf9d0a0a605efc6b94651a",
+    "load_segment_sha256": "77779d8829de5ded73c3f7a055b5539b8b52b10e113179f25b57eb3f37fdad29",
+    "load_bytes": 31432,
     "paths_redacted": {
       ".debug_info": 2,
-      ".debug_str": 42,
+      ".debug_str": 44,
       ".comment": 4
     }
   },

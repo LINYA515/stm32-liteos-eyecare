@@ -4,7 +4,7 @@
       "id": "TC-01",
       "name": "内核启动与遥测链路",
       "pass": true,
-      "detail": "free_heap=6652B peak=17924B stk=7/12/13/7/15/41 rate=19.7Hz rtcsrc=0"
+      "detail": "free_heap=6652B peak=17924B stk=7/12/13/7/15/42 rate=19.7Hz rtcsrc=0"
     },
     {
       "id": "TC-02",
@@ -16,37 +16,37 @@
       "id": "TC-03",
       "name": "EXTI 按键/旋钮/串口配色",
       "pass": true,
-      "detail": "key->mode latency=101ms bright=80% warm RGB=(80,62,33)"
+      "detail": "key->mode latency=102ms bright=80% warm RGB=(80,62,33)"
     },
     {
       "id": "TC-04",
       "name": "超声波近距判决(5s 持续窗)",
       "pass": true,
-      "detail": "detected 5/5, latency 5480~5684 ms; short-lean false alarms 0/5; spike alarms 0/10, filtered dev<= 0 cm"
+      "detail": "detected 5/5, latency 5481~5685 ms; short-lean false alarms 0/5; spike alarms 0/10, filtered dev<= 0 cm"
     },
     {
       "id": "TC-05",
       "name": "DS18B20 回差与故障降级",
       "pass": true,
-      "detail": "fan seq=[0, 0, 0, 1, 1, 1, 1, 0, 1] (expected [0, 0, 0, 1, 1, 1, 1, 0, 1]); CRC fault detect=1167ms, presence fault detect=1014ms, recovery=508ms"
+      "detail": "fan seq=[0, 0, 0, 1, 1, 1, 1, 0, 1] (expected [0, 0, 0, 1, 1, 1, 1, 0, 1]); CRC fault detect=1167ms, presence fault detect=1015ms, recovery=101ms"
     },
     {
       "id": "TC-06",
       "name": "离座待机与回座恢复",
       "pass": true,
-      "detail": "50% -> 10% (away->standby 3653 ms @60x), restore 1116 ms"
+      "detail": "50% -> 10% (away->standby 3704 ms @60x), restore 1016 ms"
     },
     {
       "id": "TC-07",
       "name": "久坐 40 min 提醒",
       "pass": true,
-      "detail": "sedentary alarm at seated=2406s (threshold 2400 s)"
+      "detail": "sedentary alarm at seated=2405s (threshold 2400 s)"
     },
     {
       "id": "TC-08",
       "name": "番茄钟 专注→休息→空闲",
       "pass": true,
-      "detail": "focus->break at 2029 ms (2 min @60x), done=1, break CT=2"
+      "detail": "focus->break at 2031 ms (2 min @60x), done=1, break CT=2"
     },
     {
       "id": "TC-09",
@@ -58,19 +58,19 @@
       "id": "TC-10",
       "name": "静音保留久坐记录",
       "pass": true,
-      "detail": "mute=1 sed=1 seat_s=2407"
+      "detail": "mute=1 sed=1 seat_s=2406"
     },
     {
       "id": "TC-11",
       "name": "无回波不判离座",
       "pass": true,
-      "detail": "84 frames, no standby, seated_s=2431"
+      "detail": "85 frames, no standby, seated_s=2430"
     },
     {
       "id": "TC-12",
       "name": "有效离座满十分钟重置",
       "pass": true,
-      "detail": "60x reset=10052ms, return dist=55cm"
+      "detail": "60x reset=10003ms, return dist=55cm"
     },
     {
       "id": "TC-13",
@@ -82,14 +82,14 @@
       "id": "TC-14",
       "name": "距离边界与中断后重新计时",
       "pass": true,
-      "detail": "30cm frames=113, gap reset=True, renewed 29cm alarm=5173ms"
+      "detail": "30cm frames=112, gap reset=True, renewed 29cm alarm=5228ms"
     }
   ],
   "metrics": {
     "telemetry": {
-      "mean_period_ms": 50.7,
+      "mean_period_ms": 50.8,
       "stdev_period_ms": 0.5,
-      "rate_hz": 19.71
+      "rate_hz": 19.7
     },
     "dimming_curve": [
       {
@@ -150,6 +150,10 @@
       "settling_ms": 558,
       "samples": [
         {
+          "t_ms": -101,
+          "duty": 0
+        },
+        {
           "t_ms": -51,
           "duty": 0
         },
@@ -159,14 +163,14 @@
         },
         {
           "t_ms": 51,
-          "duty": 8
+          "duty": 16
         },
         {
           "t_ms": 102,
           "duty": 16
         },
         {
-          "t_ms": 152,
+          "t_ms": 153,
           "duty": 24
         },
         {
@@ -174,11 +178,11 @@
           "duty": 24
         },
         {
-          "t_ms": 253,
+          "t_ms": 254,
           "duty": 32
         },
         {
-          "t_ms": 304,
+          "t_ms": 305,
           "duty": 40
         },
         {
@@ -191,7 +195,7 @@
         },
         {
           "t_ms": 457,
-          "duty": 48
+          "duty": 56
         },
         {
           "t_ms": 508,
@@ -226,11 +230,11 @@
           "duty": 64
         },
         {
-          "t_ms": 913,
+          "t_ms": 914,
           "duty": 64
         },
         {
-          "t_ms": 965,
+          "t_ms": 964,
           "duty": 64
         },
         {
@@ -242,11 +246,11 @@
           "duty": 64
         },
         {
-          "t_ms": 1116,
+          "t_ms": 1117,
           "duty": 64
         },
         {
-          "t_ms": 1167,
+          "t_ms": 1168,
           "duty": 64
         },
         {
@@ -254,15 +258,15 @@
           "duty": 64
         },
         {
-          "t_ms": 1268,
+          "t_ms": 1270,
           "duty": 64
         },
         {
-          "t_ms": 1319,
+          "t_ms": 1320,
           "duty": 64
         },
         {
-          "t_ms": 1370,
+          "t_ms": 1371,
           "duty": 64
         },
         {
@@ -274,39 +278,31 @@
           "duty": 64
         },
         {
-          "t_ms": 1522,
+          "t_ms": 1523,
           "duty": 64
         },
         {
-          "t_ms": 1573,
+          "t_ms": 1574,
           "duty": 64
         },
         {
-          "t_ms": 1624,
+          "t_ms": 1625,
           "duty": 64
         },
         {
-          "t_ms": 1674,
+          "t_ms": 1676,
           "duty": 64
         },
         {
-          "t_ms": 1725,
+          "t_ms": 1727,
           "duty": 64
         },
         {
-          "t_ms": 1776,
+          "t_ms": 1777,
           "duty": 64
         },
         {
-          "t_ms": 1827,
-          "duty": 64
-        },
-        {
-          "t_ms": 1877,
-          "duty": 64
-        },
-        {
-          "t_ms": 1928,
+          "t_ms": 1828,
           "duty": 64
         }
       ]
@@ -320,15 +316,15 @@
       "long_lean_trials": 5,
       "detected": 5,
       "latency_ms": [
-        5480,
-        5480,
-        5531,
-        5684,
-        5583
+        5481,
+        5683,
+        5634,
+        5685,
+        5633
       ],
-      "latency_mean_ms": 5552.0,
-      "latency_min_ms": 5480,
-      "latency_max_ms": 5684,
+      "latency_mean_ms": 5623.0,
+      "latency_min_ms": 5481,
+      "latency_max_ms": 5685,
       "short_lean_trials": 5,
       "false_alarms": 0,
       "spike_trials": 10,
@@ -395,39 +391,39 @@
         1
       ],
       "crc_fault_detect_ms": 1167,
-      "presence_fault_detect_ms": 1014,
-      "recovery_ms": 508,
+      "presence_fault_detect_ms": 1015,
+      "recovery_ms": 101,
       "fan_after_fault": 0
     },
     "standby": {
       "active_pct": 50,
       "standby_pct": 10,
-      "away_to_standby_ms_at_60x": 3653,
-      "restore_ms": 1116
+      "away_to_standby_ms_at_60x": 3704,
+      "restore_ms": 1016
     },
-    "sedentary_trigger_seated_s": 2406,
+    "sedentary_trigger_seated_s": 2405,
     "echo_loss": {
-      "muted_seated_s": 2407,
-      "held_seated_s": 2431,
-      "invalid_window_ms": 4214,
-      "rest_reset_ms_60x": 10052,
-      "transition_tick": 163054,
-      "start_tick": 158383,
-      "end_tick": 175187
+      "muted_seated_s": 2406,
+      "held_seated_s": 2430,
+      "invalid_window_ms": 4264,
+      "rest_reset_ms_60x": 10003,
+      "transition_tick": 162627,
+      "start_tick": 158009,
+      "end_tick": 174711
     },
     "threshold": {
       "edge_ok": true,
       "gap_reset": true,
-      "renewed_alarm_ms": 5173
+      "renewed_alarm_ms": 5228
     }
   },
   "platform": "Renode SIL, 48 KiB SRAM",
-  "axf_sha256": "678df14443fb21dc440410253da256bb770d4e458120e04502f2e9183b94e71b",
+  "axf_sha256": "dca52894da5e3112b13fd68f67a5a42eb268a3ef529f40e34738b752ecb77b6c",
   "kernel": {
     "heap_total": 24576,
     "heap_free": 6652,
     "heap_peak": 17924,
-    "stack_pct": "7/12/13/8/20/54",
+    "stack_pct": "7/12/13/7/20/54",
     "rtc_source": 0,
     "eeprom_cfg_loaded": 0
   },
@@ -439,5 +435,5 @@
     "[BOOT] 6 CMSIS-RTOS2 Tasks Created. Starting Scheduler...",
     "[STATUS] RTC=09:03:00 MODE=AUTO LUX=180 LAMP=50% DIST=55cm DISTOK=1 TEMP=25.6C FAN=0 POMO=IDLE HEAP_FREE=6652B"
   ],
-  "telemetry_frames": 3954
+  "telemetry_frames": 3946
 }

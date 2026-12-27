@@ -4,7 +4,7 @@
 
 ![EyeCare Study Desk Companion, proposed STM32F103ZCT6 assembly](docs/media/eyecare-en.png)
 
-**EyeCare** is a study desk prototype built around an STM32F103ZCT6 running OpenHarmony LiteOS-M. It adjusts the light, tracks focus sessions and time away from the desk, warns when a reader gets too close to the sensor, and controls a fan.
+**EyeCare** is a study desk prototype built around an STM32F103ZCT6 running OpenHarmony LiteOS-M. It adjusts the light, tracks focus sessions and time away from the desk, warns when a reader gets too close to the sensor, and controls a fan from the room temperature. A separate thermistor limits each color channel when the lamp board gets hot.
 
 A hand turning a page can briefly block the ultrasonic sensor. When the echo disappears, the firmware marks the distance as unknown and pauses the seated-time counter. It caps brightness at 10% only after **three continuous minutes** of valid readings **above 120 cm**.
 
@@ -20,7 +20,7 @@ Watch the distance on the OLED. With ambient light set to **80 lx**, the echo di
 
 ### Two builds under the same signal loss
 
-A separate experiment ran both builds at **180 lx** with long timers accelerated **60×**. The sensor returned no echo for **5.33 seconds** in each run.
+A separate experiment ran both builds at **180 lx** with long timers accelerated **60×**. The no-echo intervals lasted **5.331 s** on the original build and **5.380 s** on the current build.
 
 | Observation | [Original build](tests/results/echo_before.json) | [Current build](tests/results/echo_after.json) |
 | --- | --- | --- |
@@ -54,6 +54,7 @@ Choose **斜视** (angled) or **俯视** (top). Drag an empty area to orbit, scr
 | Start the timer with KB2 and turn the page with KB3 | Watch the countdown, OLED page and D1–D8 progress bits. |
 | Drag US1 to 21 cm for about five seconds | BZ1 shows the alert frequency. Enable audio to hear it and use KB4 to toggle mute during an alert. |
 | Drag U4 to 29.5 °C, then inject a CRC fault | M1 starts, then stops after three consecutive errors. Select the normal temperature preset to restore the probe. |
+| Set 80 lx, then select NTC codes 2048, 1350, 1100 and 1350 | The cap reads 100%, 100%, 40% and 40%. Send `GUARD` in the terminal to check `dac=1638` and `can=1`. |
 
 The browser injects simulated inputs. Renode runs the firmware and returns the OLED framebuffer, segment masks and actuator states. The fan reports on/off only. Animation speed and lamp color are illustrative. When telemetry stops, the last readings remain visible and motion and audio stop.
 
@@ -89,31 +90,33 @@ The browser injects simulated inputs. Renode runs the firmware and returns the O
 
 ## Project defense
 
-[![EyeCare on the dark 3D simulator. Download the visual walkthrough](docs/media/defense.png)](https://github.com/LINYA515/stm32-liteos-eyecare/raw/refs/heads/main/交付物/可视化答辩/智能护眼学习桌面伴侣_可视化答辩_8分16秒.mp4)
+[![EyeCare on the dark 3D simulator. Download the visual walkthrough](docs/media/defense.png)](https://github.com/LINYA515/stm32-liteos-eyecare/raw/refs/heads/main/交付物/可视化答辩/智能护眼学习桌面伴侣_可视化答辩_8分50秒.mp4)
 
-**[Download video · 08:16 · 1080p · MP4](https://github.com/LINYA515/stm32-liteos-eyecare/raw/refs/heads/main/交付物/可视化答辩/智能护眼学习桌面伴侣_可视化答辩_8分16秒.mp4)**　·　[English subtitles](交付物/可视化答辩/EyeCare.en.srt)　·　[Chinese subtitles](交付物/可视化答辩/答辩字幕.srt)　·　[Chinese transcript](交付物/可视化答辩/答辩讲稿_按时间分段.md)
+**[Download video · 08:50 · 1080p · MP4](https://github.com/LINYA515/stm32-liteos-eyecare/raw/refs/heads/main/交付物/可视化答辩/智能护眼学习桌面伴侣_可视化答辩_8分50秒.mp4)**　·　[English subtitles](交付物/可视化答辩/EyeCare.en.srt)　·　[Chinese subtitles](交付物/可视化答辩/答辩字幕.srt)　·　[Chinese transcript](交付物/可视化答辩/答辩讲稿_按时间分段.md)
 
-At **03:00**, five seconds at close range trigger the buzzer. The display reads 21 cm. Pressing KB4 at **03:10** silences the buzzer while the distance warning stays on.
+At **80 lx**, an NTC reading of **1350** gives **70%** duty on the way into the hot state and **40%** on the way out. At **02:58**, the two cards show both readings. Once protection has engaged, the code must rise to 1500 to clear it.
 
-At **04:51**, the fan test asks a question that a single reading can’t answer. At 27.5 °C, should the fan be running? Watch what happens when the probe reaches that temperature first from above, then from below.
+| Time | Action | What to watch |
+| --- | --- | --- |
+| 00:00 | Rotate the 3D board | Locate the display, lamp and fan |
+| 00:49 | Switch from 520 to 80 lx | Duty ramps from 0% to 70% |
+| 01:48 | Vary the NTC divider at constant room temperature | Separate fan control from lamp protection |
+| **02:58** | Return to 1350 from the hot side, then enter 1500 and 1200 | Compare release and trip thresholds |
+| **04:09** | Send `GUARD` at 40% and 70% duty | Read DAC codes 1638 and 2867 |
+| **05:13** | Heat the lamp board and repeat `GUARD` | Decode the four bytes of standard frame `0x321` and check `can=1` |
+| 06:25 | Inject full scale and zero | Both cap duty at 10%. Full scale gives `dac=410` |
+| 07:18 | Trigger the thermal cap during a 21 cm alert | Red peaks at 90% before the cap and stays at or below 40% afterwards |
+| 08:06 | Restore 55 cm and the normal NTC preset | Compare three duty levels, DAC codes and loopback results |
 
-The split view pairs the original 3D simulator controls with charts drawn from firmware telemetry recorded during the same Renode session. Some actions are shown at a faster pace. The 60× indicator refers to the simulator clock. The video includes 11 chapters, synthesized Mandarin narration, Chinese captions and the recorded simulator buzzer.
-
-| Time | Demonstration | Time | Demonstration |
-| --- | --- | --- | --- |
-| 00:00 | Block the ultrasonic sensor and rotate the board | 04:51 | Compare fan states at 27.5 °C |
-| 00:36 | Change ambient light with R1 | 05:33 | Inject a CRC error and disconnect U4 |
-| 01:08 | Turn RV1 and compare RGB duty cycles | 05:59 | Run a focus session and a break at 60× |
-| 01:48 | Pause the clock and page through the OLED | 06:58 | Inspect tasks, send `PAGE 3` and export CSV |
-| 02:34 | Trigger and mute the proximity alert | 07:53 | Recheck the blocked sensor with an active sitting alert |
-| 03:30 | Compare missing echoes with a vacant seat | | |
+The nine chapters include synthesized Mandarin narration and Chinese captions. The controls on the left and the telemetry and serial replies on the right share a single Renode session. The [recording log](docs/答辩演讲稿与演示脚本.md) lists query times and payloads. The DAC readout is a holding-register value. CAN runs in silent internal loopback. PA4 voltage and external bus operation still need bench tests.
 
 ## Tests and reproduction
 
 | Method | Recorded result | Evidence |
 | --- | --- | --- |
 | Keil MDK5 build | 0 errors, 0 warnings | [Build log](firmware/MDK-ARM/build.log) · [Memory map](firmware/MDK-ARM/Listings/EyeCare_LiteOSM.map) |
-| UART4 injection | 14 tests passed across 3,954 telemetry frames | [Summary](tests/results/sil_verification_summary.json) · [Trace](tests/results/telemetry_trace.json) |
+| UART4 injection | 14 tests passed across 3,946 telemetry frames | [Summary](tests/results/sil_verification_summary.json) · [Trace](tests/results/telemetry_trace.json) |
+| Lamp protection | 10 serial checks and 6 browser steps covering NTC limits, DAC codes and CAN loopback | [Diagnostics](tests/results/guard.json) · [Browser](tests/results/ntc_web.json) |
 | Independent pin model | 10 checks passed. 69 triggers produced 63 echo pairs and 6 intentional timeouts | [Model](simulation/model/README.md) · [Results](simulation/model/output/summary.json) · [Echo log](simulation/model/output/echo.csv) |
 | Browser tests | 4 scenarios and 8 automatic demo stages | [Scenarios](tests/results/web_verification.json) · [Automatic demo](tests/results/demo_verification.json) |
 
@@ -127,13 +130,14 @@ Stop the gateway and work in a copy of the repository. These commands overwrite 
 ```powershell
 python simulation\model\check_model.py
 python tests\verify_all.py
+python tests\check_guard.py
 python tests\compare_echo.py before tests\baseline\original.axf
 python tests\compare_echo.py after firmware\MDK-ARM\Objects\EyeCare_LiteOSM.axf
 ```
 
 For the browser tests, install Node.js, Playwright and Microsoft Edge. Restart the gateway, then run `node tests/check_scenarios.cjs` and `node tests/check_demo.cjs` in a second terminal.
 
-Run `node tests/check_board.cjs` against a fresh gateway to test the four keys, sensor drags, fault responses, telemetry loss and fallback without WebGL. Restart the gateway afterwards to clear the test state.
+Run `node tests/check_ntc.cjs` to check the NTC presets. Restart the gateway and run `node tests/check_board.cjs` to test the four keys, sensor drags, fault responses, telemetry loss and fallback without WebGL. Restart the gateway afterwards to clear the test state.
 
 To rebuild the figures and report, install NumPy, Pillow, Matplotlib, python-docx, SimSun and Times New Roman. PDF export requires Microsoft Word. Recheck numerical statements against the figures after refreshing the data.
 

@@ -60,6 +60,8 @@ uint8_t AppState_Init(void)
     g_state.target_lux = 500U;
     g_state.ambient_lux = 450U;
     g_state.pot_pct = 50U;
+    g_state.ntc_raw = 2048U;
+    g_state.thermal_limit = 100U;
     g_state.manual_override_active = 0U;
     g_state.manual_override_pct = 60U;
     g_state.brightness_pct = 40U;

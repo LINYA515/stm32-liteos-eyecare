@@ -1,6 +1,6 @@
 {
   "platform": "Renode 1.17.1 GPIO/EXTI and timer capture digital model",
-  "axf_sha256": "67a33fb2b7e07d81dae8a79be99033f302b585a3432b9a16a405872c0ed049aa",
+  "axf_sha256": "dca52894da5e3112b13fd68f67a5a42eb268a3ef529f40e34738b752ecb77b6c",
   "virtual_ms": 13600,
   "stimulus_cm_at_ms": {
     "0": 55,

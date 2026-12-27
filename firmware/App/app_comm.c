@@ -1,3 +1,4 @@
+#include "bsp_guard.h"
 #include "app_state.h"
 #include "bsp_sys.h"
 #include "bsp_uart_dma.h"
@@ -8,6 +9,7 @@
 #include "bsp_spi_seg.h"
 #include "bsp_i2c_oled.h"
 #include "bsp_rtc.h"
+#include "bsp_can_test.h"
 
 static char g_oledRleBuf[2200];
 static uint8_t g_simBridgeActive = 0U;
@@ -43,6 +45,15 @@ static void HandleSimCommand(const char *cmd)
         int32_t v = ParseInt(cmd + 8, 0);
         if (v < 0) { v = 0; }
         BSP_ADC_SimSetLux((uint16_t)v);
+    } else if (StrStartsWith(cmd, "SIM NTC ")) {
+        const char *p = cmd + 8;
+        uint32_t adc = 0U;
+        if (!*p) { return; }
+        while (*p >= '0' && *p <= '9') {
+            adc = adc * 10U + (uint32_t)(*p++ - '0');
+            if (adc > 4095U) { return; }
+        }
+        if (!*p) { BSP_ADC_SimSetNTC((uint16_t)adc); }
     } else if (StrStartsWith(cmd, "SIM POT ")) {
         int32_t v = ParseInt(cmd + 8, 0);
         if (v < 0) { v = 0; }
@@ -184,6 +195,29 @@ static void HandleControlCommand(uint8_t reply_port, const char *cmd)
         int32_t ss = ParseInt(p, 0);
         BSP_RTC_SetHMS((uint8_t)hh, (uint8_t)mm, (uint8_t)ss);
         BSP_UART_SendStr(reply_port, "OK RTC_SET\r\n");
+    } else if (StrStartsWith(cmd, "GUARD")) {
+        /* Local CAN diagnostic: [alarm flags, thermal cap, brightness, fan]. */
+        char msg[160];
+        char *end = msg + sizeof(msg) - 2U;
+        uint32_t event;
+        uint8_t loop;
+        AppState_Lock();
+        event = ((uint32_t)g_state.near_eye_alarm | ((uint32_t)g_state.sedentary_alarm << 1)
+                | ((uint32_t)g_state.temp_fault << 2) | ((!g_state.dist_valid) ? 8U : 0U))
+                | ((uint32_t)g_state.thermal_limit << 8)
+                | ((uint32_t)g_state.brightness_pct << 16) | ((uint32_t)g_state.fan_on << 24);
+        AppState_Unlock();
+        loop = BSP_CAN_Loopback(event);
+        char *p = StrAppend(msg, end, "[GUARD] boots=");
+        p = StrAppendU32(p, end, BSP_Guard_Boots());
+        p = StrAppend(p, end, " valid="); p = StrAppendU32(p, end, BSP_Guard_RecordValid());
+        p = StrAppend(p, end, " low="); p = StrAppendU32(p, end, BSP_Guard_LowSupply());
+        p = StrAppend(p, end, " feeds="); p = StrAppendU32(p, end, BSP_Guard_Feeds());
+        p = StrAppend(p, end, " dac="); p = StrAppendU32(p, end, DAC->DHR12R1);
+        p = StrAppend(p, end, " can="); p = StrAppendU32(p, end, loop);
+        p = StrAppend(p, end, " event="); p = StrAppendU32(p, end, event);
+        StrAppend(p, end, "\r\n");
+        BSP_UART_SendStr(reply_port, msg);
     } else if (StrStartsWith(cmd, "STATUS")) {
         char buf[240];
         char hms[9];
@@ -257,7 +291,7 @@ static void HandleControlCommand(uint8_t reply_port, const char *cmd)
         }
         BSP_UART_SendStr(reply_port, "CSV_END\r\n");
     } else if (StrStartsWith(cmd, "HELP")) {
-        BSP_UART_SendStr(reply_port, "CMDS: STATUS | EXPORT CSV | MODE AUTO/MANUAL | BRIGHT n | LUX n | COLOR FOCUS/WARM/REST | POMO START/PAUSE/RESET/SET f b | SPEED 1/60 | PAGE 1..3 | MUTE | TIME HH:MM:SS\r\n");
+        BSP_UART_SendStr(reply_port, "CMDS: STATUS | GUARD | EXPORT CSV | MODE AUTO/MANUAL | BRIGHT n | LUX n | COLOR FOCUS/WARM/REST | POMO START/PAUSE/RESET/SET f b | SPEED 1/60 | PAGE 1..3 | MUTE | TIME HH:MM:SS\r\n");
     }
 }
 
@@ -283,6 +317,8 @@ static void SendSimTelemetry(uint8_t force_oled)
     p = StrAppendU32(p, end, BSP_GetMillis());
     p = StrAppend(p, end, ",lux=");    p = StrAppendU32(p, end, s.ambient_lux);
     p = StrAppend(p, end, ",pot=");    p = StrAppendU32(p, end, s.pot_pct);
+    p = StrAppend(p, end, ",ntc=");    p = StrAppendU32(p, end, s.ntc_raw);
+    p = StrAppend(p, end, ",cap=");    p = StrAppendU32(p, end, s.thermal_limit);
     p = StrAppend(p, end, ",dist=");   p = StrAppendU32(p, end, s.dist_cm);
     p = StrAppend(p, end, ",distok="); p = StrAppendU32(p, end, s.dist_valid);
     p = StrAppend(p, end, ",seat=");   p = StrAppendU32(p, end, s.seat_present);
@@ -351,6 +387,8 @@ void Task_Comm(void *arg)
     (void)arg;
 
     for (;;) {
+        BSP_Guard_Beat(5U);
+        BSP_Guard_Poll();
         while (BSP_UART_ReadLine(UART_PORT_SIM, line, sizeof(line))) {
             if (StrStartsWith(line, "SIM ")) {
                 HandleSimCommand(line);

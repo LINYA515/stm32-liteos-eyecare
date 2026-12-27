@@ -1,4 +1,4 @@
-﻿position,pin,signal,label,group
+position,pin,signal,label,group
 1,PE2,,,unused
 2,PE3,,,unused
 3,PE4,,,unused
@@ -25,7 +25,7 @@
 24,OSC_OUT,RCC_OSC_OUT,HSE_OUT,clock
 25,NRST,,,system
 26,PC0,GPIO_Output,US_TRIG,range
-27,PC1,,,unused
+27,PC1,ADC1_IN11,LAMP_NTC,adc
 28,PC2,,,unused
 29,PC3,,,unused
 30,VSSA,,,power
@@ -38,7 +38,7 @@
 37,PA3,ADC1_IN3,POT,light
 38,VSS,,,power
 39,VDD,,,power
-40,PA4,,,unused
+40,PA4,DAC_OUT1,LAMP_DAC,dac
 41,PA5,SPI1_SCK,SEG_CLK,display
 42,PA6,,,unused
 43,PA7,SPI1_MOSI,SEG_DATA,display

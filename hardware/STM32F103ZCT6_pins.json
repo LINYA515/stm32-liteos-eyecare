@@ -184,9 +184,9 @@
   {
     "position": 27,
     "pin": "PC1",
-    "signal": "",
-    "label": "",
-    "group": "unused"
+    "signal": "ADC1_IN11",
+    "label": "LAMP_NTC",
+    "group": "adc"
   },
   {
     "position": 28,
@@ -275,9 +275,9 @@
   {
     "position": 40,
     "pin": "PA4",
-    "signal": "",
-    "label": "",
-    "group": "unused"
+    "signal": "DAC_OUT1",
+    "label": "LAMP_DAC",
+    "group": "dac"
   },
   {
     "position": 41,

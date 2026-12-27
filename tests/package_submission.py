@@ -37,7 +37,7 @@ def inputs():
                  'Objects/EyeCare_LiteOSM.hex']:
         yield MDK + '/' + name
     for name in ['verify_all.py', 'compare_echo.py', 'baseline/original.axf',
-                 'check_board.cjs', 'check_scenarios.cjs', 'check_demo.cjs', 'report/plates.py', 'report/placement.py',
+                 'check_guard.py', 'check_ntc.cjs', 'check_board.cjs', 'check_scenarios.cjs', 'check_demo.cjs', 'report/plates.py', 'report/placement.py',
                  'report/placement.cjs', 'report/front_forms.xml', 'image_check.py', 'build_course_report.py',
                  'export_pdf.ps1', 'package_submission.py', 'layout/board.js',
                  'layout/geometry.js', 'layout/live-board.js',
@@ -45,11 +45,11 @@ def inputs():
         yield 'tests/' + name
     for name in ['image_provenance.json', 'sil_verification_summary.json', 'telemetry_trace.json',
                  'exported_history.csv', 'echo_before.json', 'echo_after.json',
-                 'web_verification.json', 'demo_verification.json', 'web_session.csv', 'oled_frames.json']:
+                 'guard.json', 'ntc_web.json', 'web_verification.json', 'demo_verification.json', 'web_session.csv', 'oled_frames.json']:
         yield 'tests/results/' + name
     for name in ['实板接线与标定记录.md', '答辩演讲稿与演示脚本.md', 'defect_log.md']:
         yield 'docs/' + name
-    for name in ['ui_session', 'ui_mobile', 'ui_noecho']:
+    for name in ['ui_ntc', 'ui_session', 'ui_mobile', 'ui_noecho']:
         yield 'docs/figures/' + name + '.png'
     for p in sorted((ROOT / 'docs/工程插图').glob('*')):
         if p.suffix.lower() in {'.svg', '.png'}:
@@ -99,6 +99,12 @@ def check(z):
     evidence = json.loads(read('simulation/model/output/summary.json'))
     assert matches(evidence)
     assert len(evidence['checks']) == 10 and all(evidence['checks'].values())
+    guard = load('guard')
+    assert matches(guard) and len(guard['cases']) == 10
+    assert all(c['can'] and c['valid'] and c['dac'] == (4095 * c['bright'] + 50) // 100
+               for c in guard['cases'])
+    assert not load('ntc_web')['errors'] and len(load('ntc_web')['steps']) == 6
+    assert not load('web_verification')['errors'] and len(load('web_verification')['scenes']) == 4
     pins = json.loads(read('hardware/STM32F103ZCT6_pins.json'))
     assert sorted(p['position'] for p in pins) == list(range(1, 145))
     assert read('hardware/layout/StudyBoard.glb').startswith(b'glTF')

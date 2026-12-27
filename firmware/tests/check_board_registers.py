@@ -48,6 +48,7 @@ body += fragment('bsp_uart_dma.c', 'void BSP_UART_DMA_Init', 'void USART1_IRQHan
 body += fragment('bsp_pwm_capture.c', 'void BSP_PWM_Capture_Init', 'void TIM8_CC_IRQHandler')
 body += r"""
 #include "bsp_i2c_oled.c"
+uint8_t BSP_Guard_LowSupply(void) { return 0U; }
 #include "bsp_ds18b20.c"
 
 static void clocks(uint32_t flags, uint32_t sws, uint32_t hz,

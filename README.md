@@ -4,7 +4,7 @@
 
 ![EyeCare 智能护眼学习桌面伴侣，STM32F103ZCT6 三维装配设计](docs/media/eyecare-zh.png)
 
-**EyeCare** 是一台基于 STM32F103ZCT6 和 OpenHarmony LiteOS-M 的桌面学习辅助原型。它根据环境光调节补光，记录专注和离座时间，提醒使用者与探头保持距离，并根据温度控制风扇。
+**EyeCare** 是一台基于 STM32F103ZCT6 和 OpenHarmony LiteOS-M 的桌面学习辅助原型。它根据环境光调节补光，记录专注和离座时间，提醒使用者与探头保持距离，并根据室温控制风扇。另一路热敏电阻监测灯板，过热时限制各颜色通道的占空比。
 
 翻书时，如果手挡住了超声波探头，固件会将距离标成未知，暂停在位计时。只有连续 **3 分钟** 测到超过 **120 cm** 的有效距离，才把亮度上限降到 10%。
 
@@ -20,7 +20,7 @@
 
 ### 同一次遮挡，两版固件的反应
 
-为了复现误判，另一次对照试验把环境光设为 **180 lx**，将长计时加速到 **60 倍**，让两版固件都经历 **5.33 秒** 的无回波。
+为了复现误判，另一次对照试验把环境光设为 **180 lx**，将长计时加速到 **60 倍**，原版和当前版的无回波时长分别为 **5.331 秒** 和 **5.380 秒**。
 
 | 观察项 | [原版固件](tests/results/echo_before.json) | [当前固件](tests/results/echo_after.json) |
 | --- | --- | --- |
@@ -54,6 +54,7 @@ python simulation\gateway.py
 | 按 KB2 开始计时，按 KB3 翻页 | 数码管显示倒计时，OLED 切换页面，D1–D8 显示固件输出的进度灯位。 |
 | 拖动 US1 至 21 cm，持续约 5 秒 | 过近提醒触发时可看到 BZ1 频率，开启音效可以试听。告警期间按 KB4 可切换静音。 |
 | 拖动 U4 至 29.5 °C，随后注入 CRC 故障 | M1 启动，连续三次错误后停转。选择正常温度可恢复探头。 |
+| 选暗光 80 lx，热敏依次点 2048、1350、1100、1350 | 上限依次为 100%、100%、40%、40%。在串口终端发送 `GUARD`，确认 `dac=1638`、`can=1`。 |
 
 网页发送的是模拟输入，显示结果取自 Renode 运行的固件。OLED 读取显存，数码管按段码点亮。风扇仅回传开关，动画转速与灯光颜色仅作示意。遥测中断时保留最后一帧，停止转动和音效。
 
@@ -89,31 +90,33 @@ python simulation\gateway.py
 
 ## 答辩视频
 
-[![智能护眼学习桌面伴侣的暗色三维仿真答辩，点击下载可视化答辩 MP4](docs/media/defense.png)](https://github.com/LINYA515/stm32-liteos-eyecare/raw/refs/heads/main/交付物/可视化答辩/智能护眼学习桌面伴侣_可视化答辩_8分16秒.mp4)
+[![智能护眼学习桌面伴侣的暗色三维仿真答辩，点击下载可视化答辩 MP4](docs/media/defense.png)](https://github.com/LINYA515/stm32-liteos-eyecare/raw/refs/heads/main/交付物/可视化答辩/智能护眼学习桌面伴侣_可视化答辩_8分50秒.mp4)
 
-**[下载完整视频 · 08:16 · 1080p · MP4](https://github.com/LINYA515/stm32-liteos-eyecare/raw/refs/heads/main/交付物/可视化答辩/智能护眼学习桌面伴侣_可视化答辩_8分16秒.mp4)**　·　[中文字幕](交付物/可视化答辩/答辩字幕.srt)　·　[English subtitles](交付物/可视化答辩/EyeCare.en.srt)　·　[分段讲稿](交付物/可视化答辩/答辩讲稿_按时间分段.md)
+**[下载完整视频 · 08:50 · 1080p · MP4](https://github.com/LINYA515/stm32-liteos-eyecare/raw/refs/heads/main/交付物/可视化答辩/智能护眼学习桌面伴侣_可视化答辩_8分50秒.mp4)**　·　[中文字幕](交付物/可视化答辩/答辩字幕.srt)　·　[English subtitles](交付物/可视化答辩/EyeCare.en.srt)　·　[分段讲稿](交付物/可视化答辩/答辩讲稿_按时间分段.md)
 
-**03:00**，探头连续五秒测到距离过近，蜂鸣器响起，数码管显示 21 cm。**03:10**，按下 KB4 后声音停止，距离提示仍在。
+在同样的 **80 lx** 环境光下，两次把热敏原码调到 **1350**。第一次灯亮到 **70%**，第二次只能到 **40%**。从 **02:58** 开始看，右侧两张卡片同时保留两次回读。区别在于第二次刚经历过限亮，原码还没回升到解除门限 1500。
 
-同样是 **27.5 °C**，风扇应该转吗？从 **04:51** 开始看。先把探头升到 29.5 °C 再降到 27.5 °C，风扇继续转。从 25.4 °C 升到 27.5 °C，风扇却保持停转。
+| 时间 | 操作 | 观察点 |
+| --- | --- | --- |
+| 00:00 | 旋转三维实验板 | 对照显示屏、主灯和风扇的位置 |
+| 00:49 | 将环境光从 520 调到 80 lx | 占空比从 0% 逐步升至 70% |
+| 01:48 | 保持室温不变，单独改变热敏分压 | 区分环境温控和灯板保护 |
+| **02:58** | 从发热侧回到 1350，再输入 1500 和 1200 | 对照解除与触发门限 |
+| **04:09** | 分别在 40% 和 70% 时发送 `GUARD` | DAC 寄存器读回 1638 和 2867 |
+| **05:13** | 切到发热档，重新发送 `GUARD` | 拆解标准帧 `0x321` 的四个字节，核对 `can=1` |
+| 06:25 | 输入满量程和零值 | 上限降至 10%，满量程时查得 `dac=410` |
+| 07:18 | 在 21 cm 近距提醒期间触发限亮 | 红通道从峰值 90% 降至不超过 40% |
+| 08:06 | 恢复 55 cm 和热敏正常档 | 复核三档入参、输出码和回环结果 |
 
-画面取自 Renode 软件在环仿真。分屏左侧保留三维仿真台的实际操作，右侧用同次固件回传的读数绘制曲线和仪表。部分操作经过剪辑提速，屏幕上的 60 倍指仿真计时设置。视频含 11 个章节、普通话合成旁白、中文字幕和仿真蜂鸣器原声。
-
-| 时间 | 操作与反馈 | 时间 | 操作与反馈 |
-| --- | --- | --- | --- |
-| 00:00 | 遮挡超声波探头，旋转实验板 | 04:51 | 对比两次 27.5 °C 下的风扇状态 |
-| 00:36 | 拖动光敏电阻 R1，观察自动补光 | 05:33 | 注入 CRC 故障和探头断线 |
-| 01:08 | 转动 RV1，比较三路调光输出 | 05:59 | 用 60 倍计时走完一轮专注和休息 |
-| 01:48 | 暂停计时，切换 OLED 页面 | 06:58 | 查看任务，发送 `PAGE 3`，导出 CSV |
-| 02:34 | 触发过近提醒，按 KB4 静音 | 07:53 | 久坐提醒期间再次遮挡探头 |
-| 03:30 | 对比无回波和有效远距回波的判定 | | |
+视频有 9 个章节，含普通话合成旁白和中文字幕。左侧是三维仿真台，右侧仪表取自同一次 Renode 运行的实时遥测和串口回读。[随片记录](docs/答辩演讲稿与演示脚本.md)列出了查询时间、载荷和码值。DAC 读数来自数据保持寄存器，CAN 使用片内静默回环。PA4 实际电压和外接收发器仍需上板验证。
 
 ## 测试与复现
 
 | 验证方式 | 已记录的结果 | 证据 |
 | --- | --- | --- |
 | Keil MDK5 构建 | 0 错误、0 警告 | [构建日志](firmware/MDK-ARM/build.log) · [内存映射](firmware/MDK-ARM/Listings/EyeCare_LiteOSM.map) |
-| UART4 注入 | 14 项通过，共 3,954 帧遥测 | [回归摘要](tests/results/sil_verification_summary.json) · [时序数据](tests/results/telemetry_trace.json) |
+| UART4 注入 | 14 项通过，共 3,946 帧遥测 | [回归摘要](tests/results/sil_verification_summary.json) · [时序数据](tests/results/telemetry_trace.json) |
+| 灯板保护与诊断 | 10 组串口测试和 6 步网页操作，核对热敏限亮、DAC 码及 CAN 回环 | [串口诊断](tests/results/guard.json) · [网页记录](tests/results/ntc_web.json) |
 | 独立引脚模型 | 10 项通过，69 次触发中捕获 63 对边沿，另有 6 次预设无回波 | [模型说明](simulation/model/README.md) · [结果](simulation/model/output/summary.json) · [回波](simulation/model/output/echo.csv) |
 | 网页联调 | 4 个单场景、8 个自动演示阶段 | [场景记录](tests/results/web_verification.json) · [自动演示](tests/results/demo_verification.json) |
 
@@ -127,13 +130,14 @@ python simulation\gateway.py
 ```powershell
 python simulation\model\check_model.py
 python tests\verify_all.py
+python tests\check_guard.py
 python tests\compare_echo.py before tests\baseline\original.axf
 python tests\compare_echo.py after firmware\MDK-ARM\Objects\EyeCare_LiteOSM.axf
 ```
 
 要复测网页，先安装 Node.js、Playwright 和 Microsoft Edge，重新运行网关，在另一终端依次运行 `node tests/check_scenarios.cjs` 与 `node tests/check_demo.cjs`。
 
-用新启动的网关单独运行 `node tests/check_board.cjs`，可复测模型按键、四路拖动、故障反馈、断流和无 WebGL 运行。测试会改变仿真状态，之后请重启网关。
+用新启动的网关运行 `node tests/check_ntc.cjs` 检查热敏预设。重启网关后运行 `node tests/check_board.cjs`，可复测模型按键、四路拖动、故障反馈、断流和无 WebGL 运行。测试会改变仿真状态，之后请重启网关。
 
 重新绘图和生成报告需要 NumPy、Pillow、Matplotlib、python-docx、宋体和 Times New Roman。PDF 导出依赖 Microsoft Word。更新数据后要复核报告正文的数值与图表。
 

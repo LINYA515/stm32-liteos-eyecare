@@ -22,7 +22,7 @@ const path=require("path"),fs=require("fs");
    if(t.distok===0&&!seen.echo){
     seen.echo=true;
     await p.waitForTimeout(770);
-    await p.screenshot({path:path.join(__dirname,'../docs/figures/ui_noecho.png')});
+    if ((await (await p.request.get('http://127.0.0.1:8765/api/state')).json()).tel.distok!==0) throw Error('echo loss ended early');
    }
    await p.waitForTimeout(160);
   }

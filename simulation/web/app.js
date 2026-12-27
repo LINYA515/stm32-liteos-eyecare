@@ -94,7 +94,7 @@ let captureStartedAt = new Date();
 let captureSegment = 1;
 let captureLimitAnnounced = false;
 const CAPTURE_LIMIT = 72000;
-const TELEMETRY_FIELDS = ['tick', 'rtc', 'rtcsrc', 'lux', 'pot', 'dist', 'distok', 'seat', 'stby', 'near', 'sed', 'temp', 'tfault', 'fan', 'mode', 'tlux', 'ct', 'bright', 'r', 'g', 'b', 'buzz', 'mute', 'leds', 'seg', 'pomo', 'rem', 'tot', 'done', 'comp', 'seat_s', 'spd', 'page', 'cfg', 'heap', 'hpeak', 'stk'];
+const TELEMETRY_FIELDS = ['tick', 'rtc', 'rtcsrc', 'lux', 'pot', 'ntc', 'cap', 'dist', 'distok', 'seat', 'stby', 'near', 'sed', 'temp', 'tfault', 'fan', 'mode', 'tlux', 'ct', 'bright', 'r', 'g', 'b', 'buzz', 'mute', 'leds', 'seg', 'pomo', 'rem', 'tot', 'done', 'comp', 'seat_s', 'spd', 'page', 'cfg', 'heap', 'hpeak', 'stk'];
 const eventNames = { firmware: '固件', request: '请求', error: '异常', connection: '连接', capture: '采集', scene: '场景' };
 
 function addEvent(kind, message, tick) {
@@ -163,6 +163,7 @@ function recordTelemetry(t) {
   changed('seat', v => t.distok !== 1 ? `座位标记变为 ${v}，测距有效性不足，不据此判定在座/离座。` : v ? '固件判定在座。' : '固件判定离座。');
   changed('stby', v => v ? '固件进入离座待机状态。' : '固件退出离座待机状态。');
   changed('tfault', v => v ? `温度故障标记=${v}。` : '温度故障标记清除。');
+  changed('cap', v => `热敏分压 ${t.ntc}，亮度上限 ${v}%，当前输出 ${t.bright}%。`);
   changed('fan', v => v ? '风扇输出开启。' : '风扇输出关闭。');
   changed('pomo', v => `番茄钟状态 → ${v}`);
   changed('done', v => `固件记录已完成番茄数：${v}`);
@@ -411,7 +412,13 @@ function updateTelemetry(t, live = false) {
     t.distok === 1 ? 'distok = 1' : '未收到 distok';
   document.getElementById('lblTemp').textContent = t.tfault ? '故障' : `${(t.temp / 10).toFixed(1)} °C`;
 
+  document.getElementById('lblNtc').textContent = t.ntc;
+  const ntcOutput = document.getElementById('ntcOutput');
+  ntcOutput.textContent = `上限 ${t.cap}% · 输出 ${t.bright}%`;
+  ntcOutput.dataset.limited = String(t.cap < 100);
+
   syncSlider('sldLux', t.lux);
+  syncSlider('sldNtc', t.ntc);
   syncSlider('sldPot', Math.round(t.pot / 100 * 4095));
   if (t.distok === 0 || t.distok === 1) syncSlider('sldDist', t.distok ? Math.min(160, t.dist) : 0);
   if (!t.tfault) syncSlider('sldTemp', t.temp);
@@ -427,7 +434,7 @@ function updateTelemetry(t, live = false) {
 
   // Use confirmed device state for the preset highlights.
   const active = new Set([
-    'SIM LUX ' + t.lux, 'SIM DIST ' + (t.distok === 0 ? 0 : t.distok === 1 ? t.dist : ''),
+    'SIM NTC ' + t.ntc, 'SIM LUX ' + t.lux, 'SIM DIST ' + (t.distok === 0 ? 0 : t.distok === 1 ? t.dist : ''),
     t.tfault ? null : 'SIM TFAULT 0;SIM TEMP ' + t.temp,
     t.mode === 0 ? 'MODE AUTO' : 'MODE MANUAL',
     'COLOR ' + ['FOCUS','WARM','REST'][t.ct], 'SPEED ' + t.spd
@@ -530,8 +537,8 @@ async function runScenario(name) {
     await postApi('/api/demo', { action: 'stop' });
     await sceneStep(run, '恢复演示基线', [
       ['bt', 'SPEED 1'], ['bt', 'MODE AUTO'], ['bt', 'COLOR FOCUS'], ['bt', 'PAGE 1'], ['bt', 'POMO RESET'],
-      ['sim', 'SIM TFAULT 0'], ['sim', 'SIM TEMP 254'], ['sim', 'SIM DIST 55'], ['sim', 'SIM LUX 450']
-    ], t => t.distok === 1 && t.dist >= 50 && t.dist <= 60 && t.near === 0 && t.tfault === 0 && t.temp >= 250 && t.temp <= 258 && t.fan === 0 && t.mode === 0 && t.ct === 0 && t.lux >= 420 && t.lux <= 480 && t.spd === 1 && t.pomo === 'IDLE');
+      ['sim', 'SIM TFAULT 0'], ['sim', 'SIM TEMP 254'], ['sim', 'SIM DIST 55'], ['sim', 'SIM NTC 2048'], ['sim', 'SIM LUX 450']
+    ], t => t.ntc === 2048 && t.cap === 100 && t.distok === 1 && t.dist >= 50 && t.dist <= 60 && t.near === 0 && t.tfault === 0 && t.temp >= 250 && t.temp <= 258 && t.fan === 0 && t.mode === 0 && t.ct === 0 && t.lux >= 420 && t.lux <= 480 && t.spd === 1 && t.pomo === 'IDLE');
     if (name === 'study') {
       await sceneStep(run, '启动专注计时', [['bt', 'POMO START']], t => t.pomo === 'FOCUS');
       await sceneStep(run, '降低环境照度，观察前馈补光', [['sim', 'SIM LUX 80']], t => t.lux <= 100);
@@ -596,6 +603,7 @@ function bindSlider(id, fmtCmd) {
 bindSlider('sldLux', v => `SIM LUX ${v}`);
 bindSlider('sldPot', v => `SIM POT ${v}`);
 bindSlider('sldDist', v => `SIM DIST ${v}`);
+bindSlider('sldNtc', v => `SIM NTC ${v}`);
 bindSlider('sldTemp', v => `SIM TEMP ${v}`);
 
 document.querySelectorAll('[data-scenario]').forEach(btn => {
@@ -609,9 +617,10 @@ document.getElementById('btnStopScene').addEventListener('click', () => runUi(as
   updateConnection();
   try {
     await postApi('/api/demo', { action: 'stop' });
+    await postApi('/api/sim', { cmd: 'SIM NTC 2048' });
     await postApi('/api/sim', { cmd: 'SIM DIST 55' });
     await postApi('/api/bt', { cmd: 'SPEED 1' });
-    setSceneStatus('停止请求与恢复 55 cm / 1× 命令已交给网关，恢复结果见事件记录。');
+    setSceneStatus('停止请求与恢复 55 cm / NTC 2048 / 1× 命令已交给网关，恢复结果见事件记录。');
   } finally {
     stoppingScene = false;
     updateConnection();
@@ -635,7 +644,7 @@ function sendTypedCommand() {
   const inp = document.getElementById('txtCmd');
   const cmd = inp.value.trim();
   if (!cmd || inp.disabled) return;
-  const endpoint = cmd.startsWith('SIM ') ? '/api/sim' : /^(STATUS|EXPORT|HELP)\b/.test(cmd) ? '/api/console' : '/api/bt';
+  const endpoint = cmd.startsWith('SIM ') ? '/api/sim' : /^(STATUS|EXPORT|HELP|GUARD)\b/.test(cmd) ? '/api/console' : '/api/bt';
   runUi(async () => {
     await postApi(endpoint, { cmd });
     if (inp.value.trim() === cmd) inp.value = '';

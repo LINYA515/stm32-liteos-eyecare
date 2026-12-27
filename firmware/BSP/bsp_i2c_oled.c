@@ -1,4 +1,5 @@
 #include "bsp_i2c_oled.h"
+#include "bsp_guard.h"
 #include "bsp_sys.h"
 
 #define SSD1306_I2C_ADDR  0x78U
@@ -342,6 +343,7 @@ uint8_t BSP_EEPROM_WriteBytes(uint8_t mem_addr, const uint8_t *data, uint8_t len
         uint8_t addr = (uint8_t)(mem_addr + done);
         uint8_t room = (uint8_t)(8U - (addr & 0x07U));
         uint8_t chunk = (uint8_t)(((len - done) < room) ? (len - done) : room);
+        if (BSP_Guard_LowSupply()) { return 0U; }  /* Check before each page. */
         if (!I2C1_WriteReg(EEPROM_I2C_ADDR, addr, &data[done], chunk)) {
             return 0U;
         }
