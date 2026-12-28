@@ -5,6 +5,7 @@ import json
 import pathlib
 import re
 from docx import Document
+from docx.text.paragraph import Paragraph
 from docx.shared import Pt, Cm, RGBColor
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.enum.table import WD_TABLE_ALIGNMENT, WD_ALIGN_VERTICAL
@@ -112,7 +113,29 @@ def finalize(doc):
     doc.core_properties.last_modified_by='课程设计小组'
     doc.core_properties.author='课程设计小组'
 
+def column_alignments(headers, rows):
+    left, center = WD_ALIGN_PARAGRAPH.LEFT, WD_ALIGN_PARAGRAPH.CENTER
+    if headers[0] == '资源':
+        return [left] * len(headers)
+    if headers[0] in {'对象', '位号', '内核时钟', '环境光标度 / lx', '序号', '运行条件'}:
+        return [center] * len(headers)
+    return [center if max((len(str(value)) for value in column), default=0) <= 12 else left
+            for column in zip(headers, *rows)]
+
+
+def align_form(table, alignments):
+    for row in table.rows:
+        for cell, alignment in zip(row._tr.tc_lst, alignments):
+            for element in cell.p_lst:
+                p = Paragraph(element, table)
+                p.alignment = alignment
+                p.paragraph_format.first_line_indent = Pt(0)
+                p.paragraph_format.left_indent = Pt(0)
+                p.paragraph_format.right_indent = Pt(0)
+
+
 def add_styled_table(doc, headers, rows, col_widths_cm):
+    alignments = column_alignments(headers, rows)
     tbl = doc.add_table(rows=len(rows) + 1, cols=len(headers))
     tbl.autofit = False
     for col,width in zip(tbl.columns,col_widths_cm): col.width=Cm(width)
@@ -123,7 +146,7 @@ def add_styled_table(doc, headers, rows, col_widths_cm):
         c = tbl.cell(0, ci)
         c.width = Cm(col_widths_cm[ci])
         set_cell_text(c, h, size_pt=9.2, east='宋体', bold=True,
-                      align=WD_ALIGN_PARAGRAPH.CENTER)
+                      align=alignments[ci])
     for ri, row in enumerate(rows):
         row_trPr = tbl.rows[ri + 1]._tr.get_or_add_trPr()
         row_trPr.append(parse_xml(f'<w:cantSplit {nsdecls("w")}/>'))
@@ -131,8 +154,7 @@ def add_styled_table(doc, headers, rows, col_widths_cm):
             c = tbl.cell(ri + 1, ci)
             c.width = Cm(col_widths_cm[ci])
             s_val = str(val)
-            al = WD_ALIGN_PARAGRAPH.CENTER if (len(s_val) <= 9 and ci > 0) else WD_ALIGN_PARAGRAPH.LEFT
-            set_cell_text(c, s_val, size_pt=9.5, east='宋体', bold=False, align=al)
+            set_cell_text(c, s_val, size_pt=9.5, east='宋体', bold=False, align=alignments[ci])
     p_sp = doc.add_paragraph()
     p_sp.paragraph_format.space_before = Pt(0)
     p_sp.paragraph_format.space_after = Pt(1)
@@ -322,7 +344,6 @@ def build_full_report():
     para('系统以 STM32F103ZCT6 为主控，运行 OpenHarmony LiteOS-M。程序通过 CMSIS-RTOS2 接口创建六个任务，分别负责调光、温控、测距、专注计时、显示和通信。光敏电阻用于估算补光需求。DS18B20 温度传感器测量环境温度，控制风扇启停。NTC 热敏电阻感知灯板温升，用于限制补光占空比。')
     para('读者还在桌前时，书本挡住探头可能使回波消失。程序随即暂停累计在座时间并保留已有记录，连续近距和离座计时均归零。静音后蜂鸣与近距红光一并停止，告警标志和进度灯提示仍保留。只有连续有效离座满十分钟，才清除久坐记录。')
     para(f'Keil 编译的 ARM 固件在 Renode 上通过 {total} 项应用回归，共记录 {sil["telemetry_frames"]:,} 帧遥测。无回波仿真对照中，原版调光占空比从 53% 降到 {pre["bright"]}%，新版保持 {post["bright"]}%。另完成 10 项数字引脚检查和 10 步灯板热保护试验。环境光固定为 80 lx 时，向热敏通道注入满量程故障值 4095，占空比指令从 40% 降至 10%。Renode 仿真完成了 CSV 的 CRC 拒收、缺心跳 IWDG 复位恢复及 CAN 虚拟节点告警验证。照度、温升和输出电压留待实板标定。')
-    para('关键词　嵌入式系统　LiteOS-M　距离有效性　前馈调光　固件仿真',False)
     h2('1.1 主要成果与复核入口')
     tab('表 1-1　从实验现象追溯到代码和数据',['核对内容','实现位置','直接证据'],[
       ['无回波与离座的区分','app_posture.c','echo_before.json、echo_after.json'],
@@ -627,26 +648,26 @@ def build_full_report():
       ['任务心跳','仿真与主机桩',f'十步中刷新计数从 {cases[0]["feeds"]} 增至 {cases[-1]["feeds"]}，轮流缺少一个任务心跳时，六种情况均停止刷新。']], [4.0,3.65,8.05])
     para('原始读数见 tests/results/guard.json，主机测试记录见 firmware/tests/host_checks.txt。仿真阶段仅核对 DAC、备份域和电源控制寄存器的读写，PA4 输出电压、实际欠压阈值、复位保持及看门狗超时还需上板实测。')
 
-    section('5.9\u3000嵌入式实验板资源利用分与逐项验收')
+    section('5.9\u3000嵌入式实验板资源逐项验收')
     para('表 5-8 按板卡资源列出操作和判据。网页记录 web_session.csv 只含 25.4 ℃ 和 29.5 ℃ 两个温度值。风扇回差和静音结果分别见 sil_verification_summary.json 中的 TC-05 和 TC-10，热敏限亮数据取自 guard.json。上板复核时先复位，关闭仿真输入，再逐项操作实物。')
-    tab('表 5-8\u3000按课程类别整理的 11 项资源与验收方法',['资源与分值', '操作', '观察与判定'],[
-      ['A\u3000发光二极管  1 分','启动专注，再靠近','空闲和专注初期均亮首灯，专注时逐级点亮，告警时交替显示 0xAA。'],
-      ['A\u3000独立按键  1 分','依次按四个键','核对调光模式、专注启停、页面和告警静音，消抖测试见表 5-6。'],
-      ['A\u3000蜂鸣器  1 分','近距告警后静音','近距试验中蜂鸣指令为 2200 Hz。另在久坐试验中按 KB4，静音后久坐记录仍保留。'],
-      ['A\u3000风扇  1 分','先升温，再降温','在 29.2 ℃ 启动，降至 26.6 ℃ 仍运转，26.4 ℃ 停机。另在 29.5 ℃ 核对故障停机与恢复。'],
-      ['B　传感器（温度）2分','升温并注入故障','PG11 接 DS18B20 温度传感器，按室温控制风扇。连续三次读错后风扇停转，数码管显示 Err-t，OLED 提示故障。'],
-      ['B　传感器（热敏）2分','固定光照，改变温升','PC1 接 NTC 热敏电阻。固定环境光为 80 lx，从热、冷两侧进入回差区，核对灯板限亮 40% 和正常补光 70%。'],
-      ['B　传感器（光敏）2分','遮光再移开遮挡','PA2 接光敏电阻。输入从 450 lx 降至 80 lx，补光指令由 8% 增至 70%。'],
-      ['B\u3000数码管  2 分','启动和暂停专注','显示由时分秒切换为剩余分秒，暂停时读数保持不变。检查位序、段码及重影。'],
-      ['B\u3000全彩LED  2 分','切换配色与近距提示','无告警且未暂停时，按 KB4 切换配色。近距红光为 90%、8%、8%，限亮时受上限约束。'],
-      ['C\u3000超声波测距  3 分','遮挡与移远目标','无回波时距离标为无效，收到 155 cm 有效回波后才累计离座时长。'],
-      ['C\u3000OLED  3 分','按 KB3 翻页','对照图 4-1 核对首页、计时页与内核页，再检查热敏限亮提示能否恢复。']], [4.0,3.65,8.05])
+    tab('表 5-8\u3000按课程类别整理的 11 项资源与验收方法',['资源', '操作', '观察与判定'],[
+      ['A\u3000发光二极管','启动专注，再靠近','空闲和专注初期均亮首灯，专注时逐级点亮，告警时交替显示 0xAA。'],
+      ['A\u3000独立按键','依次按四个键','核对调光模式、专注启停、页面和告警静音，消抖测试见表 5-6。'],
+      ['A\u3000蜂鸣器','近距告警后静音','近距试验中蜂鸣指令为 2200 Hz。另在久坐试验中按 KB4，静音后久坐记录仍保留。'],
+      ['A\u3000风扇','先升温，再降温','在 29.2 ℃ 启动，降至 26.6 ℃ 仍运转，26.4 ℃ 停机。另在 29.5 ℃ 核对故障停机与恢复。'],
+      ['B　传感器（温度）','升温并注入故障','PG11 接 DS18B20 温度传感器，按室温控制风扇。连续三次读错后风扇停转，数码管显示 Err-t，OLED 提示故障。'],
+      ['B　传感器（热敏）','固定光照，改变温升','PC1 接 NTC 热敏电阻。固定环境光为 80 lx，从热、冷两侧进入回差区，核对灯板限亮 40% 和正常补光 70%。'],
+      ['B　传感器（光敏）','遮光再移开遮挡','PA2 接光敏电阻。输入从 450 lx 降至 80 lx，补光指令由 8% 增至 70%。'],
+      ['B\u3000数码管','启动和暂停专注','显示由时分秒切换为剩余分秒，暂停时读数保持不变。检查位序、段码及重影。'],
+      ['B\u3000全彩LED','切换配色与近距提示','无告警且未暂停时，按 KB4 切换配色。近距红光为 90%、8%、8%，限亮时受上限约束。'],
+      ['C\u3000超声波测距','遮挡与移远目标','无回波时距离标为无效，收到 155 cm 有效回波后才累计离座时长。'],
+      ['C\u3000OLED','按 KB3 翻页','对照图 4-1 核对首页、计时页与内核页，再检查热敏限亮提示能否恢复。']], [4.0,3.65,8.05])
     near_frames = [r for r in webrows if r['near'] == '1']
     sound = next(r for r in near_frames if r['buzz']=='2200' and r['r']=='90')
     flash = next(r for r in near_frames if r['leds']=='170' and int(r['tick'])>=int(sound['tick']))
     when = '同一帧中' if flash['tick'] == sound['tick'] else f'到 {flash["tick"]} ms 时'
     para(f'网页记录中，tick = {sound["tick"]} ms 时，距离为 {sound["dist"]} cm，蜂鸣指令为 2200 Hz，三路占空比为 90%、8%、8%。{when}，进度灯掩码为 170，即 0xAA。各任务的刷新周期不同，复核时还要查看相邻帧。')
-    para('A 类发光二极管、独立按键、蜂鸣器、风扇合计 4 分。B 类传感器（温度、热敏、光敏）、数码管、全彩LED 合计 10 分。C 类超声波测距、OLED 合计 6 分。资源项自评 20 分。网页记录中 rtcsrc 和 cfg 均为 0，RTC 与 EEPROM 的独立试验见 5.10 节。')
+    para('网页记录中 rtcsrc 和 cfg 均为 0，RTC 与 EEPROM 的独立试验见 5.10 节。')
 
     section('5.10　RTC 走时与外设交叉验证')
     rtc = json.loads((ROOT/'simulation/peripherals/output/rtc.json').read_text(encoding='utf-8'))
@@ -800,7 +821,7 @@ def build_full_report():
         '定时器（基本）、定时器（PWM）、定时器（捕捉）（3分）',
         'UART、SPI、IIC（3分）',
         'RTC、DMA、ADC、DAC（4分）',
-        'CRC循环冗余校验计算单元、IWDG独立看门狗、CAN控制器（申报合计3分）',
+        'CRC、IWDG、CAN（3分）',
         '鸿蒙操作系统（华为基座）（5分）',
         'A 类\u3000发光二极管、独立按键、蜂鸣器、风扇（4分）',
         'B 类\u3000传感器（温度、热敏、光敏）（6 分）',
@@ -816,6 +837,9 @@ def build_full_report():
         set_cell_text(members.cell(i, 2), '10分', 12, align=WD_ALIGN_PARAGRAPH.CENTER)
     doc.paragraphs[11].text = '注　成员代号与规划表一致。小组设计分和总分由教师核定。'
     set_run_font(doc.paragraphs[11].runs[0], 10.5)
+    center = WD_ALIGN_PARAGRAPH.CENTER
+    align_form(scores, [center, WD_ALIGN_PARAGRAPH.LEFT, center])
+    align_form(members, [center] * 4)
     doc.save(REPORT_DOCX)
 
 def build_planning_sheet():
@@ -849,7 +873,7 @@ def build_planning_sheet():
         ['1　设计','核对引脚与器件分布，区分实板接线和三维安装方案。','本表、接口表、器件清单'],
         ['2　实现','用 CubeMX 复核 144 脚，Keil 构建后检查任务、告警及恢复。','Keil 工程、构建日志和映像'],
         ['3　仿真','验收 14 项应用、10 项引脚、10 步热敏、RTC 及总线模型，并核对 CRC 校验、IWDG 复位与 CAN 节点。','遥测、总线记录、图表和录屏'],
-        ['4　上板','对照原理图核查 PC1 和 PA4，测量温升及 DAC 输出电压，检查欠压保护和复位行为。','接线照片、仪器记录和原始波形，待实测']], [2.8,8.7,5.4])
+        ['4　上板','对照原理图核查 PC1 和 PA4，测量温升及 DAC 输出电压，检查欠压保护和复位行为。','接线照片、仪器记录和原始波形']], [2.8,8.7,5.4])
     p=doc.add_paragraph('成员代号与《综合设计报告》成绩单一致。各模块按表中分工交叉核对。')
     p.paragraph_format.space_before=Pt(5)
     for r in p.runs:set_run_font(r,10)
