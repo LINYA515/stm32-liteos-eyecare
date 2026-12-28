@@ -12,7 +12,8 @@
     "remote": 3060779594,
     "changed": false,
     "expectedRows": 64,
-    "expectedBytes": 2384
+    "expectedBytes": 2384,
+    "last": "0xB66FCA4A = 0xB66FCA4A"
    }
   },
   {
@@ -27,7 +28,7 @@
     "changed": true,
     "expectedRows": 64,
     "expectedBytes": 2384,
-    "last": "0xB66FCA4A = 0xB66FCA4A"
+    "last": "仅本地副本变更 · 0xB66FCA4A ≠ 0x6019B3BE"
    }
   },
   {
@@ -42,7 +43,7 @@
     "changed": false,
     "expectedRows": 64,
     "expectedBytes": 2388,
-    "last": "仅本地副本变更 · 0xB66FCA4A ≠ 0x6019B3BE"
+    "last": "0x781EBA65 = 0x781EBA65"
    }
   },
   {

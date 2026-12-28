@@ -228,6 +228,8 @@ def check(z):
         assert sample['bytes'] == len(payload) and sample['rows'] == payload.count(b'\n') - 1
         assert sample['local'] == crc32_stm32(payload)
         assert sample['remote'] == crc32_stm32(retry if payload is retry else original)
+        op = '=' if sample['stage'] == 'ok' else '≠'
+        assert sample['last'].endswith(f"0x{sample['remote']:08X} {op} 0x{sample['local']:08X}")
     assert any(v['event'] == 'RX' and v['values']['id'] == 0x321 for v in events)
     assert [v['event'] for v in events if v['event'] in ('WDG', 'TIMEOUT', 'REBOOT', 'resumed')] == [
         'WDG', 'TIMEOUT', 'REBOOT', 'resumed']

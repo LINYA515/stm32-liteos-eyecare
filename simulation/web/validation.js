@@ -76,9 +76,9 @@
     crc.local = crc32(sample);
     crc.stage = crc.local === crc.remote && crc.rows === crc.expectedRows &&
       crc.bytes === crc.expectedBytes && !crc.changed ? 'ok' : 'bad';
-    mark('CRC', { ...crc });
     raw('CRC', (crc.changed ? t.copy+' · ' : '') + hex(crc.remote) + ' ' +
       (crc.stage === 'ok' ? '=' : '≠') + ' ' + hex(crc.local));
+    mark('CRC', { ...crc });
   }
   function readCSV(pkt, fields) {
     if (pkt.line === 'CSV_BEGIN') {
