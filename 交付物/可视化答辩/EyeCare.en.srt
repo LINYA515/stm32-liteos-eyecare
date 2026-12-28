@@ -1,539 +1,538 @@
 1
-00:00:00,531 --> 00:00:05,226
-Hello professors. Today I am demonstrating
-our Smart Eye-Care Desk Companion.
+00:00:00,531 --> 00:00:05,176
+Hello, everyone. We tend to
+lean in to read small print.
 
 2
-00:00:05,266 --> 00:00:09,775
-Leaning in, blocking the sensor with a
-book and leaving all change the reading.
+00:00:05,216 --> 00:00:09,795
+An instant alarm would interrupt
+reading, so we wait five seconds.
 
 3
-00:00:09,989 --> 00:00:14,724
-Rotating the board shows the front range
-sensor, four keys, and a dimmer knob.
+00:00:09,989 --> 00:00:15,129
+In front view, the probe faces out,
+with four keys and a knob at bottom-left.
 
 4
-00:00:14,764 --> 00:00:19,663
-Six RTOS tasks handle dimming, thermal,
-ranging, timing, display, and comms.
+00:00:15,169 --> 00:00:19,678
+Six tasks handle dimming, thermal,
+ranging, timing, display, and serial.
 
 5
-00:00:19,990 --> 00:00:25,405
-In angled view, the simulator runs compiled
-firmware, streaming data over UART.
+00:00:19,990 --> 00:00:25,745
+Back in angled view, the rig runs compiled
+firmware and streams serial data.
 
 6
-00:00:25,445 --> 00:00:31,034
-With distance fixed at 55 cm and room
-temp at 25.4 °C, we isolate auto-dimming.
+00:00:25,785 --> 00:00:31,064
+I fix distance at 55 cm and room temp
+at 25.4 °C to isolate ambient light.
 
 7
-00:00:31,296 --> 00:00:36,361
-At 450 lx the light falls 50 lx
-short of target. Duty is 8%.
+00:00:31,296 --> 00:00:36,516
+At 450 lux, 50 below target,
+the firmware applies an 8% duty cycle.
 
 8
-00:00:36,401 --> 00:00:40,590
-Raising ambient light to 520 lx exceeds
-the target, so duty drops to 0%.
+00:00:36,556 --> 00:00:40,625
+At 520 lux, ambient light exceeds
+the target, so fill light shuts off.
 
 9
 00:00:40,935 --> 00:00:46,960
-At 80 lx the gap is 420 lx.
-The control law sets a 70% duty target.
+At 80 lx, the 420 lx shortfall
+sets the target duty to 70%.
 
 10
-00:00:47,000 --> 00:00:51,964
-Duty rises in steps of up to 8
+00:00:47,000 --> 00:00:51,939
+The lamp brightens by up to eight
 percentage points every 80 ms.
 
 11
-00:00:52,201 --> 00:00:57,066
-In top view, Key 1 switches to manual;
-with the knob centered, duty drops to 50%.
+00:00:52,201 --> 00:00:57,331
+Key 1 switches to manual. The centered
+knob drops output from 70% to 50%.
 
 12
-00:00:57,106 --> 00:01:02,966
-Turning the knob right brings both
-the knob reading and duty to 80%.
+00:00:57,371 --> 00:01:02,781
+Turn the knob right. Its reading
+and the PWM duty both reach 80%.
 
 13
-00:01:03,006 --> 00:01:07,815
-At 34%, the knob still controls the output.
-Ambient light has stayed at 80 lx.
+00:01:02,821 --> 00:01:07,730
+Turning the knob left sets duty to 34%.
+Ambient light stays at 80 lx.
 
 14
-00:01:08,016 --> 00:01:12,426
-Key 1 restores auto mode; with the knob
-untouched, duty climbs back to 70%.
+00:01:08,016 --> 00:01:12,401
+Leaving the knob there, switching back
+to auto ramps brightness up to 70%.
 
 15
-00:01:12,466 --> 00:01:17,700
-When idle, Key 4 switches focus light to
-warm, dropping the blue channel to 29%.
+00:01:12,441 --> 00:01:17,700
+In idle, Key 4 shifts focus light to
+warm light, lowering blue to 29%.
 
 16
-00:01:18,017 --> 00:01:22,662
-Pressing again selects rest light; base
-duty holds steady while blue drops to 12%.
+00:01:18,017 --> 00:01:22,692
+In rest mode red stays at 70%,
+while blue falls to 12%.
 
 17
-00:01:22,702 --> 00:01:27,686
-Back to focus mode: firmware sets three
-channel ratios; real CCT needs a meter.
+00:01:22,732 --> 00:01:27,591
+Back in focus light, blue returns to 70%,
+while base duty has stayed at 70%.
 
 18
-00:01:27,876 --> 00:01:32,606
-Key 2 starts the default 25-min focus
-timer, switching the 7-seg to MM:SS.
+00:01:27,876 --> 00:01:32,796
+Key 2 starts focus mode, switching the
+digits from clock to a 25-min timer.
 
 19
-00:01:32,646 --> 00:01:37,931
-Key 3 shows the same timer on page two.
-The first progress LED is on.
+00:01:32,836 --> 00:01:37,871
+Key 3 opens page two. Both screens share
+the timer, and the first LED is on.
 
 20
-00:01:37,971 --> 00:01:42,955
-Page 3 tracks memory: free heap and peak
-usage on top, per-task stack usage below.
+00:01:37,911 --> 00:01:42,895
+Page three tracks memory, listing free
+and peak heap above task stack usage.
 
 21
-00:01:43,149 --> 00:01:46,549
-A third press loops back to Page 1,
-showing live illuminance and distance.
+00:01:43,149 --> 00:01:46,664
+One more press returns home to
+monitor illuminance and distance.
 
 22
-00:01:46,589 --> 00:01:51,024
-Key 2 freezes the display.
-The unfinished fraction of that second
+00:01:46,704 --> 00:01:50,689
+Key 2 pauses the display at
+24 minutes and 42 seconds.
 
 23
-00:01:51,064 --> 00:01:56,328
-is retained. Timer updates use the
-difference between kernel tick counts.
+00:01:50,729 --> 00:01:56,463
+The timer uses kernel ticks,
+retaining any fraction of a second.
 
 24
-00:01:56,613 --> 00:02:00,113
-Pressing Key 2 again resumes the
-countdown from that exact remainder.
+00:01:56,613 --> 00:02:00,038
+Pressing again resumes the countdown
+right from that saved progress.
 
 25
-00:02:00,153 --> 00:02:05,997
-Pausing then pressing Key 4 with no alert
-exits timing and restores the clock.
+00:02:00,078 --> 00:02:05,822
+With the timer paused and no alarm
+active, Key 4 ends the session.
 
 26
-00:02:06,252 --> 00:02:12,002
-Via UART, we set 10-min focus and 5-min
-rest to run through one full cycle live.
+00:02:06,252 --> 00:02:12,212
+I set a 10-minute focus period
+and a 5-minute break over UART.
 
 27
-00:02:12,042 --> 00:02:17,516
-Setting long-timer speed to 60x compresses
-one real minute into roughly one second.
+00:02:12,252 --> 00:02:17,401
+At 60× speed, one minute on the
+long timers takes about a second.
 
 28
-00:02:17,747 --> 00:02:24,892
-Press Key 2 and switch to page two.
-The LEDs light up one by one.
+00:02:17,747 --> 00:02:24,702
+Start with Key 2 and open page two.
+The LEDs light one by one with the timer.
 
 29
-00:02:24,932 --> 00:02:30,091
-The LED bar fills from left to right.
-Watch the light as it fills.
+00:02:24,742 --> 00:02:30,181
+The bar tracks focus left to right.
+As it nears full, watch the lamp color.
 
 30
-00:02:30,307 --> 00:02:36,597
-During rest, countdown continues, light
-shifts warm, and completed count adds 1.
+00:02:30,307 --> 00:02:36,627
+Rest mode warms the light, counts break
+time, and logs the completed round.
 
 31
-00:02:36,637 --> 00:02:42,551
-Rest ends into idle with focus light restored,
-and we reset timer speed to 1x.
+00:02:36,667 --> 00:02:42,501
+The break ends and focus lighting
+returns. I reset the speed to 1×.
 
 32
-00:02:42,813 --> 00:02:48,627
-Back on Page 1 with 25/5 min defaults restored,
-we move on to ambient fan control.
+00:02:42,813 --> 00:02:48,662
+I restore the 25/5 minute defaults
+on the home screen. Now for the fan.
 
 33
-00:02:48,848 --> 00:02:53,123
-In angled view, the left ambient sensor
-controls the cooling fan on the right.
+00:02:48,848 --> 00:02:53,023
+Back in angled view, the left ambient
+probe controls the right fan.
 
 34
-00:02:53,163 --> 00:02:58,507
-Raising room temp to 29.5 °C starts the fan,
-crossing the 28.5 °C turn-on point.
+00:02:53,063 --> 00:02:58,487
+I set room temp to 29.5°C, above the
+28.5°C threshold, and the fan starts.
 
 35
-00:02:58,667 --> 00:03:03,017
-At 27.5 °C on the way down the fan keeps
-spinning. Remember that temperature.
+00:02:58,667 --> 00:03:03,102
+Dropping back to 27.5°C, the blades
+keep spinning. Note this reading.
 
 36
-00:03:03,057 --> 00:03:07,581
-until dropping to 25.4 °C brings it below
-the 26.5 °C threshold and stops the fan.
+00:03:03,142 --> 00:03:07,411
+At 25.4°C, it falls below the 26.5°C
+lower limit and shuts the fan off.
 
 37
-00:03:07,764 --> 00:03:12,349
-Warming back to 27.5 °C keeps the fan off;
-inside hysteresis, prior off-state holds.
+00:03:07,764 --> 00:03:12,334
+Back at 27.5°C, the fan now stays off.
+Hysteresis prevents rapid toggling.
 
 38
-00:03:12,389 --> 00:03:17,283
-Back at 29.5 °C with the fan spinning,
-we test sensor fault response mid-run.
+00:03:12,374 --> 00:03:17,283
+Back to 29.5°C to spin up the fan,
+then we simulate a sensor fault.
 
 39
-00:03:17,403 --> 00:03:23,823
-Injecting CRC errors, 3 consecutive fails
-stop the fan and flag both displays.
+00:03:17,403 --> 00:03:24,048
+After three bad checksums the fan
+stops and both displays show an error.
 
 40
-00:03:23,863 --> 00:03:28,347
-Clearing the fault at 29.5 °C restores fan
-operation once a valid reading returns.
+00:03:24,088 --> 00:03:28,247
+At 29.5°C, clearing the fault restores
+valid reads, and the fan resumes.
 
 41
-00:03:28,489 --> 00:03:33,248
-Room temp returns to 25.4 °C; right next
-to the LEDs, board temp is measured alone.
+00:03:28,489 --> 00:03:33,348
+Back to 25.4°C. LEDs heat up in use,
+so we sense board temp separately.
 
 42
-00:03:33,438 --> 00:03:38,168
-The NTC is below the divider tap.
-As it heats, the code drops from 2048.
+00:03:33,438 --> 00:03:38,158
+With a low-side NTC, higher temp gives
+a lower raw code, starting at 2048.
 
 43
-00:03:38,208 --> 00:03:43,642
-At 80 lx dark mode, lowering raw ADC
-code to 1350 still leaves output at 70%.
+00:03:38,198 --> 00:03:43,462
+At 80 lux, dropping the raw code to
+1350 keeps the duty cycle at 70%.
 
 44
-00:03:43,801 --> 00:03:48,076
-Dropping code further to 1100 simulates
-overheating, capping PWM duty at 40%.
+00:03:43,801 --> 00:03:48,176
+Lowering it to 1100 simulates heating
+and caps the duty cycle at 40%.
 
 45
-00:03:48,116 --> 00:03:52,701
-Cooling back to 1350, however, keeps
-output locked at the 40% thermal cap,
+00:03:48,216 --> 00:03:52,676
+Cooling slightly back to 1350,
+the output remains locked at 40%.
 
 46
-00:03:52,741 --> 00:03:58,425
-since the first 1350 entered from normal
-state, while this one follows derating.
+00:03:52,716 --> 00:03:58,260
+The same code, 1350, gives 70%
+when heating and 40% when cooling.
 
 47
-00:03:58,530 --> 00:04:04,395
-Sending 1500 via UART hits the release
-threshold, ramping duty back up to 70%.
+00:03:58,530 --> 00:04:04,505
+I send the release threshold, 1500,
+over UART. Duty ramps back to 70%.
 
 48
-00:04:04,435 --> 00:04:07,879
-Once released, stepping down to 1350
-again maintains normal 70% lighting.
+00:04:04,545 --> 00:04:07,804
+Once cleared, returning to 1350
+keeps lighting steady at 70%.
 
 49
-00:04:08,170 --> 00:04:13,870
-Testing exact boundary 1200 triggers
-thermal protection, capping output at 40%.
+00:04:08,170 --> 00:04:13,830
+Sending 1200 hits the exact trip threshold,
+cutting output back to 40%.
 
 50
-00:04:13,910 --> 00:04:18,924
-Returning to 1350 stays capped; dual-threshold
-hysteresis prevents boundary flicker.
+00:04:13,870 --> 00:04:18,929
+Back at 1350, derating holds. Split
+thresholds prevent brightness flicker.
 
 51
-00:04:19,114 --> 00:04:23,774
-While capped at 40%, a self-test command
-reads back the internal DAC register.
+00:04:19,114 --> 00:04:24,039
+While capped at 40%, I send a self-test
+command to read the DAC register.
 
 52
-00:04:23,814 --> 00:04:28,998
-The DAC register reads 1638, exactly
-40% of the 12-bit maximum of 4095.
+00:04:24,079 --> 00:04:28,878
+A 12-bit DAC has a maximum code
+of 4095. At 40% it reads 1638.
 
 53
-00:04:29,114 --> 00:04:33,274
-Restoring NTC code to normal 2048
-brings base PWM duty back up to 70%.
+00:04:29,114 --> 00:04:33,514
+Restoring the NTC code to 2048
+brings the base duty back to 70%.
 
 54
-00:04:33,314 --> 00:04:38,663
-Re-querying reads 2867; 4095 times 70%
-ends in 0.5, showing half-up rounding.
+00:04:33,554 --> 00:04:38,553
+The new reading is 2867.
+The firmware rounds 2866.5 up.
 
 55
-00:04:38,754 --> 00:04:43,234
-DAC code tracks base duty only, whereas
-color presets adjust three-channel ratios.
+00:04:38,754 --> 00:04:43,254
+The DAC tracks base duty. Color
+settings adjust the RGB ratios.
 
 56
-00:04:43,274 --> 00:04:48,343
-This is register readback only; analog pin
-voltage needs a high-Z meter on board.
+00:04:43,294 --> 00:04:48,448
+The DAC code rises by 1229. The duty
+value also goes into a CAN frame.
 
 57
-00:04:48,613 --> 00:04:54,533
-In loopback, the controller receives
-its own frame with standard ID 0x321.
+00:04:48,613 --> 00:04:54,583
+I run on-chip loopback, and firmware
+receives its own frame, ID 0x321.
 
 58
-00:04:54,573 --> 00:04:59,107
-Left to right, the payload packs alert flags,
-duty cap, base duty, and fan state.
+00:04:54,623 --> 00:04:59,032
+Four bytes pack alarm flags,
+brightness cap, base duty, and fan state.
 
 59
-00:04:59,337 --> 00:05:04,212
-Switching to overheat mode, once derating
-takes effect we capture a new frame.
+00:04:59,337 --> 00:05:04,342
+When the heat limit takes effect
+I capture a second frame.
 
 60
-00:05:04,252 --> 00:05:09,546
-The middle bytes change from 100 and 70
-to 40 and 40. The outer bytes match.
+00:05:04,382 --> 00:05:09,391
+The middle bytes change from 100 and
+70 to 40 and 40. The others stay at 0.
 
 61
-00:05:09,650 --> 00:05:14,505
-Watchdog refresh count keeps rising; all
-six tasks must check in to feed the dog.
+00:05:09,650 --> 00:05:14,955
+Watchdog count climbs as firmware
+refreshes it upon all 6 task heartbeats.
 
 62
-00:05:14,545 --> 00:05:20,192
-This is on-chip silent loopback; external
-transceivers and bus levels await PCB.
+00:05:14,995 --> 00:05:20,129
+Heating caps light at 40%, while
+range-end codes trigger fault protection.
 
 63
-00:05:20,232 --> 00:05:28,512
-At full scale, 4095, the sensor reading
-is invalid. Duty is capped at 10%.
+00:05:20,232 --> 00:05:28,577
+Set the ADC code to 4095.
+The sensor fault caps the output at 10%.
 
 64
-00:05:28,552 --> 00:05:35,016
-Another self-test returns DAC code 410.
-At 1350 the cap goes back to 40%.
+00:05:28,617 --> 00:05:35,041
+The DAC reads 410. At ADC code
+1350 the duty cap returns to 40%.
 
 65
-00:05:35,081 --> 00:05:39,551
-At the opposite end of the range,
-zero also triggers the duty limit.
+00:05:35,081 --> 00:05:39,256
+Restore room temp, then pull raw code
+to 0 for lower-rail fault dimming.
 
 66
-00:05:39,591 --> 00:05:42,810
-Restoring NTC and switching to top view,
-the front sensor measures target distance.
+00:05:39,296 --> 00:05:42,705
+Reset thermistor channel. The front
+probe pair tracks target distance.
 
 67
-00:05:42,946 --> 00:05:48,501
-Briefly dipping to 21 cm and back to 55
-cm triggers no alert for short leans.
+00:05:42,946 --> 00:05:48,711
+Dip to 21 cm and return to 55 cm.
+Delay filtering blocks false alarms.
 
 68
-00:05:48,541 --> 00:05:54,875
-Testing exact 30 cm will not trigger,
-since code requires strictly less than 30 cm.
+00:05:48,751 --> 00:05:54,840
+Park right on the 30 cm threshold.
+Timing starts strictly below 30 cm.
 
 69
-00:05:55,067 --> 00:06:01,137
-Holding over 5 s keeps the too-close
-flag at 0; next we step 1 cm closer.
+00:05:55,067 --> 00:06:01,382
+After five seconds at 30 cm the flag
+is still zero. I move 1 cm closer.
 
 70
-00:06:01,177 --> 00:06:09,981
-Move to 29 cm. Timing starts when the
+00:06:01,422 --> 00:06:09,956
+At 29 cm, timing starts when the
 five-sample median falls below 30 cm.
 
 71
-00:06:10,293 --> 00:06:15,333
-After 5 s, the flag sets, 7-seg shows distance,
-buzzer sounds, and LEDs alternate.
+00:06:10,293 --> 00:06:15,388
+At 5 s, proximity flag sets. Display
+shows distance, buzzer and LEDs alert.
 
 72
-00:06:15,373 --> 00:06:20,532
-Moving closer to 21 cm intensifies the
-warning, pushing red channel peak to 90%.
+00:06:15,428 --> 00:06:20,267
+Closer at 21 cm, graded alert
+intensifies and red peak rises to 90%.
 
 73
-00:06:20,655 --> 00:06:26,060
-Holding 21 cm while dropping NTC to 1100
-caps warning red light within 40% too.
+00:06:20,655 --> 00:06:26,185
+Hold distance, drop thermal code to 1100.
+Thermal cap clamps red at 40%.
 
 74
-00:06:26,100 --> 00:06:31,229
-Key 4 mutes buzzer and red light,
-keeping the too-close flag and blinking LEDs.
+00:06:26,225 --> 00:06:31,184
+Key 4 mutes light and sound. The flag
+stays set and the LEDs keep flashing.
 
 75
-00:06:31,379 --> 00:06:36,188
-Pressing again unmutes; with NTC back to
-normal, close-range alerts resume in full.
+00:06:31,379 --> 00:06:36,193
+Unmute and restore room temp. Proximity
+audio-visual alerts resume control.
 
 76
-00:06:36,329 --> 00:06:41,813
-With no valid echo, seat time
-pauses and the light stays at 70%.
+00:06:36,329 --> 00:06:41,748
+Switch to no-echo. Timer pauses,
+while light holds at 70% under 80 lux.
 
 77
-00:06:41,962 --> 00:06:46,882
-A separate comparison test shows old
-firmware falsely entered standby on no-echo.
+00:06:41,962 --> 00:06:46,932
+The old code treated a lost echo as
+leaving and dimmed the lamp after a delay.
 
 78
-00:06:46,922 --> 00:06:53,501
-At 180 lx in that test, old firmware dropped
-from 53% to 10%, while new holds 53%.
+00:06:46,972 --> 00:06:53,506
+At 180 lx, duty fell from 53% to 10%
+in the old build. It now stays at 53%.
 
 79
-00:06:53,771 --> 00:06:59,996
-Restoring 55 cm seated distance at 60x
-speed resumes seated time accumulation.
+00:06:53,771 --> 00:06:59,821
+Restore 55 cm at 60x speed. Seated
+duration resumes from where it paused.
 
 80
-00:07:00,036 --> 00:07:05,570
-A book can return a valid echo.
-The sensor then measures distance to the book.
+00:06:59,861 --> 00:07:05,505
+A book can reflect the pulse.
+The reading is then the distance to the book.
 
 81
-00:07:05,761 --> 00:07:10,511
-With sedentary alert set to 40 min,
-the progress bar fills with valid seated time.
+00:07:05,761 --> 00:07:10,776
+Sedentary limit is set to 40 min,
+and the bar fills with valid seated time.
 
 82
-00:07:10,551 --> 00:07:17,710
-After sedentary alert fires, Key 4 mutes
-sound while seated time and prompt remain.
+00:07:10,816 --> 00:07:17,600
+Sedentary alert sounds. Press key 4 to
+mute, keeping timer and screen prompt.
 
 83
-00:07:17,841 --> 00:07:24,391
-Unmuting and entering a valid 155 cm echo
-simulates leaving, starting away timing.
+00:07:17,841 --> 00:07:24,291
+Unmute and set 155 cm for departure.
+Valid far distance starts away timing.
 
 84
-00:07:24,431 --> 00:07:30,465
-After 3 min away, standby drops duty to
-10% while keeping the sedentary prompt.
+00:07:24,331 --> 00:07:30,250
+At 3 min away, duty drops to 10% standby,
+keeping timer for brief breaks.
 
 85
 00:07:30,597 --> 00:07:36,667
-At 10 min away, seated time clears to
-0 and dismisses the prompt in standby.
+At 10 min away, seated time resets and
+prompt clears while standby holds.
 
 86
-00:07:36,707 --> 00:07:41,841
-Returning distance to 55 cm and speed to
-1x wakes fill lighting back up to 70%.
+00:07:36,707 --> 00:07:41,661
+Back at 55 cm and normal speed,
+the lamp ramps up to 70% duty.
 
 87
-00:07:42,044 --> 00:07:47,144
-We can check these states in the
-latest records exported over UART.
+00:07:42,044 --> 00:07:47,014
+I export the latest records over
+UART to check those two changes.
 
 88
-00:07:47,184 --> 00:07:53,538
-In the distance column, no-echo rows are
-left blank, while leaving logs 155 cm.
+00:07:47,054 --> 00:07:53,498
+The distance field is empty for a lost
+echo and shows 155 cm for departure.
 
 89
-00:07:53,843 --> 00:07:59,018
-On-chip hardware CRC on the exported log
-matches the web UI's independent check.
+00:07:53,843 --> 00:07:59,198
+The chip computes a CRC for the export.
+The browser gets the same value.
 
 90
-00:07:59,058 --> 00:08:04,157
-Altering one byte keeps row count and length
-intact, yet CRC mismatch blocks saving.
+00:07:59,238 --> 00:08:04,127
+One byte changes. The size and row count
+stay the same, but saving is blocked.
 
 91
-00:08:04,386 --> 00:08:09,640
-Re-fetching raw UART data aligns both CRC
-values again, allowing the log to save.
+00:08:04,386 --> 00:08:09,645
+Reading the log again restores
+the CRC match and enables saving.
 
 92
-00:08:09,878 --> 00:08:15,093
-Enabling station alerts sends bus frames
-to a separate virtual node, not loopback.
+00:08:09,878 --> 00:08:15,258
+For station alerts, a second virtual
+node receives the CAN frames.
 
 93
-00:08:15,133 --> 00:08:20,817
-Triggering overheat 40% cap pushes an active
-protection frame; ID and payload match.
+00:08:15,298 --> 00:08:20,617
+Heating limits the duty to 40%.
+The receiving node confirms ID and data.
 
 94
-00:08:20,964 --> 00:08:26,624
-Restoring NTC sends a clear frame to the
-peer; cap returns to 100% and light rises.
+00:08:20,964 --> 00:08:26,614
+The cap returns to 100%. The receiver
+tracks the duty rising back to 70%.
 
 95
-00:08:26,664 --> 00:08:31,168
-Disabling active reporting: this runs on
-a virtual bus; transceivers await board.
+00:08:26,654 --> 00:08:31,083
+Reporting stops after six frames.
+The final frame carries 70% duty.
 
 96
-00:08:31,365 --> 00:08:36,740
-Under watchdog monitoring, all six tasks
-report heartbeats and refresh count climbs.
+00:08:31,365 --> 00:08:36,665
+The watchdog is refreshed when all
+six tasks report their heartbeats.
 
 97
-00:08:36,780 --> 00:08:42,354
-Dropping one task's heartbeat stops refresh,
-waiting for watchdog timeout reset.
+00:08:36,705 --> 00:08:42,259
+One task misses a heartbeat.
+The counter stops as the watchdog times out.
 
 98
-00:08:42,557 --> 00:08:47,842
-After about 6.4 s the system reboots.
-The startup log identifies an IWDG reset.
+00:08:42,557 --> 00:08:47,867
+About 6.4 seconds later, the board
+reboots and logs a watchdog reset.
 
 99
-00:08:47,882 --> 00:08:52,746
-With normal input restored, all six tasks
-report in and refresh counting resumes.
+00:08:47,907 --> 00:08:52,736
+All six heartbeats resume and
+the refresh count starts over.
 
 100
-00:08:52,987 --> 00:08:58,112
-Finally, a self-test under normal lighting
-cross-checks all three duty-to-DAC steps.
+00:08:52,987 --> 00:08:58,457
+A final self-test lets us compare the
+DAC readings in all three states.
 
 101
-00:08:58,152 --> 00:09:03,801
-Those three are UART readbacks, paired with
-a separate 10-step NTC threshold test.
+00:08:58,497 --> 00:09:03,861
+At 10% duty, one tenth of 4095
+rounds to a DAC code of 410.
 
 102
-00:09:04,073 --> 00:09:09,383
+00:09:04,073 --> 00:09:09,388
 The web clock uses millisecond ticks.
-These three runs use the same firmware.
+We tested three clock configurations.
 
 103
-00:09:09,423 --> 00:09:16,147
-From 23:59:58, both cross midnight,
-with backup ticks driving the stopped-clock run.
+00:09:09,428 --> 00:09:16,062
+Both clocks pass midnight from 23:59:58.
+The third run uses fallback ticks.
 
 104
-00:09:16,243 --> 00:09:21,738
-For two sets of three samples, the DMA
-write pointer wraps after each set.
+00:09:16,243 --> 00:09:21,548
+DMA wraps to the first buffer slot
+after each set of three samples.
 
 105
-00:09:21,778 --> 00:09:27,362
-Changing target to 560 lx writes across
-two pages and survives a simulated reset.
+00:09:21,588 --> 00:09:27,532
+Set the target to 560 lx. The two
+EEPROM pages store eight and two bytes.
 
 106
-00:09:27,691 --> 00:09:33,031
-On board, we will verify clock accuracy,
-LED temp rise, pin voltage, and timing.
+00:09:27,691 --> 00:09:33,176
+After reset the target is still 560 lx.
+The previous setting carries over.
 
 107
-00:09:33,071 --> 00:09:39,280
-Brief leans stay quiet, lost echoes keep
-the light on, and heat limits red too.
+00:09:33,216 --> 00:09:39,175
+A quick lean is quiet. The alarm
+sounds after five seconds below 30 cm.
 
 108
-00:09:39,500 --> 00:09:42,504
-That concludes our demonstration.
-Thank you, professors.
+00:09:39,500 --> 00:09:42,474
+Thank you for your time.

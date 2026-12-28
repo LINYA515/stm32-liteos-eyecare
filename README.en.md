@@ -126,7 +126,7 @@ At **06:26**, pressing KB4 silences the buzzer while the distance stays at 21 cm
 | 08:31 | IWDG | Stop one task heartbeat to observe reload halt, IWDG timeout reset flag on reboot, and resumed counting |
 | 08:53 | Cross-checks | Review DAC codes, RTC rollover and fallback, ADC with circular DMA and the 560 lx readback |
 
-The video has 13 chapters, synthesized Mandarin narration and Chinese captions. The recording enlarges the framebuffer, segment data and telemetry. The 60× setting accelerates long timers only. The [seven recorded queries](docs/答辩演讲稿与演示脚本.md) are separate from the [six browser steps](tests/results/ntc_web.json) and [ten firmware checks](tests/results/guard.json). The DAC value comes from a register. PA4 voltage and external bus operation still need bench tests.
+The 13 chapters pair synthesized Mandarin narration and Chinese captions with the simulated board, RGB duty cycles, DAC register values and CAN frames. Focus, seated and away timers can run at 60× speed. The proximity alert keeps its five-second delay. Follow thermal limiting through the [seven UART queries](docs/答辩演讲稿与演示脚本.md), [six browser steps](tests/results/ntc_web.json) and [ten firmware checks](tests/results/guard.json).
 
 ## Tests and reproduction
 
