@@ -6,6 +6,7 @@ import pathlib
 import re
 from docx import Document
 from docx.text.paragraph import Paragraph
+from docx.text.run import Run
 from docx.shared import Pt, Cm, RGBColor
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.enum.table import WD_TABLE_ALIGNMENT, WD_ALIGN_VERTICAL
@@ -159,6 +160,26 @@ def add_styled_table(doc, headers, rows, col_widths_cm, size_pt=9.5):
     p_sp.paragraph_format.space_before = Pt(0)
     p_sp.paragraph_format.space_after = Pt(1)
     p_sp.paragraph_format.line_spacing = Pt(5)
+
+
+def superscript_citations(doc):
+    """Format numeric references in prose and tables before adding the bibliography."""
+    citation = re.compile(r'(\[\d+\])')
+    for element in doc.element.body.iter(qn('w:p')):
+        paragraph = Paragraph(element, doc)
+        for run in paragraph.runs:
+            if not citation.search(run.text):
+                continue
+            for part in citation.split(run.text):
+                if not part:
+                    continue
+                piece = Run(deepcopy(run._r), paragraph)
+                piece.text = part
+                if citation.fullmatch(part):
+                    piece.font.name = 'Times New Roman'
+                    piece.font.superscript = True
+                run._r.addprevious(piece._r)
+            element.remove(run._r)
 
 
 def build_full_report():
@@ -361,8 +382,8 @@ def build_full_report():
     h2('2.2 对照其他实现，限定课程范围')
     para('Fu 等人的桌灯系统采用视觉跟踪、灯臂调节与距离补偿[2]。灯高变化会影响补光增益。课程板没有现成的跟踪机构，本设计将固定灯高与朝向作为标定前提，重点处理输入失效、计时连续性和故障恢复。')
     tab('表 2-1　备选方案的功能、代价与取舍',['路线','能直接复用的内容','为本课题所作的取舍'],[
-      ['环境记录器 [3]','FreeRTOS 任务、本地告警、历史导出','可作记录功能参考。完整复刻还需外部 Flash 和显示器。'],
-      ['跟踪式桌灯 [2]','灯高补偿、独立感知与执行分工','不增加摄像头和机械臂。改用固定几何和一组标定记录。'],
+      ['环境记录器[3]','FreeRTOS 任务、本地告警、历史导出','可作记录功能参考。完整复刻还需外部 Flash 和显示器。'],
+      ['跟踪式桌灯[2]','灯高补偿、独立感知与执行分工','不增加摄像头和机械臂。改用固定几何和一组标定记录。'],
       ['本项目','现有板载声光输出、按键与电机驱动','把光、温度、距离按需接入，无线通道可用有线串口先验证协议。']], [3.5,5.2,7.0])
     h2('2.3 一段可重复的晚自习过程')
     para('先将环境光设为 450 lx、距离设为 55 cm、室温设为 25.4 ℃。把环境光降至 80 lx，观察补光占空比升至 70%，再改变热敏分压读数，观察限亮和恢复过程。随后模拟短时俯身、持续靠近和无回波，核对提醒与计时状态。最后将距离调至 155 cm，开启 60 倍演示，分别记录进入待机和久坐计时清零的时刻。')
@@ -417,8 +438,8 @@ def build_full_report():
       [r['id'],r['n'],r['x'],r['z'],f"{r['w']} × {r['h']}",r['pins']] for r in positions if r['id'] in use],[1.75,3.6,1.35,1.35,2.2,5.45])
     para('温度探头靠近左侧边缘以避开风扇直吹，光敏电阻避开 RGB 直射。热敏电阻分压由 PC1 取样，安装时贴近灯板，图中未另设焊盘。主控塑封本体宽 20 mm，含外伸引脚的标称外廓宽 22 mm[4]。')
     picture('03_05_circuits.png','图 3-5　两路传感器与主控的建议接法。电阻标称值用于设计核算',15.4)
-    para('超声波模块采用 5 V 供电[9]。若 Echo 输出为 5.0 V，RE1 与 RE2 构成分压，PC6 端标称电压为 5.0 × 3.3 / (2.2 + 3.3) = 3.0 V。此数值忽略负载和电阻误差。接入前检查模块输入门限、回波电压和脉冲边沿，必要时使用电平转换器。')
-    para('DS18B20 采用独立 3.3 V 供电，数据线通过 4.7 kΩ 上拉[6]。OLED 和 EEPROM 共用的 I²C 上拉也应核实电源电压，避免模块自带上拉并联后阻值过低。')
+    para('超声波模块采用 5 V 供电[6]。若 Echo 输出为 5.0 V，RE1 与 RE2 构成分压，PC6 端标称电压为 5.0 × 3.3 / (2.2 + 3.3) = 3.0 V。此数值忽略负载和电阻误差。接入前检查模块输入门限、回波电压和脉冲边沿，必要时使用电平转换器。')
+    para('DS18B20 采用独立 3.3 V 供电，数据线通过 4.7 kΩ 上拉[7]。OLED 和 EEPROM 共用的 I²C 上拉也应核实电源电压，避免模块自带上拉并联后阻值过低。')
 
     section('3.5　任务调度与存储预算')
     para('启动代码先配置时钟和外设，之后依次初始化内核、创建共享状态锁、登记六个线程并启动调度。保留 STM32 的中断向量表，PendSV 负责上下文切换，SysTick 进入调度后驱动内核节拍。TIM6 单独产生毫秒计数并支持短延时。')
@@ -432,7 +453,7 @@ def build_full_report():
     para('调光、温控、距离、计时任务各自维护局部变量，发布结果时通过互斥锁更新共享状态。通信任务先复制一份状态，再在锁外格式化遥测。OLED 和 EEPROM 共用 I²C1，显示线程在整帧刷新期间持有总线互斥锁，参数写入则在同一把锁下完成跨页传输。启动读取发生在调度器启动前。实物联调时需反复切页并保存参数，核对写入结果。')
 
     section('3.8　启动时钟与总线异常处理')
-    para('外部晶振启动失败时，原工程仍按 72 MHz 配置定时器与波特率。若实际内核频率为 64 MHz，而计数器仍按 72 分频，目标 1 μs 计数步长会变为 1.125 μs，测距结果随之偏小。修改后的启动代码先核对时钟切换状态，再统一计算各外设的分频值[10]。')
+    para('外部晶振启动失败时，原工程仍按 72 MHz 配置定时器与波特率。若实际内核频率为 64 MHz，而计数器仍按 72 分频，目标 1 μs 计数步长会变为 1.125 μs，测距结果随之偏小。修改后的启动代码先核对时钟切换状态，再统一计算各外设的分频值[8]。')
     picture('layout_chip.png','图 3-6　U1 的封装与近端无源器件布置。左上角圆点标出 1 脚所在端',11.2)
     tab('表 3-5　不同启动路径下的寄存器检查结果',['内核时钟','时钟来源','TIM6 PSC','串口 BRR','I²C1 CCR','TRISE'],[
        ['72 MHz','HSE 经 PLL','71','625 / 313','32798','11'],
@@ -479,7 +500,7 @@ def build_full_report():
       ['开','连续三次无应答或校验失败','关闭演示电机并设置故障标记。显示端不把旧值当作新温度。'],
       ['故障','恢复到有效读数','清除错误计数，按停机后的新状态与门限重新计算。']], [3.1,4.4,8.2])
     h2('4.3.1 实物测温流程与仿真输入')
-    para('DS18B20 支持 9～12 位分辨率[6]。实物路径使用单个器件，先发起转换并让出约 800 ms，再读回 9 字节暂存器，处理后等待约 400 ms。仿真路径直接构造暂存器内容并经过相同的数据校验和温度换算，跳过真实的热响应与转换等待。三次故障的仿真时间不能直接当作上板的最坏响应时间。')
+    para('DS18B20 支持 9～12 位分辨率[7]。实物路径使用单个器件，先发起转换并让出约 800 ms，再读回 9 字节暂存器，处理后等待约 400 ms。仿真路径直接构造暂存器内容并经过相同的数据校验和温度换算，跳过真实的热响应与转换等待。三次故障的仿真时间不能直接当作上板的最坏响应时间。')
     para('校验先排除全零与全 1 帧，再比较前八字节的 CRC-8 与第九字节。定点值按正负分别加减 8 后除以 16，换算为十分之一摄氏度。对原始值 426 而言，426 × 10 / 16 = 266.25，换算后为 26.6 ℃，处于保持区。显示步长与器件准确度是不同的量。')
     h2('4.3.2 故障停机条件')
     para('温度连续三次读取失败后，程序关停风扇，数码管显示 Err-t，OLED 提示故障。恢复有效温度后，从停机状态重新比较启停门限。该策略用于桌面演示电机，其他负载应根据冷却需要确定保护方式。在 29.5 ℃、风扇运转时注入校验错误，风扇停转。恢复正常数据后，风扇重新启动，降至 25.4 ℃ 后停转。')
@@ -489,7 +510,7 @@ def build_full_report():
     picture('04_01_oled.png','图 4-1　固件显存解码结果，依次为首页、近距告警、专注与内核状态',13.7)
     para('图中栈峰值取自截图时刻，表 3-4 则为测试末次读取值。倒计时改用 1 kHz 内核节拍差，代替按 50 ms 固定累计。启动时清零累计量，暂停时保留不足一秒的余量，续计不含暂停时间。加速越过专注阶段的多余时间则转入休息。RTC 驱动为时钟和日志提供时刻，不影响倒计时。')
     h2('4.4.1 参数和历史分开保存')
-    para('EEPROM 参数区共 10 字节。前 9 字节存标识、模式、配色、照度目标和两段时长，末字节使总和模 256 为零。跨越 8 字节页边界时拆分写入[7]。上电读取时还检查范围。历史记录只占用 RAM 中的 64 个环形槽，约每 10 秒或发生关键变化时写入，写满后覆盖最早记录。需要保存的实验应及时导出。')
+    para('EEPROM 参数区共 10 字节。前 9 字节存标识、模式、配色、照度目标和两段时长，末字节使总和模 256 为零。跨越 8 字节页边界时拆分写入[9]。上电读取时还检查范围。历史记录只占用 RAM 中的 64 个环形槽，约每 10 秒或发生关键变化时写入，写满后覆盖最早记录。需要保存的实验应及时导出。')
 
     section('4.5　串口协议与仿真网页')
     para('USART1 服务于状态查询与历史导出，USART3 解析控制命令，UART4 接收仿真刺激并返回遥测与显存。网页沿用图 3-3、图 3-4 的布局。按下 KB1 切到手动模式，再拖动 RV1，观察回传的旋钮百分比与亮度变化。OLED 显示固件显存，风扇按启停信号转动，动画转速仅作示意。')
@@ -531,7 +552,7 @@ def build_full_report():
      ['Flash 估算','上项加初始化数据 '+str(rw_b)+' B',f'{total_flash_b:,} B',f'约占 256 KiB 的 {100*total_flash_b/262144:.1f}%'],
      ['SRAM',f'{rw_b:,} + {zi_b:,}',f'{total_sram_b:,} B',f'约占 48 KiB 的 {100*total_sram_b/49152:.1f}%'],
      ['任务使用的堆','0x6000', '24 KiB','包含在静态内存中']], [3.75,4.65,3.05,4.25])
-    para('仿真与链接均将 SRAM 设为 0xC000（48 KiB），两版固件的对照试验采用相同配置。仿真器提供 Cortex-M3 虚拟时间与外设模型[8]，ADC 等部分寄存器采用标记值或数据注入。总线波形和电气参数需在实板上测量。')
+    para('仿真与链接均将 SRAM 设为 0xC000（48 KiB），两版固件的对照试验采用相同配置。仿真器提供 Cortex-M3 虚拟时间与外设模型[10]，ADC 等部分寄存器采用标记值或数据注入。总线波形和电气参数需在实板上测量。')
     picture('05_01_kernel.png','图 5-1　一次完整仿真会话的输入输出与任务栈水位',15.6)
     para(f'取基线阶段最后 30 帧计算，遥测平均间隔为 {m["telemetry"]["mean_period_ms"]} ms，对应频率约为 {m["telemetry"]["rate_hz"]:.2f} Hz。时钟源字段为 {kern["rtc_source"]}，表示程序使用毫秒计数作为后备时基。配置载入标志也为 {kern["eeprom_cfg_loaded"]}，主回归未验证 EEPROM 上电读回。')
     line('测试原件 SHA-256　'+sil['axf_sha256'])
@@ -614,7 +635,7 @@ def build_full_report():
     para('标志位 1、2、4 和 8 分别表示近距、久坐、温度故障和无有效距离。标志为 10 时，距离栏留空，久坐告警仍在。恢复 155 cm 有效回波后，标志回到 2，直至连续休息达到规定时长。温度故障行保留最近一次有效读数。')
 
     section('5.7　不发送 SIM 指令的数字引脚试验')
-    para('为核实驱动中断入口，另建独立 Renode 平台。模型检测 PC0 宽度不少于 10 μs 的触发脉冲，延迟 300 μs 后在 PC6 输出模拟回波，脉宽按目标距离乘以 58 μs/cm 计算[9]。固件经 TIM8_CH1 捕获双边沿，UART4 仅接收固件状态。')
+    para('为核实驱动中断入口，另建独立 Renode 平台。模型检测 PC0 宽度不少于 10 μs 的触发脉冲，延迟 300 μs 后在 PC6 输出模拟回波，脉宽按目标距离乘以 58 μs/cm 计算[6]。固件经 TIM8_CH1 捕获双边沿，UART4 仅接收固件状态。')
     proof=json.loads((ROOT/'simulation/model/output/summary.json').read_text(encoding='utf8'))
     assert checked(proof['axf_sha256']) and all(proof['checks'].values())
     edges = list(csv.DictReader((ROOT/'simulation/model/output/echo.csv').read_text(encoding='utf-8-sig').splitlines()))
@@ -769,6 +790,7 @@ def build_full_report():
     para('□　板卡和接线全景，能辨认芯片与模块型号。\n□　串口日志与计时起止点，能够对应一次完整操作。\n□　同一工况的参考仪器读数、板端显示和原始文件编号。\n□　测距失效、温度故障、重启恢复三个过程的实际结果。',False)
     line('本页留给实物联调。分项记录及模块核对方法见工程内的《实板接线与标定记录》。')
 
+    superscript_citations(doc)
     section('参考资料与复现索引')
     para('以下条目分别用于说明设计背景、硬件约束、内核来源与仿真方法。开源参考、项目代码和本次测试记录各有独立来源。电子版可点击条目查阅。')
     links=[
@@ -777,11 +799,11 @@ def build_full_report():
       ('[3] TAOtao-66-hub. STM32 FreeRTOS EnvLogger. GitHub，项目选型参考，提交 611819c8。','https://github.com/TAOtao-66-hub/stm32-freertos-envlogger/tree/611819c85aeb294aa0e27fc608bbec223b9c5488'),
       ('[4] STMicroelectronics. STM32F103xC / xD / xE high-density performance line. DS5792，器件数据手册。','https://www.st.com/resource/en/datasheet/stm32f103zd.pdf'),
       ('[5] OpenHarmony. LiteOS-M 内核源码与 Cortex-M3 架构说明。','https://github.com/openharmony/kernel_liteos_m/blob/master/README_zh.md'),
-      ('[6] Analog Devices. DS18B20 Programmable Resolution 1-Wire Digital Thermometer. Data Sheet, Rev. 6.','https://www.analog.com/en/products/ds18b20.html'),
-      ('[7] Microchip Technology. 24LC02B, 2-Kbit I²C Serial EEPROM. 产品资料与器件手册。','https://www.microchip.com/en-us/product/24lc02b'),
-      ('[8] Antmicro. Renode Documentation. Time framework and virtual time.','https://renode.readthedocs.io/en/latest/advanced/time_framework.html'),
-      ('[9] ElecFreaks. Ultrasonic Ranging Module HC-SR04. 触发条件与脉宽换算。','https://cdn.sparkfun.com/datasheets/Sensors/Proximity/HCSR04.pdf'),
-      ('[10] STMicroelectronics. RM0008. 时钟、定时器、I²C、DAC、CRC、BKP、PWR、IWDG 与 bxCAN 寄存器。','https://www.st.com/resource/en/reference_manual/rm0008-stm32f101xx-stm32f102xx-stm32f103xx-stm32f105xx-and-stm32f107xx-advanced-arm-based-32-bit-mcus-stmicroelectronics.pdf')]
+      ('[6] ElecFreaks. Ultrasonic Ranging Module HC-SR04. 触发条件与脉宽换算。','https://cdn.sparkfun.com/datasheets/Sensors/Proximity/HCSR04.pdf'),
+      ('[7] Analog Devices. DS18B20 Programmable Resolution 1-Wire Digital Thermometer. Data Sheet, Rev. 6.','https://www.analog.com/en/products/ds18b20.html'),
+      ('[8] STMicroelectronics. RM0008. 时钟、定时器、I²C、DAC、CRC、BKP、PWR、IWDG 与 bxCAN 寄存器。','https://www.st.com/resource/en/reference_manual/rm0008-stm32f101xx-stm32f102xx-stm32f103xx-stm32f105xx-and-stm32f107xx-advanced-arm-based-32-bit-mcus-stmicroelectronics.pdf'),
+      ('[9] Microchip Technology. 24LC02B, 2-Kbit I²C Serial EEPROM. 产品资料与器件手册。','https://www.microchip.com/en-us/product/24lc02b'),
+      ('[10] Antmicro. Renode Documentation. Time framework and virtual time.','https://renode.readthedocs.io/en/latest/advanced/time_framework.html')]
     for label,url in links:task_link(url,label)
     h2('复现索引')
     tab('表 B-1　对照实验与原始材料',['材料','工程内位置','用途'],[
