@@ -1,12 +1,12 @@
 1
-00:00:00,531 --> 00:00:05,176
-Hello, everyone. We tend to
-lean in to read small print.
+00:00:00,531 --> 00:00:05,001
+Hello, everyone. Our project is the
+Smart Eye-Care Study Desk Companion.
 
 2
-00:00:05,216 --> 00:00:09,795
-An instant alarm would interrupt
-reading, so we wait five seconds.
+00:00:05,041 --> 00:00:09,660
+It adjusts the light, warns when you lean
+too close and reminds you to take breaks.
 
 3
 00:00:09,989 --> 00:00:15,129
@@ -524,14 +524,14 @@ Set the target to 560 lx. The two
 EEPROM pages store eight and two bytes.
 
 106
-00:09:27,691 --> 00:09:33,176
+00:09:27,691 --> 00:09:33,284
 After reset the target is still 560 lx.
 The previous setting carries over.
 
 107
-00:09:33,216 --> 00:09:39,175
-A quick lean is quiet. The alarm
-sounds after five seconds below 30 cm.
+00:09:33,324 --> 00:09:39,143
+The lamp brightens as the desk dims.
+An alert sounds after five seconds below 30 cm.
 
 108
 00:09:39,500 --> 00:09:42,474
